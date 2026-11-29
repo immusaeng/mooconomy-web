@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-11-28T02:50:39.206889+00:00",
+  "generatedAt": "2026-11-29T01:26:59.050145+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-11-28",
-    "to": "2026-11-30"
+    "from": "2026-11-29",
+    "to": "2026-12-01"
   },
   "freshness": {
     "status": "fresh",
-    "lastSuccessfulAt": "2026-11-28T02:50:39.206896+00:00",
+    "lastSuccessfulAt": "2026-11-29T01:26:59.050151+00:00",
     "failedSources": [],
     "sources": {
       "fred": "ok",
@@ -23,5 +23,68 @@
       "rules": "ok"
     }
   },
-  "events": []
+  "events": [
+    {
+      "id": "rules-korea-exports-and-imports-2026-12-01-e45e312a82c7",
+      "title": "Korea Exports and Imports (Monthly)",
+      "originalTitle": "Korea Exports and Imports (Monthly)",
+      "titleKo": "수출입 동향",
+      "country": "KR",
+      "category": "trade",
+      "importance": "medium",
+      "scheduledDate": "2026-12-01",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "산업통상부 보도자료(발표 관행)",
+      "sourceTier": "official",
+      "sourceUrl": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172254/view",
+      "sourceEventId": null,
+      "updatedAt": "2026-11-29T01:26:59.049418+00:00",
+      "confidence": "confirmed",
+      "sourceRefs": [
+        {
+          "sourceName": "산업통상부 보도자료(발표 관행)",
+          "sourceUrl": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172254/view",
+          "sourceTier": "official"
+        }
+      ]
+    },
+    {
+      "id": "fred-job-openings-and-labor-turnover-survey-2026-12-01-0dccc7d16270",
+      "title": "Job Openings and Labor Turnover Survey",
+      "originalTitle": "Job Openings and Labor Turnover Survey",
+      "titleKo": "구인·이직 보고서(JOLTS)",
+      "country": "US",
+      "category": "macro",
+      "importance": "medium",
+      "scheduledDate": "2026-12-01",
+      "scheduledAt": "2026-12-02T00:00:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=192",
+      "sourceEventId": "192",
+      "updatedAt": "2026-11-29T01:26:59.048823+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=192",
+          "sourceTier": "official_aggregator"
+        }
+      ]
+    }
+  ]
 }
