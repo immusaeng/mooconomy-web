@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T06:52:44+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5348.86,
+      "change": 1.2164,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 732.2,
+      "change": 0.0656,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24689.01,
+      "change": -0.4477,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7401.26,
+      "change": -0.0397,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1326.07,
+      "change": -0.65,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 5.08,
+      "change": 0.03,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 87.51,
+      "change": 1.27,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 18.38,
+      "change": -4.5691,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5348.86,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 732.2,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24689.01,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7401.26,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1326.07,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 5.08,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 87.51,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 18.38,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3686.9,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 104.85,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 93.07,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 51257.32,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 60355.85,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3653.22,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.22
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 0.75
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.51
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-04-미국 고용보고서(비농업고용·실업률)",
+      "time": "2026-12-04",
+      "country": "US",
+      "title": "미국 고용보고서(비농업고용·실업률)",
+      "importance": "high"
+    },
+    {
+      "id": "us-2026-12-10-미국 소비자물가(CPI)",
+      "time": "2026-12-10",
+      "country": "US",
+      "title": "미국 소비자물가(CPI)",
+      "importance": "high"
+    }
+  ],
+  "marketTemperature": {
+    "label": "risk_on",
+    "displayLabel": "위험선호",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "코스피 시장 외국인 순매수 유입",
+    "엔비디아 주가 하락 및 기술주 약세"
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-11-30",
+    "source": "calendar_events.json",
+    "events": [
+      {
+        "id": "rules-korea-exports-and-imports-2026-12-01-e45e312a82c7",
+        "date": "2026-12-01",
+        "us_date": null,
+        "at": null,
+        "country": "KR",
+        "importance": "medium",
+        "category": "trade",
+        "title": "수출입 동향",
+        "ord": null
+      },
+      {
+        "id": "fred-job-openings-and-labor-turnover-survey-2026-12-01-0dccc7d16270",
+        "date": "2026-12-02",
+        "us_date": null,
+        "at": "2026-12-02T00:00:00+09:00",
+        "country": "US",
+        "importance": "medium",
+        "category": "macro",
+        "title": "구인·이직 보고서(JOLTS)",
+        "ord": null
+      },
+      {
+        "id": "fred-employment-situation-2026-12-04-5b8bea7f87c5",
+        "date": "2026-12-04",
+        "us_date": null,
+        "at": "2026-12-04T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 고용보고서",
+        "ord": null
+      }
+    ]
+  }
+}
