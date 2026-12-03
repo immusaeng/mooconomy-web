@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T06:52:44+09:00",
+  "updatedAt": "2026-12-04T06:43:32+09:00",
   "claims": {
     "2026-07-19-c1": {
       "schemaVersion": 1,
@@ -5703,7 +5703,7 @@
       },
       "thresholdRuleId": "pct_030",
       "confidence": null,
-      "status": "unresolved",
+      "status": "neutral",
       "revision": {
         "version": 1,
         "contentHash": "26d9fb86875d129ae92cecca988e019b98b63cc8415b2e35ee653aa9a581d083",
@@ -5714,6 +5714,66 @@
         "asOf": "2026-12-02",
         "benchmarkValue": 732.2,
         "benchmarkAsOf": "2026-12-02"
+      },
+      "resolution": {
+        "resolutionId": "2026-12-03-c1-res",
+        "claimId": "2026-12-03-c1",
+        "resolvedAt": "2026-12-04T06:43:21+09:00",
+        "verdict": "neutral",
+        "metricId": "kospi",
+        "comparisonType": "excess_return",
+        "startValue": 5348.86,
+        "endValue": 5518.27,
+        "changeValue": -0.10101578361527919,
+        "changeUnit": "%",
+        "benchmarkMetricId": "kosdaq",
+        "benchmarkStartValue": 732.2,
+        "benchmarkEndValue": 756.13,
+        "neutralLower": -0.3,
+        "neutralUpper": 0.3,
+        "neutralBand": 0.3,
+        "dataProvider": "KRX",
+        "sourceUrl": "",
+        "observedAt": "2026-12-03",
+        "explanation": "변화폭이 중립 구간(±0.3%) 이내에 머물러 뚜렷한 방향이 나타나지 않았습니다."
+      }
+    },
+    "2026-12-04-c1": {
+      "schemaVersion": 1,
+      "claimId": "2026-12-04-c1",
+      "publicationId": "2026-12-04",
+      "issuedAt": "2026-12-04T06:43:32+09:00",
+      "dataCutoffAt": "2026-12-04T06:43:32+09:00",
+      "lockedAt": "2026-12-04T06:43:32+09:00",
+      "claimMode": "auto",
+      "verificationType": "proxy",
+      "topic": "코스피 vs 나스닥 상대성과(LLM 후보, 1거래일)",
+      "sourceNewsIds": [],
+      "observationText": "코스피는 전일 대비 +3.17%, 나스닥은 +0.34% — 상대 괴리 +2.83%p.",
+      "interpretationText": "코스피가 나스닥 대비 상대적으로 강세를 유지하는지가 확인 대상입니다.",
+      "claimText": "코스피가 나스닥 대비 강세를 이어갈까요?",
+      "metricId": "kospi",
+      "benchmarkMetricId": "nasdaq",
+      "comparisonType": "excess_return",
+      "expectedDirection": "up",
+      "horizon": {
+        "type": "next_close",
+        "market": "KR",
+        "resolutionAt": "2026-12-05"
+      },
+      "thresholdRuleId": "pct_030",
+      "confidence": null,
+      "status": "unresolved",
+      "revision": {
+        "version": 1,
+        "contentHash": "4ee572867174a6aae087a925df0cb761232785493906fa33cb74176de9e82409",
+        "correctedFrom": null
+      },
+      "baseline": {
+        "value": 5518.27,
+        "asOf": "2026-12-03",
+        "benchmarkValue": 24773.02,
+        "benchmarkAsOf": "2026-12-03"
       },
       "resolution": null
     }
