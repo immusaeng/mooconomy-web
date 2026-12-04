@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T06:43:32+09:00",
+  "updatedAt": "2026-12-05T06:42:57+09:00",
   "claims": {
     "2026-07-19-c1": {
       "schemaVersion": 1,
@@ -5763,7 +5763,7 @@
       },
       "thresholdRuleId": "pct_030",
       "confidence": null,
-      "status": "unresolved",
+      "status": "miss",
       "revision": {
         "version": 1,
         "contentHash": "4ee572867174a6aae087a925df0cb761232785493906fa33cb74176de9e82409",
@@ -5774,6 +5774,66 @@
         "asOf": "2026-12-03",
         "benchmarkValue": 24773.02,
         "benchmarkAsOf": "2026-12-03"
+      },
+      "resolution": {
+        "resolutionId": "2026-12-04-c1-res",
+        "claimId": "2026-12-04-c1",
+        "resolvedAt": "2026-12-05T06:42:46+09:00",
+        "verdict": "miss",
+        "metricId": "kospi",
+        "comparisonType": "excess_return",
+        "startValue": 5518.27,
+        "endValue": 5241.55,
+        "changeValue": -2.648169656339178,
+        "changeUnit": "%",
+        "benchmarkMetricId": "nasdaq",
+        "benchmarkStartValue": 24773.02,
+        "benchmarkEndValue": 24186.78,
+        "neutralLower": -0.3,
+        "neutralUpper": 0.3,
+        "neutralBand": 0.3,
+        "dataProvider": "KRX",
+        "sourceUrl": "",
+        "observedAt": "2026-12-04",
+        "explanation": "실제 변화가 예상한 상승 방향과 다르게 움직였습니다."
+      }
+    },
+    "2026-12-05-c1": {
+      "schemaVersion": 1,
+      "claimId": "2026-12-05-c1",
+      "publicationId": "2026-12-05",
+      "issuedAt": "2026-12-05T06:42:57+09:00",
+      "dataCutoffAt": "2026-12-05T06:42:57+09:00",
+      "lockedAt": "2026-12-05T06:42:57+09:00",
+      "claimMode": "auto",
+      "verificationType": "proxy",
+      "topic": "원/달러 다음 거래일 방향(flow_fx)",
+      "sourceNewsIds": [],
+      "observationText": "원/달러는 1,317.6원으로 전일 대비 0.04% 하락했습니다.",
+      "interpretationText": "외국인 매도 흐름이 이어지는 가운데 하락 흐름이 다음 거래일까지 이어지는지가 확인 대상입니다.",
+      "claimText": "외국인 매도 흐름이 이어지는 가운데 원/달러가 내릴까요?",
+      "metricId": "usdkrw",
+      "benchmarkMetricId": null,
+      "comparisonType": "absolute_return",
+      "expectedDirection": "down",
+      "horizon": {
+        "type": "next_close",
+        "market": "US",
+        "resolutionAt": "2026-12-08"
+      },
+      "thresholdRuleId": "pct_020",
+      "confidence": null,
+      "status": "unresolved",
+      "revision": {
+        "version": 1,
+        "contentHash": "9125399baac86c9b4665a85e63172bbe315a3df0a61d73f95cf4790bfa9f2c11",
+        "correctedFrom": null
+      },
+      "baseline": {
+        "value": 1317.59,
+        "asOf": "2026-12-04",
+        "benchmarkValue": null,
+        "benchmarkAsOf": null
       },
       "resolution": null
     }
