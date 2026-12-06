@@ -1,0 +1,548 @@
+/* ═══════════════════════════════════════════════════════════════
+   MOO:MARKETS 지표 터미널 스타일
+   기존 Daily MOO:conomy 디자인 토큰(styles.css + shared-shell.css) 재사용
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 상단 컨트롤·기준일 바 ── */
+.term-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background-color: var(--sheet-bg);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--divider-gd);
+  border-left: 1px solid var(--divider);
+  border-right: 1px solid var(--divider);
+}
+
+.term-range-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.term-range-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.term-range-label .colon {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.term-range-dates {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.term-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.term-win-btn {
+  appearance: none;
+  border: 1px solid var(--divider-gd);
+  background-color: var(--page-bg);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 13px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+
+.term-win-btn:hover {
+  color: var(--ink);
+  background-color: var(--sheet-alt);
+}
+
+.term-win-btn.active {
+  background-color: var(--ink);
+  color: var(--sheet-bg);
+  border-color: var(--ink);
+}
+
+/* ── 6개 지표 카드 그리드 ── */
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--divider-gd);
+  border-left: 1px solid var(--divider-gd);
+  margin-bottom: 36px;
+}
+
+.tcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 22px 18px;
+  background-color: var(--sheet-bg);
+  border-right: 1px solid var(--divider-gd);
+  border-bottom: 1px solid var(--divider-gd);
+  transition: background-color .15s;
+}
+
+.tcard:hover {
+  background-color: var(--sheet-alt);
+}
+
+.tcard.is-missing,
+.tcard.is-block {
+  background-color: var(--sheet-alt);
+}
+
+.tc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.tc-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tc-cat {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tc-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tc-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.tc-code {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--meta);
+  letter-spacing: 0.04em;
+}
+
+.tc-badge {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border: 1px solid var(--divider);
+  background-color: var(--page-bg);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-badge.up {
+  color: var(--red);
+  background-color: #FBECEA;
+  border-color: #E7C2BD;
+}
+
+.tc-badge.dn {
+  color: var(--blue);
+  background-color: #EAF0F7;
+  border-color: #C0D0E2;
+}
+
+.tc-badge.flat {
+  color: var(--muted);
+}
+
+.tc-badge.is-block {
+  color: var(--gold-deep);
+  background-color: var(--cream-hi);
+  border-color: var(--divider-gd);
+}
+
+.tc-badge.is-missing {
+  color: var(--meta);
+  background-color: var(--page-bg);
+  border-color: var(--divider);
+}
+
+/* ── 현재 스냅샷 수치 ── */
+.tc-snapshot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tc-val {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-daily-meta {
+  text-align: right;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--meta);
+  line-height: 1.35;
+}
+
+.tc-daily-meta strong {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ── 기간 비교 (시작 → 현재) ── */
+.tc-period {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  border-top: 1px dashed var(--divider);
+  border-bottom: 1px dashed var(--divider);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-period-flow {
+  color: var(--muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-period-flow b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tc-period-chg {
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tc-period-chg.up { color: var(--red); }
+.tc-period-chg.dn { color: var(--blue); }
+.tc-period-chg.flat { color: var(--meta); }
+
+/* ── 순수 SVG 스파크라인 ── */
+.tc-chart-wrap {
+  margin-bottom: 12px;
+}
+
+.tc-chart {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+/* ── 빈 상태 / 검증 보류 박스 (숫자 노출 금지) ── */
+.tc-status-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 14px;
+  margin: 4px 0 12px;
+  background-color: var(--page-bg);
+  border: 1px dashed var(--divider-gd);
+  text-align: center;
+}
+
+.tc-status-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.tcard.is-block .tc-status-title {
+  color: var(--gold-deep);
+}
+
+.tc-status-desc {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── 카드 하단 메타 (저/고, 출처) ── */
+.tc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  margin-top: auto;
+  border-top: 1px dotted var(--divider-gd);
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-source {
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── 최근 추이 표 섹션 ── */
+.term-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.term-section-head h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.term-section-sub {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--meta);
+}
+
+.term-table-wrap {
+  background-color: var(--sheet-bg);
+  border: 1px solid var(--divider-gd);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 28px;
+}
+
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.term-table th {
+  text-align: right;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-deep);
+  background-color: var(--sheet-alt);
+  border-bottom: 1px solid var(--divider-gd);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.term-table th:first-child,
+.term-table td:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background-color: var(--sheet-bg);
+  z-index: 1;
+}
+
+.term-table th:first-child {
+  background-color: var(--sheet-alt);
+}
+
+.term-table td {
+  text-align: right;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--ink);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.term-table tbody tr:hover td {
+  background-color: var(--sheet-alt);
+}
+
+.term-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tt-date {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tt-val {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.tt-chg {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.tt-chg.up { color: var(--red); }
+.tt-chg.dn { color: var(--blue); }
+.tt-chg.flat { color: var(--meta); }
+
+.tt-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.tt-status.is-block {
+  background-color: var(--cream-hi);
+  color: var(--gold-deep);
+}
+
+.tt-status.is-missing {
+  background-color: var(--page-bg);
+  color: var(--meta);
+}
+
+.term-table-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.term-more-btn {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+
+.term-more-btn:hover {
+  background-color: var(--ink);
+  color: var(--sheet-bg);
+}
+
+/* ── 출처·원칙 안내 카드 ── */
+.term-footnote {
+  background-color: var(--sheet-bg);
+  border: 1px solid var(--divider);
+  padding: 18px 20px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.term-footnote p {
+  margin: 0;
+}
+
+.term-footnote p + p {
+  margin-top: 8px;
+}
+
+.term-footnote strong {
+  color: var(--ink);
+}
+
+.term-empty-state {
+  padding: 28px 22px;
+  background-color: var(--sheet-bg);
+  border: 1px solid var(--divider);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* ── 반응형 ── */
+@media (max-width: 1024px) {
+  .term-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .term-toolbar {
+    padding: 14px 16px;
+  }
+  .term-grid {
+    grid-template-columns: 1fr;
+  }
+  .tcard {
+    padding: 18px 16px 16px;
+  }
+  .tc-val {
+    font-size: 25px;
+  }
+  .term-section-head h2 {
+    font-size: 19px;
+  }
+}
