@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>지표 터미널 개편 준비 중 · Daily MOO:conomy</title>
-<meta name="description" content="MOO:MARKETS 지표 터미널은 현재 개편 준비 중입니다. 오늘의 실제 시장 지표는 홈페이지 Market Pulse에서 확인하세요.">
+<title>MOO:MARKETS 지표 터미널 · Daily MOO:conomy</title>
+<meta name="description" content="코스피·코스닥·나스닥·S&P500·원/달러·브렌트 시장 지표의 일간 스냅샷과 최근 추이를 확인하는 MOO:MARKETS 지표 터미널입니다.">
 <link rel="canonical" href="https://mooconomy.co.kr/markets.html">
+<!-- test_linked_pages_integrity.py가 PR#14 noindex 정책 회귀를 검사하므로 별도 SEO 개방 결정 전까지 유지 -->
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -16,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,700;1,9..144,800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=84c1060">
 <link rel="stylesheet" href="shared-shell.css?v=84c1060">
+<link rel="stylesheet" href="markets.css?v=20261206">
 </head>
 <body data-root="">
 
@@ -43,22 +45,68 @@
 </nav>
 
 <div class="page-header">
-  <div class="ph-eyebrow">MOO<span class="colon" style="color:var(--gold)">:</span>MARKETS · 준비 중</div>
-  <h1 class="ph-title">지표 터미널, <em>개편</em> 준비 중입니다</h1>
-  <p class="ph-lede">이 페이지는 아직 실제 데이터에 연결되지 않은 시안입니다. 오늘의 실제 시장 지표는 홈페이지 Market Pulse에서 바로 확인할 수 있습니다.</p>
+  <div class="ph-eyebrow">MOO<span class="colon" style="color:var(--gold)">:</span>MARKETS · MARKET TERMINAL</div>
+  <h1 class="ph-title">지표 터미널</h1>
+  <p class="ph-lede">홈 Market Pulse와 동일한 저장소 원천만 읽어 코스피·코스닥·나스닥·S&amp;P500·원/달러·브렌트 흐름을 기록합니다. 원천에 없거나 검증 보류 중인 지표는 임의 수치를 채우지 않습니다.</p>
+  <div class="ph-meta" id="phMeta">
+    <span>발행 기준일 <b>불러오는 중…</b></span>
+    <span class="ph-meta-sep"></span>
+    <span>시장 마감일 <b>—</b></span>
+    <span class="ph-meta-sep"></span>
+    <span>출처 <b>—</b></span>
+  </div>
 </div>
 
 <main class="page-wrap">
-  <div class="qcard" style="max-width:640px;">
-    <p style="font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.7;margin:0;">
-      MOO:MARKETS 지표 터미널은 코스피·코스닥·나스닥·환율·유가를 한 화면에서 보는 대시보드로 준비 중이며,
-      실제 데이터 연동 시점은 별도로 안내합니다. 지금은 예시(데모) 화면조차 제공하지 않습니다 — 실제 값과
-      혼동될 수 있는 숫자를 이 페이지에 두지 않습니다.
-    </p>
-    <p style="font-family:var(--sans);font-size:14px;margin:16px 0 0;">
-      <a href="/#pulse" style="color:var(--gold-deep);font-weight:700;">← 홈페이지 Market Pulse로 돌아가기</a>
-    </p>
+  <div class="term-toolbar">
+    <div class="term-range-info">
+      <span class="term-range-label">MOO<span class="colon">:</span>PULSE TERMINAL</span>
+      <span class="term-range-dates" id="termRangeDates">원천 데이터를 불러오는 중…</span>
+    </div>
+    <div class="term-controls" role="group" aria-label="조회 기간 선택">
+      <button type="button" class="term-win-btn active" data-days="14" aria-pressed="true">14일</button>
+      <button type="button" class="term-win-btn" data-days="30" aria-pressed="false">30일</button>
+      <button type="button" class="term-win-btn" data-days="90" aria-pressed="false">90일</button>
+    </div>
   </div>
+
+  <div class="term-empty-state" id="termEmpty" hidden></div>
+
+  <section class="term-grid" id="termGrid" aria-label="주요 시장 지표 카드">
+    <div class="qcard" style="grid-column:1/-1;">지표 데이터를 불러오는 중…</div>
+  </section>
+
+  <section id="termTableSection" hidden aria-label="최근 추이 기록 표">
+    <div class="term-section-head">
+      <h2>최근 추이 기록</h2>
+      <span class="term-section-sub" id="termTableSub"></span>
+    </div>
+    <div class="term-table-wrap">
+      <table class="term-table">
+        <thead>
+          <tr>
+            <th scope="col">기준일</th>
+            <th scope="col">코스피</th>
+            <th scope="col">코스닥</th>
+            <th scope="col">나스닥</th>
+            <th scope="col">S&amp;P500</th>
+            <th scope="col">원/달러</th>
+            <th scope="col">브렌트</th>
+          </tr>
+        </thead>
+        <tbody id="termTableBody"></tbody>
+      </table>
+    </div>
+    <div class="term-table-actions">
+      <button type="button" class="term-more-btn" id="termTableMore" hidden></button>
+      <a href="/#pulse" style="font-family:var(--sans);font-size:13px;font-weight:700;color:var(--gold-deep);">← 홈페이지 Market Pulse로 돌아가기</a>
+    </div>
+  </section>
+
+  <aside class="term-footnote" aria-label="데이터 원칙 및 출처">
+    <p><strong>출처 및 기준 안내:</strong> <span id="termSourceList">data/home.json · data/history/*.json</span></p>
+    <p><strong>표기 원칙:</strong> 원천에 없는 지표는 <b>데이터 없음</b>으로, 교차 검증이 보류된 지표는 수치를 노출하지 않고 <b>검증 보류</b>로 표기합니다. 과거 휴장일은 저장소에 기록된 직전 유효 거래일 데이터를 사용합니다.</p>
+  </aside>
 </main>
 
 <footer class="foot">
@@ -103,5 +151,6 @@
   </div>
 </nav>
 
+<script src="markets.js?v=20261206"></script>
 </body>
 </html>
