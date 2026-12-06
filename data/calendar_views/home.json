@@ -1,17 +1,19 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T02:33:01.815723+00:00",
+  "generatedAt": "2026-12-06T01:49:12.514861+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-12-05",
-    "to": "2026-12-19"
+    "from": "2026-12-06",
+    "to": "2026-12-20"
   },
   "freshness": {
-    "status": "fresh",
-    "lastSuccessfulAt": "2026-12-05T02:33:01.815730+00:00",
-    "failedSources": [],
+    "status": "partial",
+    "lastSuccessfulAt": "2026-12-06T01:49:12.514869+00:00",
+    "failedSources": [
+      "fred"
+    ],
     "sources": {
-      "fred": "ok",
+      "fred": "failed",
       "bok": "ok",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
@@ -45,44 +47,13 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814864+00:00",
+      "updatedAt": "2026-12-06T01:49:12.514113+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
           "sourceName": "Federal Reserve",
           "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
-      "title": "Consumer Price Index",
-      "originalTitle": "Consumer Price Index",
-      "titleKo": "소비자물가지수(CPI)",
-      "country": "US",
-      "category": "macro",
-      "importance": "high",
-      "scheduledDate": "2026-12-10",
-      "scheduledAt": "2026-12-10T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-      "sourceEventId": "10",
-      "updatedAt": "2026-12-05T02:33:01.813943+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-          "sourceTier": "official_aggregator"
         }
       ]
     },
@@ -107,75 +78,13 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814893+00:00",
+      "updatedAt": "2026-12-06T01:49:12.514135+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
           "sourceName": "KRX",
           "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
           "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "fred-advance-monthly-sales-for-retail-and-food-services-2026-12-16-a655f545d215",
-      "title": "Advance Monthly Sales for Retail and Food Services",
-      "originalTitle": "Advance Monthly Sales for Retail and Food Services",
-      "titleKo": "미국 소매판매 속보",
-      "country": "US",
-      "category": "macro",
-      "importance": "high",
-      "scheduledDate": "2026-12-16",
-      "scheduledAt": "2026-12-16T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
-      "sourceEventId": "9",
-      "updatedAt": "2026-12-05T02:33:01.813970+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
-          "sourceTier": "official_aggregator"
-        }
-      ]
-    },
-    {
-      "id": "fred-producer-price-index-2026-12-15-eefd3fed0740",
-      "title": "Producer Price Index",
-      "originalTitle": "Producer Price Index",
-      "titleKo": "생산자물가지수(PPI)",
-      "country": "US",
-      "category": "macro",
-      "importance": "medium",
-      "scheduledDate": "2026-12-15",
-      "scheduledAt": "2026-12-15T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
-      "sourceEventId": "46",
-      "updatedAt": "2026-12-05T02:33:01.813963+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
-          "sourceTier": "official_aggregator"
         }
       ]
     },
@@ -200,7 +109,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814001+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513491+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -231,7 +140,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814010+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513511+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -262,7 +171,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814022+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513519+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -293,7 +202,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814031+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513526+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -324,44 +233,13 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814038+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513532+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "BOK",
           "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
           "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "fred-u-s-import-and-export-price-indexes-2026-12-17-7bcd2c3bd089",
-      "title": "U.S. Import and Export Price Indexes",
-      "originalTitle": "U.S. Import and Export Price Indexes",
-      "titleKo": "미국 수출입 물가지수",
-      "country": "US",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-17",
-      "scheduledAt": "2026-12-17T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
-      "sourceEventId": "188",
-      "updatedAt": "2026-12-05T02:33:01.813977+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
-          "sourceTier": "official_aggregator"
         }
       ]
     }

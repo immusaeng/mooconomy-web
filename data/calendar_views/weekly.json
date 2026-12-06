@@ -1,17 +1,19 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T02:33:01.815723+00:00",
+  "generatedAt": "2026-12-06T01:49:12.514861+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-12-05",
-    "to": "2026-12-12"
+    "from": "2026-12-06",
+    "to": "2026-12-13"
   },
   "freshness": {
-    "status": "fresh",
-    "lastSuccessfulAt": "2026-12-05T02:33:01.815730+00:00",
-    "failedSources": [],
+    "status": "partial",
+    "lastSuccessfulAt": "2026-12-06T01:49:12.514869+00:00",
+    "failedSources": [
+      "fred"
+    ],
     "sources": {
-      "fred": "ok",
+      "fred": "failed",
       "bok": "ok",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
@@ -45,44 +47,13 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814864+00:00",
+      "updatedAt": "2026-12-06T01:49:12.514113+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
           "sourceName": "Federal Reserve",
           "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
           "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
-      "title": "Consumer Price Index",
-      "originalTitle": "Consumer Price Index",
-      "titleKo": "소비자물가지수(CPI)",
-      "country": "US",
-      "category": "macro",
-      "importance": "high",
-      "scheduledDate": "2026-12-10",
-      "scheduledAt": "2026-12-10T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-      "sourceEventId": "10",
-      "updatedAt": "2026-12-05T02:33:01.813943+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-          "sourceTier": "official_aggregator"
         }
       ]
     },
@@ -107,7 +78,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814893+00:00",
+      "updatedAt": "2026-12-06T01:49:12.514135+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -138,7 +109,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814001+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513491+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -169,7 +140,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-05T02:33:01.814010+00:00",
+      "updatedAt": "2026-12-06T01:49:12.513511+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -203,7 +174,7 @@
         "sourceTier": "official",
         "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "sourceEventId": null,
-        "updatedAt": "2026-12-05T02:33:01.814864+00:00",
+        "updatedAt": "2026-12-06T01:49:12.514113+00:00",
         "confidence": "confirmed",
         "sourceRefs": [
           {
@@ -234,7 +205,7 @@
         "sourceTier": "official",
         "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
         "sourceEventId": null,
-        "updatedAt": "2026-12-05T02:33:01.814010+00:00",
+        "updatedAt": "2026-12-06T01:49:12.513511+00:00",
         "confidence": "single_source",
         "sourceRefs": [
           {
@@ -246,37 +217,6 @@
       }
     ],
     "2026-12-10": [
-      {
-        "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
-        "title": "Consumer Price Index",
-        "originalTitle": "Consumer Price Index",
-        "titleKo": "소비자물가지수(CPI)",
-        "country": "US",
-        "category": "macro",
-        "importance": "high",
-        "scheduledDate": "2026-12-10",
-        "scheduledAt": "2026-12-10T22:30:00+09:00",
-        "timezone": "Asia/Seoul",
-        "timePrecision": "datetime",
-        "status": "scheduled",
-        "previous": null,
-        "consensus": null,
-        "actual": null,
-        "unit": null,
-        "sourceName": "FRED",
-        "sourceTier": "official_aggregator",
-        "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-        "sourceEventId": "10",
-        "updatedAt": "2026-12-05T02:33:01.813943+00:00",
-        "confidence": "single_source",
-        "sourceRefs": [
-          {
-            "sourceName": "FRED",
-            "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-            "sourceTier": "official_aggregator"
-          }
-        ]
-      },
       {
         "id": "rules-kospi200-simultaneous-expiry-2026-12-10-c4854dd9e561",
         "title": "KOSPI 200 Futures & Options Simultaneous Expiry",
@@ -298,7 +238,7 @@
         "sourceTier": "official",
         "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
         "sourceEventId": null,
-        "updatedAt": "2026-12-05T02:33:01.814893+00:00",
+        "updatedAt": "2026-12-06T01:49:12.514135+00:00",
         "confidence": "confirmed",
         "sourceRefs": [
           {
@@ -331,7 +271,7 @@
         "sourceTier": "official",
         "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
         "sourceEventId": null,
-        "updatedAt": "2026-12-05T02:33:01.814001+00:00",
+        "updatedAt": "2026-12-06T01:49:12.513491+00:00",
         "confidence": "single_source",
         "sourceRefs": [
           {
