@@ -301,6 +301,7 @@ h1, h2, h3, h4 { margin: 0; }
   letter-spacing: -0.02em;
   word-break: keep-all;
   color: var(--ink);
+  margin-bottom: 18px; /* deck 숨김 시 Signals 박스와 붙음 방지 (deck margin-top 18과 겹쳐 합쳐짐) */
 }
 /* (2026-09-21) 헤드라인이 실제로 2줄 이상 줄바꿈될 때만(home-data.js
    renderCover()가 렌더된 높이를 재서 붙임) TODAY'S HEADLINE 라벨/CH·I

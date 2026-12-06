@@ -470,7 +470,7 @@
     if (status !== 'fresh' && status !== 'partial') return null;
     var events = Array.isArray(view.events) ? view.events : [];
     if (!events.length) return null;
-    return events.map(function (e) {
+    return events.slice().sort(function (a, b) { return a.scheduledDate < b.scheduledDate ? -1 : a.scheduledDate > b.scheduledDate ? 1 : 0; }).map(function (e) {
       return {
         id: e.id, time: e.scheduledDate, country: e.country,
         title: e.titleKo || e.title, originalTitle: e.originalTitle || e.title,
@@ -554,9 +554,8 @@
           '</div>' +
         '</li>';
       }).join('');
-      $('calSideRange').textContent = 'D-0 → D-' + Math.max.apply(null, upcoming.map(function (e) {
-        return Math.round((new Date(e.time) - new Date(todayStr)) / 86400000);
-      }));
+      var dd = function (e) { return Math.round((new Date(e.time) - new Date(todayStr)) / 86400000); };
+      $('calSideRange').textContent = 'D-' + dd(upcoming[0]) + ' → D-' + dd(upcoming[upcoming.length - 1]);
     }
   }
 
