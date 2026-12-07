@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T06:42:57+09:00",
+  "updatedAt": "2026-12-08T06:44:06+09:00",
   "claims": {
     "2026-07-19-c1": {
       "schemaVersion": 1,
@@ -5823,7 +5823,7 @@
       },
       "thresholdRuleId": "pct_020",
       "confidence": null,
-      "status": "unresolved",
+      "status": "hit",
       "revision": {
         "version": 1,
         "contentHash": "9125399baac86c9b4665a85e63172bbe315a3df0a61d73f95cf4790bfa9f2c11",
@@ -5834,6 +5834,66 @@
         "asOf": "2026-12-04",
         "benchmarkValue": null,
         "benchmarkAsOf": null
+      },
+      "resolution": {
+        "resolutionId": "2026-12-05-c1-res",
+        "claimId": "2026-12-05-c1",
+        "resolvedAt": "2026-12-08T06:43:56+09:00",
+        "verdict": "hit",
+        "metricId": "usdkrw",
+        "comparisonType": "absolute_return",
+        "startValue": 1317.59,
+        "endValue": 1313.06,
+        "changeValue": -0.34380953103772594,
+        "changeUnit": "%",
+        "benchmarkMetricId": null,
+        "benchmarkStartValue": null,
+        "benchmarkEndValue": null,
+        "neutralLower": -0.2,
+        "neutralUpper": 0.2,
+        "neutralBand": 0.2,
+        "dataProvider": "FinanceDataReader",
+        "sourceUrl": "",
+        "observedAt": "2026-12-07",
+        "explanation": "실제 변화가 예상한 하락 방향과 일치했습니다."
+      }
+    },
+    "2026-12-08-c1": {
+      "schemaVersion": 1,
+      "claimId": "2026-12-08-c1",
+      "publicationId": "2026-12-08",
+      "issuedAt": "2026-12-08T06:44:06+09:00",
+      "dataCutoffAt": "2026-12-08T06:44:06+09:00",
+      "lockedAt": "2026-12-08T06:44:06+09:00",
+      "claimMode": "auto",
+      "verificationType": "proxy",
+      "topic": "나스닥 vs S&P500 상대성과(LLM 후보, 1거래일)",
+      "sourceNewsIds": [],
+      "observationText": "나스닥은 전일 대비 -1.49%, S&P500는 -1.02% — 상대 괴리 -0.47%p.",
+      "interpretationText": "나스닥이 S&P500 대비 상대적으로 약세를 유지하는지가 확인 대상입니다.",
+      "claimText": "나스닥이 S&P500 대비 약세를 이어갈까요?",
+      "metricId": "nasdaq",
+      "benchmarkMetricId": "sp500",
+      "comparisonType": "excess_return",
+      "expectedDirection": "down",
+      "horizon": {
+        "type": "next_close",
+        "market": "US",
+        "resolutionAt": "2026-12-09"
+      },
+      "thresholdRuleId": "pct_030",
+      "confidence": null,
+      "status": "unresolved",
+      "revision": {
+        "version": 1,
+        "contentHash": "f1137bdca9283745a323bf1cfa17158dd1f58b026a18bbc0c5eeb64488cfbf3c",
+        "correctedFrom": null
+      },
+      "baseline": {
+        "value": 23826.04,
+        "asOf": "2026-12-07",
+        "benchmarkValue": 7222.54,
+        "benchmarkAsOf": "2026-12-07"
       },
       "resolution": null
     }
