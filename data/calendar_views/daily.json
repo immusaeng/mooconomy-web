@@ -1,19 +1,17 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-06T01:49:12.514861+00:00",
+  "generatedAt": "2026-12-07T01:57:36.498498+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-12-06",
-    "to": "2026-12-08"
+    "from": "2026-12-07",
+    "to": "2026-12-09"
   },
   "freshness": {
-    "status": "partial",
-    "lastSuccessfulAt": "2026-12-06T01:49:12.514869+00:00",
-    "failedSources": [
-      "fred"
-    ],
+    "status": "fresh",
+    "lastSuccessfulAt": "2026-12-07T01:57:36.498503+00:00",
+    "failedSources": [],
     "sources": {
-      "fred": "failed",
+      "fred": "ok",
       "bok": "ok",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
@@ -25,5 +23,37 @@
       "rules": "ok"
     }
   },
-  "events": []
+  "events": [
+    {
+      "id": "fomc-2026-12-09",
+      "title": "FOMC Interest Rate Decision (with SEP)",
+      "originalTitle": "FOMC Interest Rate Decision (with SEP)",
+      "titleKo": "FOMC 금리 결정 (경제전망 포함)",
+      "country": "US",
+      "category": "monetary_policy",
+      "importance": "high",
+      "scheduledDate": "2026-12-09",
+      "scheduledAt": "2026-12-10T04:00:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "Federal Reserve",
+      "sourceTier": "official",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "sourceEventId": null,
+      "updatedAt": "2026-12-07T01:57:36.497834+00:00",
+      "confidence": "confirmed",
+      "sourceRefs": [
+        {
+          "sourceName": "Federal Reserve",
+          "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "sourceTier": "official"
+        }
+      ]
+    }
+  ]
 }
