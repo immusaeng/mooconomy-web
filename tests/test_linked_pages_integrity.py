@@ -86,7 +86,16 @@ class MooQDataIntegrityTests(unittest.TestCase):
         cls.questions_html = read("questions/index.html")
 
     def test_question_record_count_matches_claims_store(self):
-        self.assertEqual(len(self.records), len(self.claims))
+        # dryrun_output/question_records.json은 자동 갱신되지 않는 스냅샷이므로
+        # 해당 스냅샷의 issued_at 날짜 범위(최솟값~최댓값) 내 claims_store.claims(issuedAt)와 비교한다.
+        self.assertTrue(self.records, "question_records.json is empty")
+        record_dates = [r["issued_at"][:10] for r in self.records]
+        min_date, max_date = min(record_dates), max(record_dates)
+        claims_in_window = [
+            c for c in self.claims.values()
+            if min_date <= (c.get("issuedAt") or "")[:10] <= max_date
+        ]
+        self.assertEqual(len(self.records), len(claims_in_window))
 
     def test_no_percent_unit_on_index_or_fx_results(self):
         """kospi/kosdaq/nasdaq/sp500/usdkrw는 '%'가 붙으면 안 된다
