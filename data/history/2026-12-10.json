@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T06:44:46+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5260.88,
+      "change": -1.2674,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 724.63,
+      "change": -0.6717,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24063.38,
+      "change": 0.1551,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7258.07,
+      "change": 0.0136,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1318.78,
+      "change": 0.53,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 4.94,
+      "change": -0.06,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 82.3,
+      "change": 0.01,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 20.73,
+      "change": -5.0389,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5260.88,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 724.63,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24063.38,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7258.07,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1318.78,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 4.94,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 82.3,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 20.73,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3858.9,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 104.6,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 88.11,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 50735.17,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 60012.33,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3639.59,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.18
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 0.75
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.6
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-10-미국 소비자물가(CPI)",
+      "time": "2026-12-10",
+      "country": "US",
+      "title": "미국 소비자물가(CPI)",
+      "importance": "high"
+    },
+    {
+      "id": "us-2026-12-15-미국 생산자물가(PPI)",
+      "time": "2026-12-15",
+      "country": "US",
+      "title": "미국 생산자물가(PPI)",
+      "importance": "medium"
+    }
+  ],
+  "marketTemperature": {
+    "label": "cautious",
+    "displayLabel": "경계",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "연준의 금리 인상 및 내년 추가 인상 시사로 인한 글로벌 긴축 장기화 경계",
+    "국내 증시에서 외국인의 9,306억원 규모 순매도 출회"
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-07",
+    "source": "calendar_events.json",
+    "events": [
+      {
+        "id": "fomc-2026-12-09",
+        "date": "2026-12-10",
+        "us_date": null,
+        "at": "2026-12-10T04:00:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "monetary_policy",
+        "title": "FOMC 금리 결정 (경제전망 포함)",
+        "ord": null
+      },
+      {
+        "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
+        "date": "2026-12-10",
+        "us_date": null,
+        "at": "2026-12-10T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "소비자물가지수(CPI)",
+        "ord": null
+      },
+      {
+        "id": "us-earn-2026-12-09-브로드컴",
+        "date": "2026-12-10",
+        "us_date": "2026-12-09",
+        "at": null,
+        "country": "US",
+        "importance": "medium",
+        "category": "earnings",
+        "title": "브로드컴 실적 · 새벽 발표",
+        "ord": 8
+      }
+    ]
+  }
+}
