@@ -1,19 +1,17 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-09T04:55:51.764023+00:00",
+  "generatedAt": "2026-12-10T08:55:28.528009+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-12-09",
-    "to": "2026-12-11"
+    "from": "2026-12-10",
+    "to": "2026-12-12"
   },
   "freshness": {
-    "status": "partial",
-    "lastSuccessfulAt": "2026-12-09T04:55:51.764026+00:00",
-    "failedSources": [
-      "fred"
-    ],
+    "status": "fresh",
+    "lastSuccessfulAt": "2026-12-10T08:55:28.528017+00:00",
+    "failedSources": [],
     "sources": {
-      "fred": "failed",
+      "fred": "ok",
       "bok": "ok",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
@@ -27,15 +25,15 @@
   },
   "events": [
     {
-      "id": "fomc-2026-12-09",
-      "title": "FOMC Interest Rate Decision (with SEP)",
-      "originalTitle": "FOMC Interest Rate Decision (with SEP)",
-      "titleKo": "FOMC 금리 결정 (경제전망 포함)",
+      "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
+      "title": "Consumer Price Index",
+      "originalTitle": "Consumer Price Index",
+      "titleKo": "소비자물가지수(CPI)",
       "country": "US",
-      "category": "monetary_policy",
+      "category": "macro",
       "importance": "high",
-      "scheduledDate": "2026-12-09",
-      "scheduledAt": "2026-12-10T04:00:00+09:00",
+      "scheduledDate": "2026-12-10",
+      "scheduledAt": "2026-12-10T22:30:00+09:00",
       "timezone": "Asia/Seoul",
       "timePrecision": "datetime",
       "status": "scheduled",
@@ -43,17 +41,17 @@
       "consensus": null,
       "actual": null,
       "unit": null,
-      "sourceName": "Federal Reserve",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-09T04:55:51.763642+00:00",
-      "confidence": "confirmed",
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
+      "sourceEventId": "10",
+      "updatedAt": "2026-12-10T08:55:28.526620+00:00",
+      "confidence": "single_source",
       "sourceRefs": [
         {
-          "sourceName": "Federal Reserve",
-          "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          "sourceTier": "official"
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
+          "sourceTier": "official_aggregator"
         }
       ]
     },
@@ -78,7 +76,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-09T04:55:51.763652+00:00",
+      "updatedAt": "2026-12-10T08:55:28.527266+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
