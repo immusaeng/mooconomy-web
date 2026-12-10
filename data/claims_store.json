@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T06:44:46+09:00",
+  "updatedAt": "2026-12-11T06:42:53+09:00",
   "claims": {
     "2026-07-19-c1": {
       "schemaVersion": 1,
@@ -6005,7 +6005,7 @@
       },
       "thresholdRuleId": "pct_030",
       "confidence": null,
-      "status": "unresolved",
+      "status": "miss",
       "revision": {
         "version": 1,
         "contentHash": "2d0d6319418eb447f02437eaa3404c4105ff2b4f88375243b3a7f7629e21974a",
@@ -6016,6 +6016,66 @@
         "asOf": "2026-12-09",
         "benchmarkValue": 724.63,
         "benchmarkAsOf": "2026-12-09"
+      },
+      "resolution": {
+        "resolutionId": "2026-12-10-c1-res",
+        "claimId": "2026-12-10-c1",
+        "resolvedAt": "2026-12-11T06:42:50+09:00",
+        "verdict": "miss",
+        "metricId": "nasdaq",
+        "comparisonType": "excess_return",
+        "startValue": 24063.38,
+        "endValue": 23334.34,
+        "changeValue": -4.2923792089312185,
+        "changeUnit": "%",
+        "benchmarkMetricId": "kosdaq",
+        "benchmarkStartValue": 724.63,
+        "benchmarkEndValue": 733.78,
+        "neutralLower": -0.3,
+        "neutralUpper": 0.3,
+        "neutralBand": 0.3,
+        "dataProvider": "FinanceDataReader",
+        "sourceUrl": "",
+        "observedAt": "2026-12-10",
+        "explanation": "실제 변화가 예상한 상승 방향과 다르게 움직였습니다."
+      }
+    },
+    "2026-12-11-c1": {
+      "schemaVersion": 1,
+      "claimId": "2026-12-11-c1",
+      "publicationId": "2026-12-11",
+      "issuedAt": "2026-12-11T06:42:53+09:00",
+      "dataCutoffAt": "2026-12-11T06:42:53+09:00",
+      "lockedAt": "2026-12-11T06:42:53+09:00",
+      "claimMode": "auto",
+      "verificationType": "proxy",
+      "topic": "나스닥 vs 코스피 상대성과(LLM 후보, 1거래일)",
+      "sourceNewsIds": [],
+      "observationText": "나스닥은 전일 대비 -3.03%, 코스피는 +1.71% — 상대 괴리 -4.74%p.",
+      "interpretationText": "나스닥이 코스피 대비 상대적으로 약세를 유지하는지가 확인 대상입니다.",
+      "claimText": "나스닥이 코스피 대비 약세를 이어갈까요?",
+      "metricId": "nasdaq",
+      "benchmarkMetricId": "kospi",
+      "comparisonType": "excess_return",
+      "expectedDirection": "down",
+      "horizon": {
+        "type": "next_close",
+        "market": "US",
+        "resolutionAt": "2026-12-12"
+      },
+      "thresholdRuleId": "pct_030",
+      "confidence": null,
+      "status": "unresolved",
+      "revision": {
+        "version": 1,
+        "contentHash": "11fea65d601c5c25c8bb26a16143218cdc0f785640fc431f05b7d97596712b0b",
+        "correctedFrom": null
+      },
+      "baseline": {
+        "value": 23334.34,
+        "asOf": "2026-12-10",
+        "benchmarkValue": 5351.09,
+        "benchmarkAsOf": "2026-12-10"
       },
       "resolution": null
     }

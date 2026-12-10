@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T06:42:53+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5351.09,
+      "change": 1.7147,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 733.78,
+      "change": 1.2627,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 23334.34,
+      "change": -3.0297,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7046.57,
+      "change": -2.914,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1329.32,
+      "change": 10.54,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 4.93,
+      "change": -0.01,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 81.47,
+      "change": -0.66,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 26.23,
+      "change": 26.5316,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5351.09,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 733.78,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 23334.34,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7046.57,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1329.32,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 4.93,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 81.47,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 26.23,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3708.1,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 105.72,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 89.69,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 49148.59,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 59354.99,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3635.07,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.14
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 0.75
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.65
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-15-미국 생산자물가(PPI)",
+      "time": "2026-12-15",
+      "country": "US",
+      "title": "미국 생산자물가(PPI)",
+      "importance": "medium"
+    }
+  ],
+  "marketTemperature": {
+    "label": "risk_off",
+    "displayLabel": "위험회피",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "미 연준의 긴축 기조 유지 우려 및 AI 산업 자금 조달 균열 소음",
+    "국내 저평가 인식 및 정부 자본시장 정상화 정책에 대한 기대감"
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-07",
+    "source": "calendar_events.json",
+    "events": [
+      {
+        "id": "fomc-2026-12-09",
+        "date": "2026-12-10",
+        "us_date": null,
+        "at": "2026-12-10T04:00:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "monetary_policy",
+        "title": "FOMC 금리 결정 (경제전망 포함)",
+        "ord": null
+      },
+      {
+        "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
+        "date": "2026-12-10",
+        "us_date": null,
+        "at": "2026-12-10T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "소비자물가지수(CPI)",
+        "ord": null
+      },
+      {
+        "id": "us-earn-2026-12-09-브로드컴",
+        "date": "2026-12-10",
+        "us_date": "2026-12-09",
+        "at": null,
+        "country": "US",
+        "importance": "medium",
+        "category": "earnings",
+        "title": "브로드컴 실적 · 새벽 발표",
+        "ord": 8
+      }
+    ]
+  }
+}
