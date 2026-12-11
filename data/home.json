@@ -1,25 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T06:42:43+09:00",
-  "publishDate": "2026-12-11",
-  "marketDateKr": "2026-12-10",
-  "marketDateUs": "2026-12-10",
+  "generatedAt": "2026-12-12T06:42:59+09:00",
+  "publishDate": "2026-12-12",
+  "marketDateKr": "2026-12-11",
+  "marketDateUs": "2026-12-11",
   "isDelayed": true,
   "status": "ok",
   "marketTemperature": {
-    "label": "risk_off",
-    "displayLabel": "위험회피",
-    "summary": "간밤 미국 증시의 하락과 VIX 26.23을 기록한 불안 구간 속에서, 국내 증시는 상승 흐름을 보였으나 전반적인 위험회피 심리가 관찰됩니다.",
+    "label": "cautious",
+    "displayLabel": "경계",
+    "summary": "국내 증시가 -5.36% 하락하고 VIX가 23.25를 기록하며 경계 구간으로 진입한 것으로 보입니다. 외국인의 26,647억원 규모 코스피 순매도가 관찰됩니다.",
     "reasons": [
-      "간밤 미국 증시 평균 -3.02% 하락",
-      "국내 증시 +1.71% 상승",
-      "VIX 26.23로 불안 구간",
-      "원/달러 +0.80%(원화 약세)",
-      "외국인 코스피 순매도 5,429억원"
+      "국내 증시 -5.36% 하락",
+      "VIX 23.25로 경계 구간",
+      "외국인 코스피 순매도 26,647억원"
     ],
     "watchItems": [
       "VIX 변동성",
-      "원/달러 환율",
       "외국인 수급"
     ],
     "status": "ok"
@@ -28,19 +25,19 @@
     {
       "id": "overnight-global",
       "title": "간밤 글로벌 시장",
-      "text": "나스닥과 S&P500 등 주요 미국 증시가 일제히 하락하고 VIX가 26.23을 나타내며 글로벌 시장 전반에 하방 압력이 작용한 것으로 보입니다.",
+      "text": "간밤 뉴욕증시에서 나스닥은 +1.09%, S&P500은 +0.28% 상승했으며 다우는 -0.31% 하락했습니다. VIX는 23.25, 미국채 10년물 금리는 4.88%로 나타났습니다.",
       "status": "ok"
     },
     {
       "id": "today-domestic",
       "title": "전일 국내 시장",
-      "text": "전일 국내 시장에서는 코스피와 코스닥이 각각 상승 마감했으나, 외국인의 순매도와 원/달러 환율 상승이 동반된 모습이 나타났습니다.",
+      "text": "전일 국내 시장에서는 코스피가 -5.36%, 코스닥이 -3.53% 하락했습니다. 외국인이 코스피에서 26,647억원을 순매도했고 원/달러 환율은 -0.34% 변동했습니다.",
       "status": "ok"
     },
     {
       "id": "today-checkpoint",
       "title": "오늘의 체크포인트",
-      "text": "간밤 글로벌 시장의 위험회피 기조와 국내의 엇갈린 수급 흐름 속에서, 시장은 지표 변화를 주시하며 신중한 방어 태세를 취하는 분위기입니다.",
+      "text": "외국인 수급 이탈과 변동성 지표가 맞물리면서, 시장은 적극적인 대응보다 신중한 흐름을 이어가는 분위기입니다.",
       "status": "ok"
     }
   ],
@@ -49,17 +46,17 @@
       {
         "role": "방향 전환",
         "label": "코스피",
-        "detail": "코스피가 전일 하락 흐름에서 2026-12-10 기준 상승으로 전환됐습니다(5,351.09)."
+        "detail": "코스피가 전일 상승 흐름에서 2026-12-11 기준 하락으로 전환됐습니다(5,064.32)."
       },
       {
         "role": "새 동인",
         "label": "동인 변화",
-        "detail": "새로 등장한 동인이 관측됩니다: 국내 저평가 인식 및 정부 자본시장 정상화 정책에 대한 기대감"
+        "detail": "새로 등장한 동인이 관측됩니다: 외국인의 대규모 매도세가 코스피 급락을 주도함"
       },
       {
         "role": "변화폭 1위",
         "label": "VIX",
-        "detail": "오늘 변화 폭이 가장 큰 지표는 VIX입니다(+26.53%)."
+        "detail": "오늘 변화 폭이 가장 큰 지표는 VIX입니다(-11.36%)."
       }
     ],
     "topologyId": "DELTA_MODEL_V1",
@@ -72,226 +69,211 @@
       {
         "id": "foreign",
         "label": "외국인 수급",
-        "value": -5429,
-        "displayValue": "-5,429억원",
+        "value": -26647,
+        "displayValue": "-26,647억원",
         "direction": "down",
         "status": "ok"
       },
       {
         "id": "institution",
         "label": "기관 수급",
-        "value": 1575,
-        "displayValue": "+1,575억원",
-        "direction": "up",
+        "value": -5203,
+        "displayValue": "-5,203억원",
+        "direction": "down",
         "status": "ok"
       },
       {
         "id": "individual",
         "label": "개인 수급",
-        "value": -5682,
-        "displayValue": "-5,682억원",
-        "direction": "down",
+        "value": 23093,
+        "displayValue": "+23,093억원",
+        "direction": "up",
         "status": "ok"
       },
       {
         "id": "usdkrw",
         "label": "원/달러",
-        "value": 1329.32,
-        "displayValue": "1,329.3원",
-        "direction": "up",
+        "value": 1324.86,
+        "displayValue": "1,324.9원",
+        "direction": "down",
         "status": "ok"
       },
       {
         "id": "leading-sector",
         "label": "주도 업종",
-        "value": 5.9,
-        "displayValue": "창업투자 +5.90%",
+        "value": 1.39,
+        "displayValue": "가정용품 +1.39%",
         "direction": "up",
         "status": "ok"
       }
     ],
-    "summary": "외국인과 개인이 각각 순매도를 기록한 반면 기관은 순매수세를 보였고, 창업투자 업종이 상승 주도 업종으로 관찰됩니다.",
+    "summary": "외국인 수급 -26,647억원, 기관 수급 -5,203억원, 개인 수급 +23,093억원, 원/달러 1,324.9원, 주도 업종 가정용품 +1.39%.",
     "status": "ok"
   },
   "risks": [
     {
-      "id": "vix-volatility",
-      "title": "변동성 확대 국면",
-      "detail": "VIX가 26.23으로 전일 대비 큰 폭으로 상승하며 시장 내 변동성이 확대되는 국면이 나타나고 있습니다.",
+      "id": "foreign-outflow",
+      "title": "외국인 수급 이탈",
+      "detail": "외국인의 코스피 순매도 규모가 26,647억원에 달하는 점이 관찰됩니다.",
       "level": "주의",
       "status": "ok"
     },
     {
-      "id": "foreign-outflow",
-      "title": "외국인 수급 이탈",
-      "detail": "외국인 투자자가 코스피 시장에서 5,429억원을 순매도하며 수급 이탈 흐름이 관찰됩니다.",
+      "id": "vix-volatility",
+      "title": "변동성 확대 국면",
+      "detail": "VIX가 23.25를 기록하며 전일 대비 -11.36% 변동성을 보이고 있습니다.",
       "level": "주의",
       "status": "ok"
-    }
-  ],
-  "calendar": [
+    },
     {
-      "id": "us-2026-12-15-미국 생산자물가(PPI)",
-      "time": "2026-12-15",
-      "country": "US",
-      "title": "미국 생산자물가(PPI)",
-      "importance": "medium",
+      "id": "kr-swing",
+      "title": "국내 증시 큰 변동",
+      "detail": "코스피가 -5.36% 큰 폭으로 하락한 흐름이 나타납니다.",
+      "level": "관찰",
       "status": "ok"
     }
   ],
+  "calendar": [],
   "news": {
     "items": [
       {
-        "id": "news-매일경제-“맘껏 써도 360조 남네요”…삼전닉스 여윳돈, 배당으로 풀라는 한은",
+        "id": "news-매일경제-“휴가때 유럽 갔다가 비행기안에서 3일”…가깝고 싼 日·中 뜬다",
         "category": "news",
         "source": "매일경제",
-        "title": "“맘껏 써도 360조 남네요”…삼전닉스 여윳돈, 배당으로 풀라는 한은",
-        "url": "https://www.mk.co.kr/news/economy/12231557",
-        "publishedAt": "2026-12-11",
+        "title": "“휴가때 유럽 갔다가 비행기안에서 3일”…가깝고 싼 日·中 뜬다",
+        "url": "https://www.mk.co.kr/news/economy/12232448",
+        "publishedAt": "2026-12-12",
         "status": "ok"
       },
       {
-        "id": "news-파이낸셜뉴스-반도체 다음은 로봇주?…전문가가 내다본 내년 투자 기회",
-        "category": "news",
-        "source": "파이낸셜뉴스",
-        "title": "반도체 다음은 로봇주?…전문가가 내다본 내년 투자 기회",
-        "url": "https://www.fnnews.com/news/202612110623104903",
-        "publishedAt": "2026-12-11",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스마켓-뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
-        "category": "news",
-        "source": "연합뉴스마켓",
-        "title": "뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
-        "url": "https://www.yna.co.kr/view/AKR20261211009251072",
-        "publishedAt": "2026-12-11",
-        "status": "ok",
-        "related": [
-          {
-            "source": "한국경제",
-            "title": "[속보] 뉴욕증시, 고물가·긴축 우려에 일제히 약 3% 급락",
-            "url": "https://www.hankyung.com/article/2026121132207",
-            "publishedAt": "2026-12-11",
-            "id": "news-한국경제-[속보] 뉴욕증시, 고물가·긴축 우려에 일제히 약 3% 급락"
-          }
-        ]
-      },
-      {
-        "id": "news-연합뉴스-[OECD 30년] ③ 성장 신화 넘어 다음 30년…한국 경제 대전환 과제",
-        "category": "news",
-        "source": "연합뉴스",
-        "title": "[OECD 30년] ③ 성장 신화 넘어 다음 30년…한국 경제 대전환 과제",
-        "url": "https://www.yna.co.kr/view/AKR20261210196900002",
-        "publishedAt": "2026-12-11",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스-[OECD 30년] ② 경제는 선진국…삶의 질은 여전히 숙제",
-        "category": "news",
-        "source": "연합뉴스",
-        "title": "[OECD 30년] ② 경제는 선진국…삶의 질은 여전히 숙제",
-        "url": "https://www.yna.co.kr/view/AKR20261210174000002",
-        "publishedAt": "2026-12-11",
-        "status": "ok"
-      },
-      {
-        "id": "news-머니투데이-미국 11월 CPI 전년비 3.7% 상승…근원 CPI 2.9% 상승",
+        "id": "news-머니투데이-네타냐후 퇴진에 기름값 '뚝'…4개월 만에 최저",
         "category": "news",
         "source": "머니투데이",
-        "title": "미국 11월 CPI 전년비 3.7% 상승…근원 CPI 2.9% 상승",
-        "url": "https://www.mt.co.kr/world/2026/12/11/2026121022433525456",
+        "title": "네타냐후 퇴진에 기름값 '뚝'…4개월 만에 최저",
+        "url": "https://www.mt.co.kr/world/2026/12/12/2026121206251921922",
+        "publishedAt": "2026-12-12",
+        "status": "ok"
+      },
+      {
+        "id": "news-머니투데이-\"부동산 쏠림\" 이유 있네…투자수익 서울부동산 연 12%·코스피 7%",
+        "category": "news",
+        "source": "머니투데이",
+        "title": "\"부동산 쏠림\" 이유 있네…투자수익 서울부동산 연 12%·코스피 7%",
+        "url": "https://www.mt.co.kr/stock/2026/12/12/2026121115390859501",
+        "publishedAt": "2026-12-12",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스마켓-뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑",
+        "category": "news",
+        "source": "연합뉴스마켓",
+        "title": "뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑",
+        "url": "https://www.yna.co.kr/view/AKR20261212009900072",
+        "publishedAt": "2026-12-12",
+        "status": "ok"
+      },
+      {
+        "id": "news-파이낸셜뉴스-\"2008년 금융위기 때보다 5배 더 뺐다\"…외국인 韓 증시 대탈출에 시장 '패닉'",
+        "category": "news",
+        "source": "파이낸셜뉴스",
+        "title": "\"2008년 금융위기 때보다 5배 더 뺐다\"…외국인 韓 증시 대탈출에 시장 '패닉'",
+        "url": "https://www.fnnews.com/news/202612111704103583",
+        "publishedAt": "2026-12-12",
+        "status": "ok"
+      },
+      {
+        "id": "news-한국경제-국제유가 6% 급락…수요 둔화에 중동 공급 확대 겹쳐",
+        "category": "news",
+        "source": "한국경제",
+        "title": "국제유가 6% 급락…수요 둔화에 중동 공급 확대 겹쳐",
+        "url": "https://www.hankyung.com/article/202612125431i",
+        "publishedAt": "2026-12-12",
+        "status": "ok"
+      },
+      {
+        "id": "news-한국경제-웰스파고 “S&P500 7400선 돌파 전까지 매도세 지속”",
+        "category": "news",
+        "source": "한국경제",
+        "title": "웰스파고 “S&P500 7400선 돌파 전까지 매도세 지속”",
+        "url": "https://www.hankyung.com/article/202612125429i",
+        "publishedAt": "2026-12-12",
+        "status": "ok"
+      },
+      {
+        "id": "news-매일경제-석유가격 반년만에 60원 인하…휘발유 1724원, 경유 1713원",
+        "category": "news",
+        "source": "매일경제",
+        "title": "석유가격 반년만에 60원 인하…휘발유 1724원, 경유 1713원",
+        "url": "https://www.mk.co.kr/news/economy/12232284",
         "publishedAt": "2026-12-11",
         "status": "ok"
       },
       {
-        "id": "news-매일경제-코스피 급등에 불안했다는 李대통령…“한국 증시 여전히 저평가”",
-        "category": "news",
-        "source": "매일경제",
-        "title": "코스피 급등에 불안했다는 李대통령…“한국 증시 여전히 저평가”",
-        "url": "https://www.mk.co.kr/news/economy/12231428",
-        "publishedAt": "2026-12-10",
-        "status": "ok"
-      },
-      {
-        "id": "news-MarketWatch-Did the Fed just go too far in hiking rates? Cracks in AI debt ",
+        "id": "news-MarketWatch-The 10-year Treasury yield is falling fast in December as inves",
         "category": "news",
         "source": "MarketWatch",
-        "title": "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so.",
-        "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-10",
+        "title": "The 10-year Treasury yield is falling fast in December as investors flip between relief and fear",
+        "url": "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-falling-fast-in-december-as-investors-flip-between-relief-and-fear-c25de9fb?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-11",
         "status": "ok"
       },
       {
-        "id": "news-CNBC-Chip export control bills in peril as House fails to advance defense a",
-        "category": "news",
-        "source": "CNBC",
-        "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
-        "url": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
-        "publishedAt": "2026-12-10",
-        "status": "ok"
-      },
-      {
-        "id": "news-MarketWatch-A $44.6 billion AI deal with Anthropic is on the line as Nvidia",
-        "category": "news",
-        "source": "MarketWatch",
-        "title": "A $44.6 billion AI deal with Anthropic is on the line as Nvidia-backed Nscale pauses data-center construction",
-        "url": "https://www.marketwatch.com/story/a-44-6-billion-ai-deal-with-anthropic-is-on-the-line-as-nvidia-backed-nscale-pauses-data-center-construction-b6d114e1?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-10",
-        "status": "ok"
-      },
-      {
-        "id": "news-MarketWatch-Has Nvidia reached ‘peak negativity’? Wall Street is divided as",
-        "category": "news",
-        "source": "MarketWatch",
-        "title": "Has Nvidia reached ‘peak negativity’? Wall Street is divided as 10-Q lays bare the mounting risks.",
-        "url": "https://www.marketwatch.com/story/has-nvidia-reached-peak-negativity-wall-street-is-divided-as-10-q-lays-bare-the-mounting-risks-98d73d62?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-10",
-        "status": "ok"
-      },
-      {
-        "id": "news-Investing-Trump criticizes Fed chair Warsh over rate cut reluctance",
+        "id": "news-Investing-Investors seek balm in tech earnings after bruising week",
         "category": "news",
         "source": "Investing",
-        "title": "Trump criticizes Fed chair Warsh over rate cut reluctance",
-        "url": "https://www.investing.com/news/economy-news/trump-criticizes-fed-chair-warsh-over-rate-cut-reluctance-93CH-5080418",
-        "publishedAt": "2026-12-10",
+        "title": "Investors seek balm in tech earnings after bruising week",
+        "url": "https://www.investing.com/news/economy-news/investors-seek-balm-in-tech-earnings-after-rocky-week-5081456",
+        "publishedAt": "2026-12-11",
         "status": "ok"
       },
       {
-        "id": "news-CNBC-Jensen Huang apologizes to Congress for affair, says Nvidia will overh",
+        "id": "news-Investing-Dollar heads for eighth weekly gain versus euro on rate outlook",
         "category": "news",
-        "source": "CNBC",
-        "title": "Jensen Huang apologizes to Congress for affair, says Nvidia will overhaul chip sales",
-        "url": "https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html",
-        "publishedAt": "2026-12-10",
+        "source": "Investing",
+        "title": "Dollar heads for eighth weekly gain versus euro on rate outlook",
+        "url": "https://www.investing.com/news/economy-news/king-dollar-reigns-as-ai-trade-turns-sour-5080840",
+        "publishedAt": "2026-12-11",
         "status": "ok"
       },
       {
-        "id": "news-CNBC-Prediction markets whiff on Time ‘Person of the Year’ after Dario Amod",
+        "id": "news-Investing-Nasdaq, S&P 500 end higher with pause in tech selling, decline in",
+        "category": "news",
+        "source": "Investing",
+        "title": "Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil",
+        "url": "https://www.investing.com/news/economy-news/us-stock-futures-inch-lower-after-ai-ratehike-bets-drive-selloff-5081520",
+        "publishedAt": "2026-12-11",
+        "status": "ok"
+      },
+      {
+        "id": "news-MarketWatch-The 5 most-traded S&P 500 stocks during overnight hours since 2",
+        "category": "news",
+        "source": "MarketWatch",
+        "title": "The 5 most-traded S&P 500 stocks during overnight hours since 23/5 trading began",
+        "url": "https://www.marketwatch.com/story/the-5-most-traded-s-p-500-stocks-during-overnight-hours-since-23-5-trading-began-8f11cc07?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-11",
+        "status": "ok"
+      },
+      {
+        "id": "news-CNBC-Government stock-trading ban tops voters’ priorities as corruption con",
         "category": "news",
         "source": "CNBC",
-        "title": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
-        "url": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html",
-        "publishedAt": "2026-12-10",
+        "title": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
+        "url": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html",
+        "publishedAt": "2026-12-11",
         "status": "ok"
-      }
-    ],
-    "clusters": [
+      },
       {
-        "id": "cluster-news-연합뉴스마켓-뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
-        "title": "뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
-        "summary": "2개 매체가 이 소식을 함께 보도했습니다.",
-        "leadItemId": "news-연합뉴스마켓-뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
-        "relatedItemIds": [
-          "news-한국경제-[속보] 뉴욕증시, 고물가·긴축 우려에 일제히 약 3% 급락"
-        ],
-        "sourceCount": 2,
-        "topic": "뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
+        "id": "news-MarketWatch-Nvidia’s Jensen Huang frustrates Congress again. Is there a way",
+        "category": "news",
+        "source": "MarketWatch",
+        "title": "Nvidia’s Jensen Huang frustrates Congress again. Is there a way Washington can oust him?",
+        "url": "https://www.marketwatch.com/story/nvidias-jensen-huang-frustrates-congress-again-is-there-a-way-washington-can-oust-him-b0961b00?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-11",
         "status": "ok"
       }
     ],
-    "summary": "삼성전자와 SK하이닉스의 여윳돈을 배당으로 활용하라는 한국은행의 제언과 함께 반도체 이후의 로봇주 투자 기회에 대한 논의가 주목받고 있습니다.",
+    "clusters": [],
+    "summary": "네타냐후 퇴진과 수요 둔화 등의 영향으로 국제유가가 6% 급락하며 4개월 만에 최저를 기록한 점이 주목됩니다.",
     "status": "ok"
   },
   "latestBriefing": null,
@@ -299,31 +281,48 @@
     {
       "id": "kospi",
       "name": "코스피",
-      "value": 5351.09,
-      "displayValue": "5,351.09",
-      "change": 1.7147,
+      "value": 5064.32,
+      "displayValue": "5,064.32",
+      "change": -5.3591,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-10",
+      "direction": "down",
+      "asOf": "2026-12-11",
       "source": "KRX",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 큰 폭 상승"
+      "insight": "전일 대비 큰 폭 하락"
     },
     {
       "id": "kosdaq",
       "name": "코스닥",
-      "value": 733.78,
-      "displayValue": "733.78",
-      "change": 1.2627,
+      "value": 707.88,
+      "displayValue": "707.88",
+      "change": -3.5297,
+      "changeUnit": "%",
+      "displayMode": "pct",
+      "direction": "down",
+      "asOf": "2026-12-11",
+      "source": "KRX",
+      "sourceUrl": "",
+      "frequency": "daily",
+      "isDelayed": true,
+      "status": "ok",
+      "insight": "전일 대비 큰 폭 하락"
+    },
+    {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "value": 23587.96,
+      "displayValue": "23,587.96",
+      "change": 1.0869,
       "changeUnit": "%",
       "displayMode": "pct",
       "direction": "up",
-      "asOf": "2026-12-10",
-      "source": "KRX",
+      "asOf": "2026-12-11",
+      "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
@@ -331,106 +330,89 @@
       "insight": "전일 대비 상승"
     },
     {
-      "id": "nasdaq",
-      "name": "나스닥",
-      "value": 23334.34,
-      "displayValue": "23,334.34",
-      "change": -3.0297,
-      "changeUnit": "%",
-      "displayMode": "pct",
-      "direction": "down",
-      "asOf": "2026-12-10",
-      "source": "FinanceDataReader",
-      "sourceUrl": "",
-      "frequency": "daily",
-      "isDelayed": true,
-      "status": "ok",
-      "insight": "전일 대비 큰 폭 하락"
-    },
-    {
       "id": "sp500",
       "name": "S&P500",
-      "value": 7046.57,
-      "displayValue": "7,046.57",
-      "change": -2.914,
+      "value": 7066.17,
+      "displayValue": "7,066.17",
+      "change": 0.2781,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "down",
-      "asOf": "2026-12-10",
+      "direction": "up",
+      "asOf": "2026-12-11",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 큰 폭 하락"
+      "insight": "전일 대비 소폭 상승"
     },
     {
       "id": "usdkrw",
       "name": "원/달러",
-      "value": 1329.32,
-      "displayValue": "1,329.3",
-      "change": 10.54,
+      "value": 1324.86,
+      "displayValue": "1,324.9",
+      "change": -4.46,
       "changeUnit": "원",
       "displayMode": "delta",
-      "direction": "up",
-      "asOf": "2026-12-10",
+      "direction": "down",
+      "asOf": "2026-12-11",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 큰 폭 상승"
+      "insight": "전일 대비 큰 폭 하락"
     },
     {
       "id": "us10y",
       "name": "미국채10년",
-      "value": 4.93,
-      "displayValue": "4.93%",
-      "change": -0.01,
+      "value": 4.88,
+      "displayValue": "4.88%",
+      "change": -0.05,
       "changeUnit": "%p",
       "displayMode": "delta",
       "direction": "down",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "보합권"
+      "insight": "전일 대비 소폭 하락"
     },
     {
       "id": "wti",
       "name": "WTI",
-      "value": 81.47,
-      "displayValue": "$81.47",
-      "change": -0.66,
+      "value": 76.98,
+      "displayValue": "$76.98",
+      "change": -6.02,
       "changeUnit": "%",
       "displayMode": "pct",
       "direction": "down",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 하락"
+      "insight": "전일 대비 큰 폭 하락"
     },
     {
       "id": "vix",
       "name": "VIX",
-      "value": 26.23,
-      "displayValue": "26.23",
-      "change": 26.5316,
+      "value": 23.25,
+      "displayValue": "23.25",
+      "change": -11.361,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-10",
+      "direction": "down",
+      "asOf": "2026-12-11",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 큰 폭 상승"
+      "insight": "전일 대비 큰 폭 하락"
     }
   ],
   "signals": [
@@ -438,35 +420,45 @@
       "id": "recession",
       "name": "경기침체 경보등",
       "color": "green",
-      "value": 0.14,
-      "valueLabel": "+0.14%p",
+      "value": 0.15,
+      "valueLabel": "+0.15%p",
       "insight": "장단기 금리차가 정상 범위에 있어 침체 신호는 뚜렷하지 않습니다.",
       "sourceLabel": "장단기 금리차 (미국채 10Y-2Y)",
-      "asOf": "2026-12-11"
+      "asOf": "2026-12-12"
     },
     {
       "id": "rate-gap",
       "name": "한미 기준금리차",
       "color": "green",
-      "value": 0.75,
-      "valueLabel": "+0.75%p",
+      "value": 1.0,
+      "valueLabel": "+1.00%p",
       "insight": "한미 금리차가 관리 가능한 수준이라 자본유출 압력은 크지 않습니다.",
       "sourceLabel": "한미 기준금리차 (Fed-한은)",
-      "asOf": "2026-12-11"
+      "asOf": "2026-12-12"
     },
     {
       "id": "liquidity-stress",
       "name": "유동성 스트레스",
       "color": "green",
-      "value": 3.65,
-      "valueLabel": "3.65%p",
+      "value": 3.76,
+      "valueLabel": "3.76%p",
       "insight": "신용시장 스프레드가 평상 수준이라 유동성 경색 신호는 없습니다.",
       "sourceLabel": "하이일드 스프레드 (BAMLH0A0HYM2)",
-      "asOf": "2026-12-11"
+      "asOf": "2026-12-12"
     }
   ],
   "claims": {
     "previousClaims": [
+      {
+        "claimText": "나스닥이 코스피 대비 약세를 이어갈까요?",
+        "status": "miss",
+        "resolution": {
+          "verdict": "miss",
+          "startValue": 23334.34,
+          "endValue": 23587.96,
+          "metricId": "nasdaq"
+        }
+      },
       {
         "claimText": "나스닥이 코스닥 대비 강세를 이어갈까요?",
         "status": "miss",
@@ -1464,25 +1456,25 @@
     ],
     "todayClaims": [
       {
-        "claimText": "나스닥이 코스피 대비 약세를 이어갈까요?",
+        "claimText": "외국인 매도 흐름이 이어지는 가운데 원/달러가 내릴까요?",
         "status": "unresolved"
       }
     ],
     "totals": {
       "hit": 28,
-      "miss": 48,
+      "miss": 49,
       "neutral": 23,
       "unresolved": 1,
       "invalidated": 1
     }
   },
   "newsletterClaimsTeaser": {
-    "publicationId": "2026-12-10",
+    "publicationId": "2026-12-11",
     "resolvedCount": 1,
     "hitCount": 0,
     "missCount": 1,
     "neutralCount": 0,
     "unresolvedCount": 0,
-    "highlightText": "나스닥이 코스닥 대비 강세를 이어갈까요?"
+    "highlightText": "나스닥이 코스피 대비 약세를 이어갈까요?"
   }
 }
