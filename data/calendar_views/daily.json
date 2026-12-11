@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-10T08:55:28.528009+00:00",
+  "generatedAt": "2026-12-11T10:27:47.794629+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-12-10",
-    "to": "2026-12-12"
+    "from": "2026-12-11",
+    "to": "2026-12-13"
   },
   "freshness": {
     "status": "fresh",
-    "lastSuccessfulAt": "2026-12-10T08:55:28.528017+00:00",
+    "lastSuccessfulAt": "2026-12-11T10:27:47.794634+00:00",
     "failedSources": [],
     "sources": {
       "fred": "ok",
@@ -23,68 +23,5 @@
       "rules": "ok"
     }
   },
-  "events": [
-    {
-      "id": "fred-consumer-price-index-2026-12-10-3cfd41dd8f75",
-      "title": "Consumer Price Index",
-      "originalTitle": "Consumer Price Index",
-      "titleKo": "소비자물가지수(CPI)",
-      "country": "US",
-      "category": "macro",
-      "importance": "high",
-      "scheduledDate": "2026-12-10",
-      "scheduledAt": "2026-12-10T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-      "sourceEventId": "10",
-      "updatedAt": "2026-12-10T08:55:28.526620+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=10",
-          "sourceTier": "official_aggregator"
-        }
-      ]
-    },
-    {
-      "id": "rules-kospi200-simultaneous-expiry-2026-12-10-c4854dd9e561",
-      "title": "KOSPI 200 Futures & Options Simultaneous Expiry",
-      "originalTitle": "KOSPI 200 Futures & Options Simultaneous Expiry",
-      "titleKo": "코스피200 선물·옵션 동시만기",
-      "country": "KR",
-      "category": "other",
-      "importance": "high",
-      "scheduledDate": "2026-12-10",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "KRX",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-10T08:55:28.527266+00:00",
-      "confidence": "confirmed",
-      "sourceRefs": [
-        {
-          "sourceName": "KRX",
-          "sourceUrl": "https://www.krx.co.kr/contents/OPN/01/01040201/OPN01040201.jsp",
-          "sourceTier": "official"
-        }
-      ]
-    }
-  ]
+  "events": []
 }
