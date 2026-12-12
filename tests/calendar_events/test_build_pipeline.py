@@ -62,6 +62,34 @@ class TestBuildFreshness(unittest.TestCase):
         self.assertFalse(config.is_enabled("fmp"))
         self.assertTrue(config.is_enabled("fred"))
 
+    def test_build_promotes_bok_high_and_keeps_disclosure_low(self):
+        config = CalendarConfig(env={})
+        real_load = build_calendar._load_fixture
+        target = (date.today() + timedelta(days=3)).isoformat()
+
+        def shifted(name):
+            evs = real_load(name)
+            for e in evs:
+                e["scheduledDate"], e["scheduledAt"] = target, None
+                if name == "dart":
+                    e["title"] = "에이치디씨자산운용 - 일괄신고서(HDCPIMCO하이일드)"
+                    e["importance"] = "unknown"  # 파이프라인 단계 방어선 검증
+            return evs
+
+        build_calendar._load_fixture = shifted
+        try:
+            dataset, _ = build_calendar.build(config, use_fixtures=True)
+        finally:
+            build_calendar._load_fixture = real_load
+
+        by_title = {e["title"]: e for e in dataset["events"]}
+        self.assertEqual(by_title["2026년 7월 국제수지(잠정)"]["importance"], "high")
+        self.assertEqual(by_title["2026년 2/4분기 국민소득(잠정)"]["importance"], "high")
+        self.assertEqual(by_title["2026년 8월 소비자물가지수"]["importance"], "high")
+        self.assertEqual(by_title["2026년 9월 금융통화위원회 기준금리 결정"]["importance"], "high")
+        self.assertEqual(by_title["에이치디씨자산운용 - 일괄신고서(HDCPIMCO하이일드)"]["importance"], "low")
+        self.assertEqual(by_title["에이치디씨자산운용 - 일괄신고서(HDCPIMCO하이일드)"]["category"], "disclosure")
+
 
 if __name__ == "__main__":
     unittest.main()
