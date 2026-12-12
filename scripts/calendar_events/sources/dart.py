@@ -41,7 +41,7 @@ def parse(payload):
             title=full_title,
             country="KR",
             category="disclosure",
-            importance="unknown",
+            importance="low",  # 개별 기업 공시는 거시 중요도 승격 대상에서 제외
             scheduledDate=iso_date,
             scheduledAt=None,
             timezone=None,
