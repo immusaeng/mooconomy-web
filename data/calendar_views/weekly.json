@@ -1,18 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-12T10:39:09.986887+00:00",
+  "generatedAt": "2026-12-12T12:57:46.945790+00:00",
   "timezone": "Asia/Seoul",
   "range": {
     "from": "2026-12-12",
     "to": "2026-12-19"
   },
   "freshness": {
-    "status": "fresh",
-    "lastSuccessfulAt": "2026-12-12T10:39:09.986890+00:00",
-    "failedSources": [],
+    "status": "partial",
+    "lastSuccessfulAt": "2026-12-12T12:57:46.945797+00:00",
+    "failedSources": [
+      "bok"
+    ],
     "sources": {
       "fred": "ok",
-      "bok": "ok",
+      "bok": "failed",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
       "eia": "ok",
@@ -45,7 +47,7 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
       "sourceEventId": "9",
-      "updatedAt": "2026-12-12T10:39:09.986097+00:00",
+      "updatedAt": "2026-12-12T12:57:46.944527+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -76,106 +78,13 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
       "sourceEventId": "46",
-      "updatedAt": "2026-12-12T10:39:09.986089+00:00",
+      "updatedAt": "2026-12-12T12:57:46.944517+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "FRED",
           "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
           "sourceTier": "official_aggregator"
-        }
-      ]
-    },
-    {
-      "id": "bok-2026-10-2026-12-15-7ac484ccf45d",
-      "title": "2026년 10월 통화 및 유동성",
-      "originalTitle": "2026년 10월 통화 및 유동성",
-      "titleKo": "2026년 10월 통화 및 유동성",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-15",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-12T10:39:09.986113+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "bok-2026-11-2026-12-15-cb657576d988",
-      "title": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
-      "originalTitle": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
-      "titleKo": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-15",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-12T10:39:09.986117+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "bok-2026-3-4-2026-12-16-e4e700761f87",
-      "title": "2026년 3/4분기 기업경영분석",
-      "originalTitle": "2026년 3/4분기 기업경영분석",
-      "titleKo": "2026년 3/4분기 기업경영분석",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-16",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-12T10:39:09.986121+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
         }
       ]
     },
@@ -200,7 +109,7 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
       "sourceEventId": "188",
-      "updatedAt": "2026-12-12T10:39:09.986101+00:00",
+      "updatedAt": "2026-12-12T12:57:46.944533+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -234,44 +143,13 @@
         "sourceTier": "official_aggregator",
         "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
         "sourceEventId": "9",
-        "updatedAt": "2026-12-12T10:39:09.986097+00:00",
+        "updatedAt": "2026-12-12T12:57:46.944527+00:00",
         "confidence": "single_source",
         "sourceRefs": [
           {
             "sourceName": "FRED",
             "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
             "sourceTier": "official_aggregator"
-          }
-        ]
-      },
-      {
-        "id": "bok-2026-3-4-2026-12-16-e4e700761f87",
-        "title": "2026년 3/4분기 기업경영분석",
-        "originalTitle": "2026년 3/4분기 기업경영분석",
-        "titleKo": "2026년 3/4분기 기업경영분석",
-        "country": "KR",
-        "category": "macro",
-        "importance": "low",
-        "scheduledDate": "2026-12-16",
-        "scheduledAt": null,
-        "timezone": null,
-        "timePrecision": "date",
-        "status": "scheduled",
-        "previous": null,
-        "consensus": null,
-        "actual": null,
-        "unit": null,
-        "sourceName": "BOK",
-        "sourceTier": "official",
-        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-        "sourceEventId": null,
-        "updatedAt": "2026-12-12T10:39:09.986121+00:00",
-        "confidence": "single_source",
-        "sourceRefs": [
-          {
-            "sourceName": "BOK",
-            "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-            "sourceTier": "official"
           }
         ]
       }
@@ -298,75 +176,13 @@
         "sourceTier": "official_aggregator",
         "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
         "sourceEventId": "46",
-        "updatedAt": "2026-12-12T10:39:09.986089+00:00",
+        "updatedAt": "2026-12-12T12:57:46.944517+00:00",
         "confidence": "single_source",
         "sourceRefs": [
           {
             "sourceName": "FRED",
             "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
             "sourceTier": "official_aggregator"
-          }
-        ]
-      },
-      {
-        "id": "bok-2026-10-2026-12-15-7ac484ccf45d",
-        "title": "2026년 10월 통화 및 유동성",
-        "originalTitle": "2026년 10월 통화 및 유동성",
-        "titleKo": "2026년 10월 통화 및 유동성",
-        "country": "KR",
-        "category": "macro",
-        "importance": "low",
-        "scheduledDate": "2026-12-15",
-        "scheduledAt": null,
-        "timezone": null,
-        "timePrecision": "date",
-        "status": "scheduled",
-        "previous": null,
-        "consensus": null,
-        "actual": null,
-        "unit": null,
-        "sourceName": "BOK",
-        "sourceTier": "official",
-        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-        "sourceEventId": null,
-        "updatedAt": "2026-12-12T10:39:09.986113+00:00",
-        "confidence": "single_source",
-        "sourceRefs": [
-          {
-            "sourceName": "BOK",
-            "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-            "sourceTier": "official"
-          }
-        ]
-      },
-      {
-        "id": "bok-2026-11-2026-12-15-cb657576d988",
-        "title": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
-        "originalTitle": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
-        "titleKo": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
-        "country": "KR",
-        "category": "macro",
-        "importance": "low",
-        "scheduledDate": "2026-12-15",
-        "scheduledAt": null,
-        "timezone": null,
-        "timePrecision": "date",
-        "status": "scheduled",
-        "previous": null,
-        "consensus": null,
-        "actual": null,
-        "unit": null,
-        "sourceName": "BOK",
-        "sourceTier": "official",
-        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-        "sourceEventId": null,
-        "updatedAt": "2026-12-12T10:39:09.986117+00:00",
-        "confidence": "single_source",
-        "sourceRefs": [
-          {
-            "sourceName": "BOK",
-            "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-            "sourceTier": "official"
           }
         ]
       }
@@ -393,7 +209,7 @@
         "sourceTier": "official_aggregator",
         "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
         "sourceEventId": "188",
-        "updatedAt": "2026-12-12T10:39:09.986101+00:00",
+        "updatedAt": "2026-12-12T12:57:46.944533+00:00",
         "confidence": "single_source",
         "sourceRefs": [
           {
