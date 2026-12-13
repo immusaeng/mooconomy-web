@@ -60,3 +60,47 @@ if (navLinks.length) {
   };
   window.addEventListener('scroll', updateActiveNav, { passive: true });
 }
+
+/* ─── 3. 아카이브 페이지(/archive/) 타임라인 날짜 옆 쇼츠 ▶ 링크 ─── */
+(async function enhanceArchiveShortsLinks() {
+  var items = document.querySelectorAll('.timeline .tl-item');
+  if (!items.length) return;
+  try {
+    var base = document.body.getAttribute('data-root') || '';
+    var res = await fetch(base + 'data/youtube.json?v=' + Date.now(), { cache: 'no-cache' });
+    if (!res.ok) return;
+    var data = await res.json();
+    var history = data && data.history;
+    if (!history || typeof history !== 'object') return;
+    var idRe = /^[A-Za-z0-9_-]{6,20}$/;
+    var pickVideo = function (bucket) {
+      if (!bucket || typeof bucket !== 'object') return null;
+      var candidates = [bucket.summary, bucket.ai].concat(Array.isArray(bucket.other) ? bucket.other : []);
+      for (var i = 0; i < candidates.length; i++) {
+        var c = candidates[i];
+        if (c && typeof c === 'object' && idRe.test(String(c.id || '')) && c.title) return c;
+      }
+      return null;
+    };
+    items.forEach(function (item) {
+      var card = item.querySelector('a.tl-card');
+      var dateBox = item.querySelector('.tl-date');
+      if (!card || !dateBox || dateBox.querySelector('.tl-tube-link')) return;
+      var m = (card.getAttribute('href') || '').match(/\/issues\/(\d{4}-\d{2}-\d{2})\.html/);
+      if (!m) return;
+      var vid = pickVideo(history[m[1]]);
+      if (!vid) return;
+      var a = document.createElement('a');
+      a.className = 'tl-tube-link';
+      a.href = (typeof vid.url === 'string' && /^https:\/\/(www\.)?youtube\.com\//.test(vid.url))
+        ? vid.url
+        : 'https://www.youtube.com/shorts/' + encodeURIComponent(vid.id);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = '▶';
+      a.setAttribute('aria-label', m[1] + ' 쇼츠 보기');
+      a.title = '쇼츠: ' + vid.title;
+      dateBox.appendChild(a);
+    });
+  } catch (e) { /* ignore missing/corrupt youtube.json */ }
+})();

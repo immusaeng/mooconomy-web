@@ -208,6 +208,254 @@
     $('moocheckCard').hidden = false;
   }
 
+  /* ─── 4-B. MOO:TUBE (data/youtube.json, 초기 썸네일만 / 클릭 시 nocookie iframe) ─── */
+  var YT_CHANNEL_URL = 'https://www.youtube.com/@mooconomy';
+  var YT_ID_RE = /^[A-Za-z0-9_-]{6,20}$/;
+
+  function isValidYtItem(it) {
+    return !!(it && typeof it === 'object' && YT_ID_RE.test(String(it.id || '')) && typeof it.title === 'string' && it.title.trim());
+  }
+
+  function safeYtUrl(it) {
+    if (it && typeof it.url === 'string' && /^https:\/\/(www\.)?youtube\.com\//.test(it.url)) {
+      return it.url;
+    }
+    return 'https://www.youtube.com/shorts/' + it.id;
+  }
+
+  function kstDateFromMs(ms) {
+    return new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
+  }
+
+  function itemDateKST(it) {
+    var t = it && it.published ? Date.parse(it.published) : NaN;
+    return isNaN(t) ? '' : kstDateFromMs(t);
+  }
+
+  function formatTubeHeading(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+      return { title: '오늘의 쇼츠', badge: '9:16 세로 브리핑' };
+    }
+    var nowMs = Date.now();
+    var todayKST = kstDateFromMs(nowMs);
+    var yesterdayKST = kstDateFromMs(nowMs - 86400000);
+    if (dateStr === todayKST) {
+      return { title: '오늘의 쇼츠', badge: fmtMD(dateStr) + ' KST' };
+    }
+    if (dateStr === yesterdayKST) {
+      return { title: '어제의 쇼츠', badge: fmtMD(dateStr) + ' 기준' };
+    }
+    var parts = dateStr.split('-');
+    return {
+      title: parseInt(parts[1], 10) + '월 ' + parseInt(parts[2], 10) + '일의 쇼츠',
+      badge: fmtMD(dateStr) + ' 기준'
+    };
+  }
+
+  function cleanTubeTitle(title, slot) {
+    var t = String(title || '').trim();
+    if (slot === 'summary') {
+      t = t.replace(/^\s*\[요약\]\s*/, '');
+    } else if (slot === 'ai') {
+      t = t.replace(/^\s*\[AI\]\s*/i, '');
+    }
+    return t || String(title || '').trim();
+  }
+
+  function pickTubeCards(ytData) {
+    if (!ytData || typeof ytData !== 'object') return [];
+    var latest = ytData.latest && typeof ytData.latest === 'object' ? ytData.latest : null;
+    var cards = [];
+    if (latest) {
+      if (isValidYtItem(latest.summary)) cards.push({ slot: 'summary', badge: '요약', item: latest.summary });
+      if (isValidYtItem(latest.ai)) cards.push({ slot: 'ai', badge: 'AI', item: latest.ai });
+    }
+    if (cards.length) return cards;
+
+    var history = ytData.history && typeof ytData.history === 'object' ? ytData.history : null;
+    if (!history) return [];
+    var dates = Object.keys(history).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort().reverse();
+    var histSummary = null, histAi = null;
+    dates.forEach(function (d) {
+      var b = history[d];
+      if (!b || typeof b !== 'object') return;
+      if (!histSummary && isValidYtItem(b.summary)) histSummary = b.summary;
+      if (!histAi && isValidYtItem(b.ai)) histAi = b.ai;
+    });
+    if (histSummary) cards.push({ slot: 'summary', badge: '요약', item: histSummary });
+    if (histAi) cards.push({ slot: 'ai', badge: 'AI', item: histAi });
+    if (cards.length) return cards;
+
+    var others = [];
+    dates.forEach(function (d) {
+      var b = history[d];
+      if (!b || !Array.isArray(b.other)) return;
+      b.other.forEach(function (it) {
+        if (isValidYtItem(it)) others.push(it);
+      });
+    });
+    others.sort(function (a, b) {
+      var ta = Date.parse(a.published || '') || 0;
+      var tb = Date.parse(b.published || '') || 0;
+      return tb - ta;
+    });
+    return others.slice(0, 2).map(function (it) {
+      return { slot: 'other', badge: 'SHORTS', item: it };
+    });
+  }
+
+  function pickHistoryVideoForDate(ytData, isoDate) {
+    if (!ytData || !ytData.history || !isoDate) return null;
+    var bucket = ytData.history[isoDate];
+    if (!bucket || typeof bucket !== 'object') return null;
+    if (isValidYtItem(bucket.summary)) return bucket.summary;
+    if (isValidYtItem(bucket.ai)) return bucket.ai;
+    if (Array.isArray(bucket.other)) {
+      for (var i = 0; i < bucket.other.length; i++) {
+        if (isValidYtItem(bucket.other[i])) return bucket.other[i];
+      }
+    }
+    return null;
+  }
+
+  function tubeChannelUrl(ytData) {
+    if (ytData && typeof ytData.channel_url === 'string' && /^https:\/\/(www\.)?youtube\.com\//.test(ytData.channel_url)) {
+      return ytData.channel_url;
+    }
+    return YT_CHANNEL_URL;
+  }
+
+  function tubeSingleChannelHTML(channelUrl) {
+    return '<a class="tube-channel-card" href="' + esc(channelUrl) + '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="tcc-flag">MOO<span class="colon">:</span>TUBE · YOUTUBE</div>' +
+      '<div class="tcc-title">무코노미 유튜브 채널 보기</div>' +
+      '<p class="tcc-desc">매일 아침 시장 요약과 AI 핵심 브리핑을 60초 쇼츠로 전합니다.</p>' +
+      '<span class="tcc-cta">채널 바로가기 →</span>' +
+    '</a>';
+  }
+
+  function tubeCompanionChannelHTML(channelUrl) {
+    return '<a class="tube-card tube-card-channel" href="' + esc(channelUrl) + '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="tube-media">' +
+        '<div class="tcc-media-inner">' +
+          '<div class="tcc-media-mark">MOO<span class="colon">:</span>TUBE</div>' +
+          '<div class="tcc-media-title">유튜브 채널 보기</div>' +
+          '<p class="tcc-media-desc">더 많은 60초 시장·AI 쇼츠를 채널에서 바로 확인하세요.</p>' +
+          '<span class="tcc-media-btn">채널 바로가기 →</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tube-body">' +
+        '<h3 class="tube-card-title">무코노미 @mooconomy 전체 쇼츠</h3>' +
+        '<div class="tube-card-foot">' +
+          '<span class="tube-card-date">YouTube</span>' +
+          '<span class="tube-card-ext">채널 보기 ↗</span>' +
+        '</div>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function tubeVideoCardHTML(card) {
+    var it = card.item;
+    var id = it.id;
+    var displayTitle = cleanTubeTitle(it.title, card.slot);
+    var dateStr = itemDateKST(it);
+    var thumbUrl = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/oardefault.jpg';
+    var badgeCls = card.slot === 'ai' ? 'tube-badge is-ai' : 'tube-badge';
+    var extUrl = safeYtUrl(it);
+    return '<article class="tube-card" data-yt-slot="' + esc(card.slot) + '">' +
+      '<div class="tube-media">' +
+        '<button type="button" class="tube-stage" data-yt-id="' + esc(id) + '" data-yt-title="' + esc(it.title) + '" aria-label="' + esc(it.title) + ' 재생">' +
+          '<img class="tube-thumb" src="' + esc(thumbUrl) + '" data-yt-id="' + esc(id) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
+          '<span class="' + badgeCls + '">' + esc(card.badge) + '</span>' +
+          '<span class="tube-play" aria-hidden="true">' +
+            '<svg class="tube-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>' +
+          '</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="tube-body">' +
+        '<h3 class="tube-card-title" title="' + esc(it.title) + '">' + esc(displayTitle) + '</h3>' +
+        '<div class="tube-card-foot">' +
+          '<span class="tube-card-date">' + esc(dateStr ? fmtMD(dateStr) : 'SHORTS') + '</span>' +
+          '<a class="tube-card-ext" href="' + esc(extUrl) + '" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function mountTubeIframe(stageBtn) {
+    var id = stageBtn.getAttribute('data-yt-id') || '';
+    if (!YT_ID_RE.test(id)) return;
+    var media = stageBtn.parentElement;
+    if (!media) return;
+    var title = stageBtn.getAttribute('data-yt-title') || 'MOO:TUBE 쇼츠';
+    var iframe = document.createElement('iframe');
+    iframe.className = 'tube-iframe';
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+    iframe.title = title;
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    media.innerHTML = '';
+    media.appendChild(iframe);
+  }
+
+  function wireTubeThumbFallback(grid) {
+    var imgs = grid.querySelectorAll('.tube-thumb');
+    imgs.forEach(function (img) {
+      var fallback = function () {
+        if (img.dataset.fbDone) return;
+        img.dataset.fbDone = '1';
+        var id = img.getAttribute('data-yt-id') || '';
+        if (YT_ID_RE.test(id)) {
+          img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+        }
+      };
+      img.addEventListener('error', fallback);
+      img.addEventListener('load', function () {
+        if (img.naturalWidth > 0 && img.naturalWidth <= 120) fallback();
+      });
+    });
+  }
+
+  function renderTube(ytData) {
+    var grid = $('tubeGrid');
+    if (!grid) return;
+    var channelUrl = tubeChannelUrl(ytData);
+    var cards = pickTubeCards(ytData);
+
+    var newestDate = '';
+    cards.forEach(function (c) {
+      var ds = itemDateKST(c.item);
+      if (ds && ds > newestDate) newestDate = ds;
+    });
+    var heading = formatTubeHeading(newestDate);
+    if ($('tubeTitle')) $('tubeTitle').textContent = heading.title;
+    if ($('tubeDateBadge')) $('tubeDateBadge').textContent = heading.badge;
+
+    if (!cards.length) {
+      grid.classList.add('is-single');
+      grid.innerHTML = tubeSingleChannelHTML(channelUrl);
+      return;
+    }
+
+    grid.classList.remove('is-single');
+    var html = cards.map(tubeVideoCardHTML).join('');
+    if (cards.length === 1) {
+      html += tubeCompanionChannelHTML(channelUrl);
+    }
+    grid.innerHTML = html;
+    wireTubeThumbFallback(grid);
+
+    if (!grid.dataset.wired) {
+      grid.dataset.wired = '1';
+      grid.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.tube-stage') : null;
+        if (!btn || !grid.contains(btn)) return;
+        mountTubeIframe(btn);
+      });
+    }
+  }
+
   /* ─── 5. Market Pulse — data/history/*.json 최근 창(최대 20일 후보) ─── */
   function ymdMinus(dateStr, days) {
     var d = new Date(dateStr + 'T00:00:00+09:00');
@@ -417,12 +665,23 @@
   }
 
   /* ─── 6. Daily / Weekly 최근 발행 목록 ─── */
-  function renderDailyRecent(manifest) {
+  function renderDailyRecent(manifest, ytData) {
     var ul = $('dailyRecent');
     if (!manifest || !manifest.length) { ul.innerHTML = '<li class="rc-empty">발행 기록이 없습니다.</li>'; return; }
     var recent = manifest.slice(-3).reverse();
     ul.innerHTML = recent.map(function (m) {
       var href = m.public_path || ('/issues/' + m.issue_date + '.html');
+      var ytItem = pickHistoryVideoForDate(ytData, m.issue_date);
+      if (ytItem) {
+        var ytHref = safeYtUrl(ytItem);
+        return '<li class="rc-has-tube">' +
+          '<span class="rc-date-wrap">' +
+            '<span class="date">' + fmtMD(m.issue_date) + '</span>' +
+            '<a class="rc-tube-link" href="' + esc(ytHref) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(fmtMD(m.issue_date)) + ' 쇼츠 보기" title="' + esc('쇼츠: ' + ytItem.title) + '">▶</a>' +
+          '</span>' +
+          '<a class="rc-issue-link" href="' + esc(href) + '"><span class="title">' + esc(m.title) + '</span></a>' +
+        '</li>';
+      }
       return '<li><a href="' + esc(href) + '"><span class="date">' + fmtMD(m.issue_date) + '</span><span class="title">' + esc(m.title) + '</span></a></li>';
     }).join('');
     $('dailyMeta').textContent = '화–토 · 오전 7시 도착 · 총 ' + manifest.length + '호';
@@ -604,11 +863,13 @@
     wireSubscribeForm();
     var homeP = fetchJSON('data/home.json');
     var manifestP = fetchJSON('data/archive/issues_manifest.json');
+    var ytP = fetchJSON('data/youtube.json');
     var calResultsP = fetchJSON('data/calendar_results.json');
     var calViewP = fetchJSON('data/calendar_views/home.json');
 
     var home = await homeP;
     var manifest = (await manifestP) || [];
+    var ytData = await ytP;
 
     renderMasthead(home, manifest);
     // (2026-09-21, CEO 결정) CH·I("Today's Edition")은 데일리 뉴스레터
@@ -620,7 +881,8 @@
     // 항목만 쓴다).
     renderCover(home, manifest);
     if (home) { renderMetrics(home); renderMooCheck(home); }
-    renderDailyRecent(manifest);
+    renderTube(ytData);
+    renderDailyRecent(manifest, ytData);
     if (manifest.length) $('subProofCount').textContent = manifest.length;
     renderWeeklyRecent();
     renderPulse(home);
