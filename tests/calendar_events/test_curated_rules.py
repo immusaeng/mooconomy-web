@@ -40,8 +40,14 @@ class TestRules(unittest.TestCase):
         ev = {e["scheduledDate"]: e for e in rule_events(date(2026, 9, 1), date(2026, 12, 31), HOL)
               if "Expiry" in e["title"]}
         self.assertIn("simultaneous", ev["2026-09-10"]["title"].lower())
+        self.assertEqual(ev["2026-09-10"]["category"], "macro")
+        self.assertEqual(ev["2026-09-10"]["importance"], "high")
         self.assertNotIn("simultaneous", ev["2026-10-08"]["title"].lower())
+        self.assertEqual(ev["2026-10-08"]["category"], "macro")
+        self.assertEqual(ev["2026-10-08"]["importance"], "medium")
         self.assertIn("2026-12-10", ev)
+        self.assertEqual(ev["2026-12-10"]["category"], "macro")
+        self.assertEqual(ev["2026-12-10"]["importance"], "high")
 
     def test_expiry_on_holiday_moves_earlier(self):
         self.assertEqual(expiry_date(2026, 10, {"2026-10-08"}), date(2026, 10, 7))
@@ -50,8 +56,9 @@ class TestRules(unittest.TestCase):
         self.assertEqual(expiry_date(2026, 10, {"2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05"}), date(2026, 10, 2))
 
     def test_trade_release_first_of_month_incl_weekend(self):
-        ev = [e["scheduledDate"] for e in rule_events(date(2026, 8, 1), date(2026, 10, 31), HOL) if e["category"] == "trade"]
-        self.assertEqual(ev, ["2026-08-01", "2026-09-01", "2026-10-01"])  # 08-01은 토요일
+        trade_evs = [e for e in rule_events(date(2026, 8, 1), date(2026, 10, 31), HOL) if e["category"] == "trade"]
+        self.assertEqual([e["scheduledDate"] for e in trade_evs], ["2026-08-01", "2026-09-01", "2026-10-01"])  # 08-01은 토요일
+        self.assertTrue(all(e["importance"] == "high" for e in trade_evs))
         # 2026-11-01은 일요일 — 2024-12-01·2025-06-01·2026-02-01(모두 일요일)에 1일 발표 확인
         self.assertEqual([e["scheduledDate"] for e in rule_events(date(2026, 11, 1), date(2026, 11, 1), HOL) if e["category"] == "trade"], ["2026-11-01"])
         self.assertEqual([e for e in rule_events(date(2026, 5, 1), date(2026, 5, 1), HOL) if e["category"] == "trade"], [])

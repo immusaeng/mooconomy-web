@@ -62,16 +62,16 @@ def rule_events(range_from, range_to, holidays):
         first = date(y, m, 1)
         if first.isoformat() not in holidays and m != 1:
             out.append(_ev("Korea Exports and Imports", "Korea Exports and Imports (Monthly)",
-                           "수출입 동향", "trade", "medium", first, TRADE_URL,
+                           "수출입 동향", "trade", "high", first, TRADE_URL,
                            "산업통상부 보도자료(발표 관행)"))
         if str(y) in covered_years:
             d = expiry_date(y, m, holidays)
             if m % 3 == 0:
                 out.append(_ev("KOSPI200 simultaneous expiry", "KOSPI 200 Futures & Options Simultaneous Expiry",
-                               "코스피200 선물·옵션 동시만기", "other", "high", d, FUT_URL, "KRX"))
+                               "코스피200 선물·옵션 동시만기", "macro", "high", d, FUT_URL, "KRX"))
             else:
                 out.append(_ev("KOSPI200 options expiry", "KOSPI 200 Options Expiry",
-                               "코스피200 옵션 만기", "other", "medium", d, OPT_URL, "KRX"))
+                               "코스피200 옵션 만기", "macro", "medium", d, OPT_URL, "KRX"))
     return [e for e in out if range_from.isoformat() <= e["scheduledDate"] <= range_to.isoformat()]
 
 

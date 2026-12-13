@@ -55,6 +55,20 @@ class TestSourceFixtureParsing(unittest.TestCase):
         for ev in events:
             self.assertEqual(ev["status"], "published")
             self.assertEqual(ev["category"], "disclosure")
+            self.assertEqual(ev["importance"], "low")
+
+    def test_dart_disclosure_stays_low_with_macro_keyword_in_title(self):
+        events = dart.parse({
+            "status": "000",
+            "list": [
+                {"rcept_no": "20261211000001", "corp_name": "에이치디씨자산운용", "report_nm": "일괄신고서(HDCPIMCO하이일드)"},
+                {"rcept_no": "20261211000002", "corp_name": "신한자산운용", "report_nm": "일괄신고서(장기주택마련증권)"},
+            ],
+        })
+        self.assertEqual(len(events), 2)
+        for ev in events:
+            self.assertEqual(ev["category"], "disclosure")
+            self.assertEqual(ev["importance"], "low")
 
     def test_bok_parses_html_fixture(self):
         with open(os.path.join(_FIXTURES, "bok.sample.html"), encoding="utf-8") as f:

@@ -153,7 +153,7 @@ def build(config, use_fixtures, only_sources=None):
 
     # 중요도는 규칙 기반으로 다시 계산(원천 값은 신뢰하되 규칙이 최종 판정 — 스펙 §6).
     for ev in raw_events:
-        rule_importance = classify_importance(ev["title"])
+        rule_importance = classify_importance(ev["title"], category=ev.get("category"))
         if ev.get("importance") in (None, "unknown"):
             ev["importance"] = rule_importance
         if not ev.get("updatedAt"):
