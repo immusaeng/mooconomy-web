@@ -110,7 +110,7 @@ _PAGE_HEAD = """<!DOCTYPE html>
   </div>
   <div role="note" style="margin-top:20px;padding:16px 20px;background-color:var(--sheet-bg);border:1px solid var(--divider-gd);border-left:3px solid var(--gold);font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--muted);">
     <p style="margin:0 0 6px;color:var(--gold-deep);"><strong>아카이브 운영 안내 (읽기 전용)</strong></p>
-    <p style="margin:0;">MOO:Q 코너는 2026년 12월 발행을 끝으로 신규 질문 생성을 종료하고, 핵심 지표·종목 데이터 중심의 브리핑으로 개편되었습니다. 2026년 7월부터 축적된 기존 질문과 판정 기록은 <strong style="color:var(--ink);">숨기거나 삭제하지 않고 읽기 전용 아카이브로 영구 보존</strong>합니다.</p>
+    <p style="margin:0;">MOO:Q 코너는 2026년 12월 발행을 끝으로 신규 질문 생성을 종료하고, 핵심 지표·종목 데이터 중심의 브리핑으로 개편되었습니다. 2026년 7월부터 축적된 기존 질문과 판정 기록은 <strong style="color:var(--ink);">숨기거나 삭제하지 않고 읽기 전용 아카이브로 영구 보존</strong>합니다. 코너 종료 시점에 판정 전이던 질문은 '확인 중'으로 남겨 둡니다.</p>
   </div>
 </div>
 
