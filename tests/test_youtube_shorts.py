@@ -14,7 +14,9 @@ import sys
 import tempfile
 import threading
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 from playwright.sync_api import sync_playwright
 
@@ -221,6 +223,50 @@ class RssParserAndMergeUnitTests(unittest.TestCase):
         self.assertIn("2026-12-14", merged1["history"])
         self.assertEqual(json.dumps(merged1, sort_keys=True), json.dumps(merged2, sort_keys=True))
 
+    def test_network_parse_corrupt_existing_and_unchanged_never_overwrite(self):
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "youtube.json"
+            sentinel = '{"channel_id":"UCPq0u3k3-RVftkwA-UaE-Aw","latest":{"summary":null,"ai":null},"history":{}}\n'
+            out_path.write_text(sentinel, encoding="utf-8", newline="\n")
+
+            # 1) Network error on both UUSH and channel -> rc=1, untouched
+            with mock.patch.object(uy.urllib.request, "urlopen", side_effect=urllib.error.URLError("down")):
+                rc = uy.main(["--output", str(out_path)])
+            self.assertEqual(rc, 1)
+            self.assertEqual(out_path.read_text(encoding="utf-8"), sentinel)
+
+            # 2) Malformed XML parse error -> rc=1, untouched
+            bad_xml = Path(td) / "bad.xml"
+            bad_xml.write_text("<feed><entry><unclosed>", encoding="utf-8")
+            rc = uy.main(["--rss-file", str(bad_xml), "--output", str(out_path)])
+            self.assertEqual(rc, 1)
+            self.assertEqual(out_path.read_text(encoding="utf-8"), sentinel)
+
+            # 3) Corrupt existing JSON (without --fresh) -> rc=1, preserved
+            corrupt_sentinel = "{corrupt-json"
+            out_path.write_text(corrupt_sentinel, encoding="utf-8")
+            good_xml = Path(td) / "good.xml"
+            good_xml.write_text(SAMPLE_UUSH_XML, encoding="utf-8")
+            rc = uy.main(["--rss-file", str(good_xml), "--output", str(out_path)])
+            self.assertEqual(rc, 1)
+            self.assertEqual(out_path.read_text(encoding="utf-8"), corrupt_sentinel)
+
+            # 4) Valid write followed by unchanged rerun -> os.replace skipped
+            out_path.unlink()
+            rc1 = uy.main(["--rss-file", str(good_xml), "--output", str(out_path)])
+            self.assertEqual(rc1, 0)
+            with mock.patch.object(uy.os, "replace") as mock_replace:
+                rc2 = uy.main(["--rss-file", str(good_xml), "--output", str(out_path)])
+            self.assertEqual(rc2, 0)
+            mock_replace.assert_not_called()
+
+    def test_classification_mismatch_preserves_existing_latest_summary_and_ai(self):
+        existing = uy.merge_dataset(None, uy.parse_feed_xml(SAMPLE_STRUCTURED_XML))
+        merged = uy.merge_dataset(existing, uy.parse_feed_xml(SAMPLE_UUSH_XML))
+        self.assertEqual(merged["latest"]["summary"]["id"], "SumVid12345")
+        self.assertEqual(merged["latest"]["ai"]["id"], "AiVid678901")
+        self.assertEqual([x["id"] for x in merged["history"]["2026-12-13"]["other"]], ["ZnC57dPjf9U", "-iJDMI6fr8g"])
+
 
 class YoutubeShortsPlaywrightTests(unittest.TestCase):
     @classmethod
@@ -276,6 +322,10 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     self.assertEqual(len(rects), 2, f"expected 2 cards at {width}px")
                     self.assertAlmostEqual(rects[0]["top"], rects[1]["top"], delta=2.0, msg=f"cards not side-by-side at {width}px")
                     self.assertGreater(rects[1]["left"], rects[0]["right"] - 1, f"cards overlap at {width}px")
+                    badges = page.locator("#tubeGrid .tube-badge").all_text_contents()
+                    self.assertEqual(badges, ["최신 쇼츠", "최신 쇼츠"], f"unexpected fallback badges at {width}px")
+                    dates = page.locator("#tubeGrid .tube-card-date").all_text_contents()
+                    self.assertEqual(dates, ["12.13", "12.13"])
 
                     media_ratio = page.eval_on_selector(
                         "#tubeGrid .tube-media",
@@ -373,6 +423,70 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 self.assertEqual(tl_link.get_attribute("href"), "https://www.youtube.com/shorts/ZnC57dPjf9U")
             finally:
                 arch_page.close()
+
+
+    def test_unprefixed_two_shorts_when_latest_empty_shows_latest_shorts_label(self):
+        sample = {
+            "channel_id": "UCPq0u3k3-RVftkwA-UaE-Aw",
+            "channel_url": "https://www.youtube.com/@mooconomy",
+            "latest": {"summary": None, "ai": None},
+            "history": {
+                "2026-12-13": {
+                    "summary": None,
+                    "ai": None,
+                    "other": [
+                        {
+                            "id": "ZnC57dPjf9U",
+                            "title": "237조 원 빠져나갔다, 외국인 사상 최대 이탈 #Shorts",
+                            "published": "2026-12-13T10:05:35+00:00",
+                            "url": "https://www.youtube.com/shorts/ZnC57dPjf9U",
+                        },
+                        {
+                            "id": "-iJDMI6fr8g",
+                            "title": "한국 AI 비서 전쟁, 이제 진짜 시작입니다 #Shorts",
+                            "published": "2026-12-13T10:04:01+00:00",
+                            "url": "https://www.youtube.com/shorts/-iJDMI6fr8g",
+                        },
+                    ],
+                },
+                "2026-12-11": {
+                    "summary": None,
+                    "ai": None,
+                    "other": [
+                        {
+                            "id": "OldVid12345",
+                            "title": "이전 접두 없는 쇼츠 #Shorts",
+                            "published": "2026-12-11T09:00:00+00:00",
+                            "url": "https://www.youtube.com/shorts/OldVid12345",
+                        }
+                    ],
+                },
+            },
+        }
+
+        def mutate(root: Path):
+            (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+
+        with _served_site_copy(mutate) as (base_url, _):
+            page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+            try:
+                self.assertEqual(page_errs, [])
+                self.assertEqual(console_errs, [])
+                self.assertEqual(page.locator("iframe").count(), 0)
+                self.assertEqual(page.locator("#tubeGrid .tube-card").count(), 2)
+                self.assertEqual(page.locator("#tubeGrid .tube-badge").all_text_contents(), ["최신 쇼츠", "최신 쇼츠"])
+                self.assertEqual(page.locator("#tubeGrid .tube-card-date").all_text_contents(), ["12.13", "12.13"])
+                self.assertIn("12.13", page.locator("#tubeDateBadge").text_content())
+                page.locator("#tubeGrid .tube-stage").nth(1).click()
+                page.wait_for_timeout(250)
+                self.assertEqual(page.locator("iframe").count(), 1)
+                self.assertTrue(
+                    page.locator("#tubeGrid iframe").first.get_attribute("src").startswith(
+                        "https://www.youtube-nocookie.com/embed/-iJDMI6fr8g"
+                    )
+                )
+            finally:
+                page.close()
 
 
 if __name__ == "__main__":

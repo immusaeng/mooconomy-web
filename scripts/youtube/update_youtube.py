@@ -174,10 +174,12 @@ def merge_dataset(existing: dict | None, entries: list[dict]) -> dict:
         reverse=True,
     )
 
+    applied = 0
     for raw_entry in sorted_entries:
         item = _clean_item(raw_entry)
         if not item:
             continue
+        applied += 1
         date_key = to_kst_date(item["published"])
         slot = classify_title(item["title"])
         bucket = history.setdefault(date_key, {"summary": None, "ai": None, "other": []})
@@ -195,6 +197,9 @@ def merge_dataset(existing: dict | None, entries: list[dict]) -> dict:
                 bucket[slot] = copy.deepcopy(item)
         else:
             bucket["other"].append(copy.deepcopy(item))
+
+    if applied == 0:
+        raise ValueError("Cannot merge dataset with 0 valid entries")
 
     # Normalize & sort history (newest date first; omit empty "other" arrays).
     sorted_history: dict[str, dict] = {}
@@ -242,12 +247,11 @@ def merge_dataset(existing: dict | None, entries: list[dict]) -> dict:
 def load_existing(path: Path) -> dict | None:
     if not path.exists():
         return None
-    try:
-        with path.open("r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else None
-    except Exception:  # noqa: BLE001
-        return None
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"Existing output is not a JSON object: {path}")
+    return data
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -267,21 +271,27 @@ def main(argv: list[str] | None = None) -> int:
                 raise RuntimeError(f"0 valid entries in {args.rss_file}")
         else:
             entries, source = fetch_rss_entries()
+        existing = None if args.fresh else load_existing(args.output)
+        dataset = merge_dataset(existing, entries)
     except Exception as exc:  # noqa: BLE001
         print(f"ERROR: {exc}; preserving existing {args.output}", file=sys.stderr)
         return 1
 
-    existing = None if args.fresh else load_existing(args.output)
-    dataset = merge_dataset(existing, entries)
     rendered = json.dumps(dataset, ensure_ascii=False, indent=2) + "\n"
 
     if args.dry_run:
         sys.stdout.write(rendered)
         return 0
 
+    if args.output.exists():
+        current_text = args.output.read_text(encoding="utf-8").replace("\r\n", "\n")
+        if current_text == rendered:
+            print(f"unchanged {args.output} from {source} ({len(entries)} RSS entries)", file=sys.stderr)
+            return 0
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = args.output.with_suffix(args.output.suffix + ".tmp")
-    tmp_path.write_text(rendered, encoding="utf-8")
+    tmp_path.write_text(rendered, encoding="utf-8", newline="\n")
     os.replace(tmp_path, args.output)
     print(f"updated {args.output} from {source} ({len(entries)} RSS entries)", file=sys.stderr)
     return 0
