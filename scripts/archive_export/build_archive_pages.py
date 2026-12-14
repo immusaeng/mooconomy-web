@@ -102,7 +102,6 @@ def _page_shell(*, title, desc, canonical, crumb_html, h1, lede, meta_html,
       <a href="/">홈</a>
       <a href="/archive/" class="active" aria-current="page">아카이브</a>
       <a href="/calendar/">캘린더</a>
-      <a href="/questions/">MOO<span class="colon">:</span>Q</a>
       <a href="/about/">About</a>
     </nav>
     <a href="/#subscribe" class="sh-cta">구독하기</a>
@@ -121,6 +120,7 @@ def _page_shell(*, title, desc, canonical, crumb_html, h1, lede, meta_html,
 <main class="page-wrap">
 {tabs_html}
 {body_html}
+<p class="arch-retired"><a href="/questions/">MOO:Q 질문 기록(종료)</a></p>
 </main>
 
 <footer class="foot">
@@ -139,7 +139,6 @@ def _page_shell(*, title, desc, canonical, crumb_html, h1, lede, meta_html,
         <div><h5>데이터</h5><ul>
           <li><a href="/markets.html">마켓 대시보드</a></li>
           <li><a href="/calendar/">이벤트 캘린더</a></li>
-          <li><a href="/questions/">MOO:Q 검증</a></li>
         </ul></div>
         <div><h5>브랜드</h5><ul>
           <li><a href="/about/">About</a></li>
@@ -160,7 +159,6 @@ def _page_shell(*, title, desc, canonical, crumb_html, h1, lede, meta_html,
     <a class="mt-item" href="/"><span class="mt-icon i-home"></span><span class="mt-label">홈</span></a>
     <a class="mt-item active" href="/archive/" aria-current="page"><span class="mt-icon i-archive"></span><span class="mt-label">아카이브</span></a>
     <a class="mt-item" href="/calendar/"><span class="mt-icon i-calendar"></span><span class="mt-label">캘린더</span></a>
-    <a class="mt-item" href="/questions/"><span class="mt-icon i-q"></span><span class="mt-label">MOO:Q</span></a>
     <a class="mt-item" href="/about/"><span class="mt-icon i-about"></span><span class="mt-label">About</span></a>
   </div>
 </nav>
@@ -180,7 +178,6 @@ def _tabs_html(active):
     # 두지 않는다(이미 그 페이지에 있어도 유효한 자기참조 링크로 둔다).
     return ('<div class="arch-tabs" role="tablist">'
             + tab("발행판", "/archive/", active == "editions")
-            + tab('MOO<span style="color:var(--gold)">:</span>Q 검증 기록', "/questions/", False)
             + tab("방법론 · 정정", "/methodology/", False)
             + "</div>")
 

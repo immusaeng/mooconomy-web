@@ -338,6 +338,23 @@
 
 .tl-item.tl-past { opacity: 0.92; }
 
+/* ── 종료된 코너 기록 링크 ── */
+.arch-retired {
+  margin: 40px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--meta);
+}
+.arch-retired a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .15s;
+}
+.arch-retired a:hover { color: var(--gold-deep); }
+
 /* ── 반응형 ── */
 @media (max-width: 720px) {
   .arch-filter {

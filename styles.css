@@ -377,7 +377,7 @@ h1, h2, h3, h4 { margin: 0; }
   border-top: 1px solid var(--divider-gd);
   display: flex; flex-direction: column;
 }
-.ac-card.ac-metrics { border-top: 3px solid var(--ink); }
+.ac-card.ac-metrics { border-top: 3px solid var(--ink); flex: 1; }
 .ac-moocheck { flex: 1; }
 .ac-moocheck .mc-link { margin-top: auto; }
 .ac-flag {
@@ -405,16 +405,21 @@ h1, h2, h3, h4 { margin: 0; }
 .metrics-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px 20px;
-  margin-bottom: 14px;
+  grid-auto-rows: 1fr;
+  gap: 0 24px;
+  flex: 1;
+  margin-bottom: 0;
 }
 .met {
-  padding-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 0;
   border-bottom: 1px dotted var(--divider-gd);
 }
 .met-name {
   font-family: var(--serif);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--meta);
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -422,19 +427,19 @@ h1, h2, h3, h4 { margin: 0; }
 }
 .met-val {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.01em;
-  margin-top: 2px;
-  line-height: 1.1;
+  margin-top: 4px;
+  line-height: 1.15;
 }
 .met-chg {
   display: flex; align-items: baseline; gap: 6px;
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
-  margin-top: 4px;
+  margin-top: 6px;
   letter-spacing: 0.01em;
 }
 /* 국내 금융 관례: 상승=적색, 하락=청색 */

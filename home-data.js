@@ -175,6 +175,7 @@
      오늘자 claim(todayClaims[0])은 아직 미판정이라 여기 쓰지 않는다.
      질문 문장은 claimText를 그대로 쓰고 축약·재작성하지 않는다. ─── */
   function renderMooCheck(home) {
+    if (!$('moocheckCard')) return;
     var claims = home && home.claims;
     if (!claims) return;
     var latest = (claims.previousClaims && claims.previousClaims[0]) || null;
