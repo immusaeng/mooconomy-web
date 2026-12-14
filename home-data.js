@@ -220,29 +220,25 @@
   function ytUrl(it) {
     return (it && typeof it.url === 'string' && YT_URL_RE.test(it.url)) ? it.url : 'https://www.youtube.com/shorts/' + it.id;
   }
+  function ytShortsUrl(yt) {
+    var base = (yt && typeof yt.channel_url === 'string' && YT_URL_RE.test(yt.channel_url)) ? yt.channel_url.replace(/\/+$/, '') : YT_CH;
+    return /\/shorts$/.test(base) ? base : base + '/shorts';
+  }
   function kstYMD(ms) { return new Date(ms + 32400000).toISOString().slice(0, 10); }
   function ytDateKST(it) {
     var t = it && it.published ? Date.parse(it.published) : NaN;
     return isNaN(t) ? '' : kstYMD(t);
   }
-  function tubeHeading(d) {
-    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return { title: '오늘의 쇼츠', badge: '9:16 세로 브리핑' };
-    var now = Date.now(), md = fmtMD(d);
-    if (d === kstYMD(now)) return { title: '오늘의 쇼츠', badge: md + ' KST' };
-    if (d === kstYMD(now - 86400000)) return { title: '어제의 쇼츠', badge: md + ' 기준' };
-    var p = d.split('-');
-    return { title: (+p[1]) + '월 ' + (+p[2]) + '일의 쇼츠', badge: md + ' 기준' };
-  }
   function pickTubeCards(yt) {
-    if (!yt || typeof yt !== 'object') return [];
+    if (!yt || typeof yt !== 'object') return { mode: 'empty', cards: [] };
     var latest = yt.latest && typeof yt.latest === 'object' ? yt.latest : null, cards = [];
     if (latest) {
       if (isValidYt(latest.summary)) cards.push({ slot: 'summary', badge: '요약', item: latest.summary });
       if (isValidYt(latest.ai)) cards.push({ slot: 'ai', badge: 'AI', item: latest.ai });
     }
-    if (cards.length) return cards;
+    if (cards.length) return { mode: 'today', cards: cards };
     var hist = yt.history && typeof yt.history === 'object' ? yt.history : null;
-    if (!hist) return [];
+    if (!hist) return { mode: 'empty', cards: [] };
     var pool = [], seen = {};
     Object.keys(hist).forEach(function (d) {
       var b = hist[d];
@@ -254,11 +250,12 @@
     pool.sort(function (a, b) {
       return ((Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0)) || (a.id < b.id ? 1 : -1);
     });
-    return pool.filter(function (it) {
+    var picked = pool.filter(function (it) {
       if (seen[it.id]) return false;
       seen[it.id] = 1;
       return true;
     }).slice(0, 2).map(function (it) { return { slot: 'other', badge: '최신 쇼츠', item: it }; });
+    return picked.length ? { mode: 'latest', cards: picked } : { mode: 'empty', cards: [] };
   }
   function pickHistoryVideoForDate(yt, d) {
     var b = yt && yt.history && d ? yt.history[d] : null;
@@ -285,20 +282,20 @@
   function renderTube(yt) {
     var grid = $('tubeGrid');
     if (!grid) return;
-    var ch = (yt && typeof yt.channel_url === 'string' && YT_URL_RE.test(yt.channel_url)) ? yt.channel_url : YT_CH;
-    var cards = pickTubeCards(yt), newest = '';
+    var ch = ytShortsUrl(yt);
+    if ($('tubeMore')) $('tubeMore').href = ch;
+    var picked = pickTubeCards(yt), cards = picked.cards, newest = '';
     cards.forEach(function (c) { var d = ytDateKST(c.item); if (d > newest) newest = d; });
-    var h = tubeHeading(newest);
-    if ($('tubeTitle')) $('tubeTitle').textContent = h.title;
-    if ($('tubeDateBadge')) $('tubeDateBadge').textContent = h.badge;
+    if ($('tubeTitle')) $('tubeTitle').textContent = picked.mode === 'latest' ? '최신 쇼츠' : '오늘의 쇼츠';
+    if ($('tubeDateBadge')) $('tubeDateBadge').textContent = newest ? fmtMD(newest) + ' 기준' : '';
     if (!cards.length) {
       grid.classList.add('is-single');
       var ex = grid.querySelector('.tube-channel-card');
       if (ex) { ex.href = ch; return; }
       grid.innerHTML = '<a class="tube-channel-card" href="' + esc(ch) + '" target="_blank" rel="noopener noreferrer">' +
-        '<div class="tcc-flag">MOO<span class="colon">:</span>TUBE · YOUTUBE</div>' +
-        '<div class="tcc-title">무코노미 유튜브 채널 보기</div>' +
-        '<span class="tcc-cta">채널 바로가기 →</span></a>';
+        '<div class="tcc-flag">MOO<span class="colon">:</span>TUBE · SHORTS</div>' +
+        '<div class="tcc-title">무코노미 유튜브 쇼츠</div>' +
+        '<p class="tcc-desc">60초 시장 요약과 AI 브리핑을 유튜브에서 바로 확인하세요.</p></a>';
       return;
     }
     grid.classList.remove('is-single');
@@ -306,10 +303,9 @@
     if (cards.length === 1) {
       html += '<a class="tube-card tube-card-channel" href="' + esc(ch) + '" target="_blank" rel="noopener noreferrer">' +
         '<div class="tube-media"><div class="tcc-media-inner"><div class="tcc-media-mark">MOO<span class="colon">:</span>TUBE</div>' +
-        '<div class="tcc-media-title">유튜브 채널 보기</div><p class="tcc-media-desc">더 많은 60초 시장·AI 쇼츠를 채널에서 바로 확인하세요.</p>' +
-        '<span class="tcc-media-btn">채널 바로가기 →</span></div></div>' +
-        '<div class="tube-body"><h3 class="tube-card-title">무코노미 @mooconomy 전체 쇼츠</h3>' +
-        '<div class="tube-card-foot"><span class="tube-card-date">YouTube</span><span class="tube-card-ext">채널 보기 ↗</span></div></div></a>';
+        '<div class="tcc-media-title">유튜브 쇼츠</div><span class="tcc-media-btn">전체 보기 →</span></div></div>' +
+        '<div class="tube-body"><h3 class="tube-card-title">무코노미 전체 쇼츠</h3>' +
+        '<div class="tube-card-foot"><span class="tube-card-date">YouTube</span><span class="tube-card-ext">채널 ↗</span></div></div></a>';
     }
     grid.innerHTML = html;
     grid.querySelectorAll('.tube-thumb').forEach(function (img) {

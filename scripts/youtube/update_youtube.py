@@ -147,20 +147,33 @@ def merge_dataset(existing: dict | None, entries: list[dict]) -> dict:
         raise ValueError("Cannot merge empty entries list")
 
     history: dict[str, dict] = {}
+    seen_existing: set[str] = set()
     if isinstance(existing, dict) and isinstance(existing.get("history"), dict):
-        for date_key, bucket in existing["history"].items():
+        for date_key in sorted(existing["history"].keys(), reverse=True):
+            bucket = existing["history"][date_key]
             if not isinstance(date_key, str) or not re.match(r"^\d{4}-\d{2}-\d{2}$", date_key):
                 continue
             if not isinstance(bucket, dict):
                 continue
             summary_item = _clean_item(bucket.get("summary"))
+            if summary_item and summary_item["id"] in seen_existing:
+                summary_item = None
+            elif summary_item:
+                seen_existing.add(summary_item["id"])
+
             ai_item = _clean_item(bucket.get("ai"))
+            if ai_item and ai_item["id"] in seen_existing:
+                ai_item = None
+            elif ai_item:
+                seen_existing.add(ai_item["id"])
+
             other_raw = bucket.get("other")
             other_items = []
             if isinstance(other_raw, list):
                 for raw in other_raw:
                     cleaned = _clean_item(raw)
-                    if cleaned:
+                    if cleaned and cleaned["id"] not in seen_existing:
+                        seen_existing.add(cleaned["id"])
                         other_items.append(cleaned)
             history[date_key] = {
                 "summary": summary_item,
@@ -182,19 +195,27 @@ def merge_dataset(existing: dict | None, entries: list[dict]) -> dict:
         applied += 1
         date_key = to_kst_date(item["published"])
         slot = classify_title(item["title"])
-        bucket = history.setdefault(date_key, {"summary": None, "ai": None, "other": []})
 
-        # Remove any existing copy of the same video ID on this date (e.g., if retitled).
-        if bucket["summary"] and bucket["summary"]["id"] == item["id"]:
-            bucket["summary"] = None
-        if bucket["ai"] and bucket["ai"]["id"] == item["id"]:
-            bucket["ai"] = None
-        bucket["other"] = [o for o in bucket["other"] if o["id"] != item["id"]]
+        # Remove any existing copy of the same video ID across all dates (e.g., retitled or date-shifted).
+        for existing_bucket in history.values():
+            if existing_bucket["summary"] and existing_bucket["summary"]["id"] == item["id"]:
+                existing_bucket["summary"] = None
+            if existing_bucket["ai"] and existing_bucket["ai"]["id"] == item["id"]:
+                existing_bucket["ai"] = None
+            if existing_bucket["other"]:
+                existing_bucket["other"] = [o for o in existing_bucket["other"] if o["id"] != item["id"]]
+
+        bucket = history.setdefault(date_key, {"summary": None, "ai": None, "other": []})
 
         if slot in ("summary", "ai"):
             cur = bucket[slot]
-            if cur is None or _parse_iso_dt(item["published"]) >= _parse_iso_dt(cur["published"]):
+            if cur is None:
                 bucket[slot] = copy.deepcopy(item)
+            elif _parse_iso_dt(item["published"]) >= _parse_iso_dt(cur["published"]):
+                bucket["other"].append(cur)
+                bucket[slot] = copy.deepcopy(item)
+            else:
+                bucket["other"].append(copy.deepcopy(item))
         else:
             bucket["other"].append(copy.deepcopy(item))
 

@@ -72,8 +72,11 @@ if (navLinks.length) {
     var idRe = /^[A-Za-z0-9_-]{6,20}$/, ytRe = /^https:\/\/(www\.)?youtube\.com\//;
     items.forEach(function (it) {
       var card = it.querySelector('a.tl-card'), box = it.querySelector('.tl-date');
-      var m = card && box && !box.querySelector('.tl-tube-link') && (card.getAttribute('href') || '').match(/\/issues\/(\d{4}-\d{2}-\d{2})\.html/);
-      var b = m && h[m[1]];
+      if (!card || !box || box.querySelector('.tl-tube-link')) return;
+      var m = (card.getAttribute('href') || '').match(/\/issues\/(\d{4}-\d{2}-\d{2})\.html/);
+      var flag = !m && card.querySelector('.tlc-flag span');
+      var ds = m ? m[1] : (flag && /^\d{4}-\d{2}-\d{2}$/.test(flag.textContent.trim()) ? flag.textContent.trim() : '');
+      var b = ds && h[ds];
       if (!b || typeof b !== 'object') return;
       var v = [b.summary, b.ai].concat(Array.isArray(b.other) ? b.other : []).find(function (c) {
         return c && typeof c === 'object' && idRe.test(String(c.id || '')) && c.title;
@@ -85,7 +88,7 @@ if (navLinks.length) {
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.textContent = '▶';
-      a.setAttribute('aria-label', m[1] + ' 쇼츠 보기');
+      a.setAttribute('aria-label', ds + ' 쇼츠 보기');
       a.title = '쇼츠: ' + v.title;
       box.appendChild(a);
     });

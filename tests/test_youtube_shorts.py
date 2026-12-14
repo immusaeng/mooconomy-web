@@ -137,11 +137,15 @@ class WorkflowAndStaticContractTests(unittest.TestCase):
     def test_index_html_section_placement_no_static_iframe_and_prerender_safe(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("<iframe", html.lower())
-        ed_pos = html.index('id="edition"')
-        tube_pos = html.index('id="tube"')
-        arch_pos = html.index('id="archive"')
-        self.assertLess(ed_pos, tube_pos)
-        self.assertLess(tube_pos, arch_pos)
+        self.assertNotIn('<section class="tube"', html)
+        self.assertNotIn('id="moocheckCard"', html)
+        aside_start = html.index('<aside class="cover-aside">')
+        aside_end = html.index("</aside>", aside_start)
+        metrics_pos = html.index('class="ac-card ac-metrics"', aside_start, aside_end)
+        tube_pos = html.index('class="ac-card ac-tube" id="tube"', aside_start, aside_end)
+        self.assertLess(metrics_pos, tube_pos)
+        self.assertIn("https://www.youtube.com/@mooconomy/shorts", html[tube_pos:aside_end])
+        self.assertIn("쇼츠 전체 보기 →", html[tube_pos:aside_end])
 
         home = json.loads((ROOT / "data" / "home.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "data" / "archive" / "issues_manifest.json").read_text(encoding="utf-8"))
@@ -267,6 +271,52 @@ class RssParserAndMergeUnitTests(unittest.TestCase):
         self.assertEqual(merged["latest"]["ai"]["id"], "AiVid678901")
         self.assertEqual([x["id"] for x in merged["history"]["2026-12-13"]["other"]], ["ZnC57dPjf9U", "-iJDMI6fr8g"])
 
+    def test_history_accumulates_beyond_rss_15_and_deduplicates_ids_across_dates(self):
+        batch1 = [
+            {
+                "id": f"VidOld{i:05d}",
+                "title": f"[요약] 과거 쇼츠 {i}",
+                "published": f"2026-11-{(i % 20) + 1:02d}T09:00:00+09:00",
+                "url": f"https://www.youtube.com/shorts/VidOld{i:05d}",
+            }
+            for i in range(15)
+        ]
+        batch2 = [
+            {
+                "id": f"VidNew{i:05d}",
+                "title": f"[AI] 신규 쇼츠 {i}",
+                "published": f"2026-12-{(i % 15) + 1:02d}T09:00:00+09:00",
+                "url": f"https://www.youtube.com/shorts/VidNew{i:05d}",
+            }
+            for i in range(15)
+        ]
+        # Include a cross-date re-published / retitled duplicate of VidOld00000
+        batch2.append(
+            {
+                "id": "VidOld00000",
+                "title": "[AI] 재분류 이동 쇼츠",
+                "published": "2026-12-15T10:00:00+09:00",
+                "url": "https://www.youtube.com/shorts/VidOld00000",
+            }
+        )
+        ds1 = uy.merge_dataset(None, batch1)
+        ds2 = uy.merge_dataset(ds1, batch2)
+
+        all_ids = []
+        for b in ds2["history"].values():
+            if b.get("summary"):
+                all_ids.append(b["summary"]["id"])
+            if b.get("ai"):
+                all_ids.append(b["ai"]["id"])
+            for o in b.get("other") or []:
+                all_ids.append(o["id"])
+
+        self.assertEqual(len(all_ids), len(set(all_ids)), "duplicate video ids in history")
+        self.assertEqual(len(all_ids), 30)
+        self.assertIn("2026-11-02", ds2["history"])
+        self.assertNotIn("2026-11-01", ds2["history"])
+        self.assertEqual(ds2["history"]["2026-12-15"]["ai"]["id"], "VidOld00000")
+
 
 class YoutubeShortsPlaywrightTests(unittest.TestCase):
     @classmethod
@@ -333,7 +383,36 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     )
                     self.assertAlmostEqual(media_ratio, 9 / 16, delta=0.03)
 
+                    ellipsis_style = page.eval_on_selector(
+                        "#tubeGrid .tube-card-title",
+                        "el => { const s = getComputedStyle(el); return {ws: s.whiteSpace, ov: s.overflow, to: s.textOverflow}; }",
+                    )
+                    self.assertEqual(ellipsis_style, {"ws": "nowrap", "ov": "hidden", "to": "ellipsis"})
+                    self.assertEqual(
+                        page.locator("#tubeMore").get_attribute("href"),
+                        "https://www.youtube.com/@mooconomy/shorts",
+                    )
+
                     if width == 1280:
+                        heights = page.evaluate(
+                            """() => {
+                                const cg = document.querySelector('.cover-grid');
+                                const cs = document.querySelector('.cover-story');
+                                const ca = document.querySelector('.cover-aside');
+                                const at = document.querySelector('.ac-tube');
+                                cg.style.alignItems = 'start';
+                                at.style.flex = '0 0 auto';
+                                const res = {
+                                    csH: cs.getBoundingClientRect().height,
+                                    caH: ca.getBoundingClientRect().height,
+                                };
+                                cg.style.alignItems = '';
+                                at.style.flex = '';
+                                return res;
+                            }"""
+                        )
+                        self.assertLessEqual(heights["caH"], heights["csH"] + 1)
+
                         page.locator("#tubeGrid .tube-stage").first.click()
                         page.wait_for_timeout(300)
                         self.assertEqual(page.locator("iframe").count(), 1)
@@ -403,7 +482,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
-                self.assertEqual(page.locator("#tubeTitle").text_content(), "어제의 쇼츠")
+                self.assertEqual(page.locator("#tubeHeading").text_content(), "MOO:TUBE · 오늘의 쇼츠")
                 self.assertEqual(page.locator("#tubeGrid .tube-stage").count(), 1)
                 self.assertEqual(page.locator("#tubeGrid .tube-card-channel").count(), 1)
                 # The Archive (#dailyRecent) has ▶ link for 2026-12-12
@@ -413,7 +492,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             finally:
                 page.close()
 
-            # /archive/ page check
+            # /archive/ page check (also verifies #42 retired MOO:Q link preserved)
             arch_page, a_console, a_page_errs = self._open_page(base_url, "/archive/", width=1280)
             try:
                 self.assertEqual(a_page_errs, [])
@@ -421,6 +500,11 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 tl_link = arch_page.locator(".timeline .tl-tube-link").first
                 self.assertEqual(tl_link.text_content(), "▶")
                 self.assertEqual(tl_link.get_attribute("href"), "https://www.youtube.com/shorts/ZnC57dPjf9U")
+                self.assertEqual(arch_page.locator(".timeline .tl-tube-link").count(), 1)
+                retired = arch_page.locator("p.arch-retired a")
+                self.assertEqual(retired.count(), 1)
+                self.assertEqual(retired.text_content(), "MOO:Q 질문 기록(종료)")
+                self.assertEqual(retired.get_attribute("href"), "/questions/")
             finally:
                 arch_page.close()
 
@@ -472,6 +556,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
+                self.assertEqual(page.locator("#tubeHeading").text_content(), "MOO:TUBE · 최신 쇼츠")
                 self.assertEqual(page.locator("iframe").count(), 0)
                 self.assertEqual(page.locator("#tubeGrid .tube-card").count(), 2)
                 self.assertEqual(page.locator("#tubeGrid .tube-badge").all_text_contents(), ["최신 쇼츠", "최신 쇼츠"])
