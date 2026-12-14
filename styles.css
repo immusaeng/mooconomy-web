@@ -536,7 +536,7 @@ h1, h2, h3, h4 { margin: 0; }
 .ac-tube .ac-flag { font-style: normal; font-size: 15px; }
 .tube-heading { font-family: var(--serif); font-weight: 800; color: var(--ink); letter-spacing: -0.01em; min-width: 0; }
 #tubeTitle { font-family: var(--sans); font-size: 13.5px; font-weight: 700; }
-.tube-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 244px; margin: 0 auto 10px; }
+.tube-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 228px; margin: 0 auto 8px; }
 .tube-grid.is-single { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
 .tube-card, .tube-channel-card { display: flex; flex-direction: column; min-width: 0; background: var(--sheet-bg); border: 1px solid var(--divider-gd); transition: background-color .15s, border-color .15s; }
 .tube-card:hover { border-color: var(--gold); }
@@ -559,7 +559,11 @@ h1, h2, h3, h4 { margin: 0; }
 .tube-card-date { font-family: var(--serif); font-style: italic; font-weight: 700; color: var(--gold-deep); white-space: nowrap; }
 .tube-card-ext { font-weight: 700; color: var(--gold-deep); white-space: nowrap; }
 .tube-card-ext:hover { color: var(--gold-hover); text-decoration: underline; }
-.tube-more { margin-top: auto; padding-top: 8px; }
+.tube-links { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--divider); display: flex; flex-direction: column; gap: 4px; }
+.tube-more, .tube-insta-link { display: block; font-family: var(--sans); font-size: 12px; line-height: 1.35; font-weight: 700; letter-spacing: 0.02em; padding: 0; border-top: 0; }
+.tube-more { color: var(--gold-deep); }
+.tube-insta-link { color: var(--muted); font-weight: 600; }
+.tube-more:hover, .tube-insta-link:hover { color: var(--gold); }
 .tube-channel-card { gap: 8px; padding: 18px 20px; border-top: 2px solid var(--ink); }
 .tube-channel-card:hover { background: var(--cream-hi); border-top-color: var(--gold); }
 .tcc-flag { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 11px; color: var(--gold-deep); letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--divider); }

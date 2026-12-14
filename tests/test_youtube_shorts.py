@@ -146,6 +146,8 @@ class WorkflowAndStaticContractTests(unittest.TestCase):
         self.assertLess(metrics_pos, tube_pos)
         self.assertIn("https://www.youtube.com/@mooconomy/shorts", html[tube_pos:aside_end])
         self.assertIn("쇼츠 전체 보기 →", html[tube_pos:aside_end])
+        self.assertNotIn("embed.js", html)
+        self.assertNotIn("instagram.json", html)
 
         home = json.loads((ROOT / "data" / "home.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "data" / "archive" / "issues_manifest.json").read_text(encoding="utf-8"))
@@ -392,6 +394,12 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                         page.locator("#tubeMore").get_attribute("href"),
                         "https://www.youtube.com/@mooconomy/shorts",
                     )
+                    insta = page.locator('#tube a[href*="instagram.com"]')
+                    self.assertEqual(insta.count(), 1, f"expected 1 instagram link at {width}px")
+                    self.assertEqual(insta.get_attribute("href"), "https://www.instagram.com/mooconomy/")
+                    self.assertEqual(insta.get_attribute("target"), "_blank")
+                    self.assertEqual(insta.get_attribute("rel"), "noopener")
+                    self.assertEqual(insta.text_content(), "뉴스카드는 인스타그램에서 →")
 
                     if width == 1280:
                         heights = page.evaluate(
@@ -570,6 +578,25 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                         "https://www.youtube-nocookie.com/embed/-iJDMI6fr8g"
                     )
                 )
+            finally:
+                page.close()
+
+    def test_instagram_link_hidden_when_handle_empty(self):
+        def mutate(root: Path):
+            js_path = root / "home-data.js"
+            src = js_path.read_text(encoding="utf-8")
+            updated = src.replace("var INSTAGRAM_HANDLE = 'mooconomy';", "var INSTAGRAM_HANDLE = '';", 1)
+            self.assertNotEqual(src, updated, "INSTAGRAM_HANDLE constant not found in home-data.js")
+            js_path.write_text(updated, encoding="utf-8")
+
+        with _served_site_copy(mutate) as (base_url, _):
+            page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+            try:
+                self.assertEqual(page_errs, [])
+                self.assertEqual(console_errs, [])
+                self.assertEqual(page.locator('#tube a[href*="instagram.com"]').count(), 0)
+                self.assertEqual(page.locator("#tubeInsta").count(), 0)
+                self.assertEqual(page.locator("#tubeMore").count(), 1)
             finally:
                 page.close()
 

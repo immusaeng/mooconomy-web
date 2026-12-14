@@ -8,6 +8,8 @@
 (function () {
   "use strict";
 
+  var INSTAGRAM_HANDLE = 'mooconomy';
+
   var IND_META = {
     kospi:  { name: '코스피', code: 'KS11', decimals: 2, absUnit: '' },
     kosdaq: { name: '코스닥', code: 'KQ11', decimals: 2, absUnit: '' },
@@ -279,7 +281,26 @@
         '<a class="tube-card-ext" href="' + esc(ytUrl(it)) + '" target="_blank" rel="noopener noreferrer">유튜브 ↗</a></div>' +
       '</div></article>';
   }
+  function renderTubeInsta() {
+    var box = $('tubeLinks');
+    if (!box) return;
+    var existing = $('tubeInsta');
+    var handle = typeof INSTAGRAM_HANDLE === 'string' ? INSTAGRAM_HANDLE.trim() : '';
+    if (!handle || !/^[A-Za-z0-9._]+$/.test(handle)) {
+      if (existing) existing.remove();
+      return;
+    }
+    var a = existing || document.createElement('a');
+    a.id = 'tubeInsta';
+    a.className = 'tube-insta-link';
+    a.href = 'https://www.instagram.com/' + encodeURIComponent(handle) + '/';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = '뉴스카드는 인스타그램에서 →';
+    if (!existing) box.appendChild(a);
+  }
   function renderTube(yt) {
+    renderTubeInsta();
     var grid = $('tubeGrid');
     if (!grid) return;
     var ch = ytShortsUrl(yt);
