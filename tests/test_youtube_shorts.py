@@ -331,8 +331,11 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
         cls.browser.close()
         cls.pw.stop()
 
-    def _open_page(self, base_url, path="/", width=1280, height=900):
-        page = self.browser.new_page(viewport={"width": width, "height": height})
+    def _open_page(self, base_url, path="/", width=1280, height=900, timezone_id="Asia/Seoul", init_script=None):
+        context = self.browser.new_context(viewport={"width": width, "height": height}, timezone_id=timezone_id)
+        if init_script:
+            context.add_init_script(init_script)
+        page = context.new_page()
         console_errors = []
         page_errors = []
 
@@ -354,12 +357,26 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
         page.on("pageerror", lambda err: page_errors.append(str(err)))
         page.goto(base_url + path, wait_until="networkidle", timeout=30000)
         page.wait_for_timeout(400)
-        return page, console_errors, page_errors
+        return context, page, console_errors, page_errors
 
-    def test_initial_load_zero_iframes_click_mounts_nocookie_and_390_two_columns(self):
+    @staticmethod
+    def _make_dataset(videos, latest_summary=None, latest_ai=None):
+        history = {}
+        for v in videos:
+            d = dt.datetime.fromisoformat(v["published"]).astimezone(uy.KST).strftime("%Y-%m-%d")
+            bucket = history.setdefault(d, {"summary": None, "ai": None, "other": []})
+            bucket["other"].append(v)
+        return {
+            "channel_id": "UCPq0u3k3-RVftkwA-UaE-Aw",
+            "channel_url": "https://www.youtube.com/@mooconomy",
+            "latest": {"summary": latest_summary, "ai": latest_ai},
+            "history": history,
+        }
+
+    def test_initial_load_zero_iframes_click_mounts_nocookie_and_responsive_four_cards(self):
         with _served_site_copy() as (base_url, _):
             for width in (1280, 760, 390):
-                page, console_errs, page_errs = self._open_page(base_url, "/", width=width)
+                ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=width)
                 try:
                     self.assertEqual(page_errs, [], f"page errors at {width}: {page_errs}")
                     self.assertEqual(console_errs, [], f"console errors at {width}: {console_errs}")
@@ -369,27 +386,49 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
 
                     rects = page.eval_on_selector_all(
                         "#tubeGrid .tube-card",
-                        "els => els.map(e => { const r = e.getBoundingClientRect(); return {left:r.left, right:r.right, top:r.top, width:r.width}; })",
+                        "els => els.map(e => { const r = e.getBoundingClientRect(); return {left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width}; })",
                     )
-                    self.assertEqual(len(rects), 2, f"expected 2 cards at {width}px")
-                    self.assertAlmostEqual(rects[0]["top"], rects[1]["top"], delta=2.0, msg=f"cards not side-by-side at {width}px")
-                    self.assertGreater(rects[1]["left"], rects[0]["right"] - 1, f"cards overlap at {width}px")
-                    badges = page.locator("#tubeGrid .tube-badge").all_text_contents()
-                    self.assertEqual(badges, ["최신 쇼츠", "최신 쇼츠"], f"unexpected fallback badges at {width}px")
-                    dates = page.locator("#tubeGrid .tube-card-date").all_text_contents()
-                    self.assertEqual(dates, ["12.13", "12.13"])
+                    self.assertEqual(len(rects), 4, f"expected 4 cards at {width}px")
+                    self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 0)
 
+                    # All 4 cards must have identical width
+                    for r in rects[1:]:
+                        self.assertAlmostEqual(r["width"], rects[0]["width"], delta=1.5, msg=f"unequal widths at {width}px: {rects}")
+
+                    grid_box = page.eval_on_selector(
+                        "#tubeGrid",
+                        "el => { const r = el.getBoundingClientRect(); const p = el.parentElement; const ps = getComputedStyle(p); const pr = p.getBoundingClientRect(); return {gl: r.left, gr: r.right, gw: r.width, innerW: pr.width - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight)}; }",
+                    )
+                    self.assertAlmostEqual(grid_box["gw"], grid_box["innerW"], delta=2.0, msg=f"grid not full width at {width}px: {grid_box}")
+
+                    if width >= 760:
+                        for i in range(1, 4):
+                            self.assertAlmostEqual(rects[0]["top"], rects[i]["top"], delta=2.0, msg=f"card {i} not in single row at {width}px")
+                            self.assertGreater(rects[i]["left"], rects[i - 1]["right"] - 1, f"cards overlap at {width}px")
+                        self.assertAlmostEqual(rects[0]["left"], grid_box["gl"], delta=2.0)
+                        self.assertAlmostEqual(rects[3]["right"], grid_box["gr"], delta=2.0)
+                    else:
+                        # 390px: 2x2 grid
+                        self.assertAlmostEqual(rects[0]["top"], rects[1]["top"], delta=2.0)
+                        self.assertAlmostEqual(rects[2]["top"], rects[3]["top"], delta=2.0)
+                        self.assertGreater(rects[2]["top"], rects[0]["bottom"] - 1)
+                        self.assertGreater(rects[1]["left"], rects[0]["right"] - 1)
+                        self.assertGreater(rects[3]["left"], rects[2]["right"] - 1)
+
+                    # All 4 cards preserve 9:16 ratio, 2-line clamp, and '유튜브 ↗' link
                     media_ratio = page.eval_on_selector(
                         "#tubeGrid .tube-media",
                         "el => { const r = el.getBoundingClientRect(); return r.width / r.height; }",
                     )
                     self.assertAlmostEqual(media_ratio, 9 / 16, delta=0.03)
 
-                    ellipsis_style = page.eval_on_selector(
+                    clamp_style = page.eval_on_selector(
                         "#tubeGrid .tube-card-title",
-                        "el => { const s = getComputedStyle(el); return {ws: s.whiteSpace, ov: s.overflow, to: s.textOverflow}; }",
+                        "el => { const s = getComputedStyle(el); return {ov: s.overflow, lc: s.webkitLineClamp}; }",
                     )
-                    self.assertEqual(ellipsis_style, {"ws": "nowrap", "ov": "hidden", "to": "ellipsis"})
+                    self.assertEqual(clamp_style, {"ov": "hidden", "lc": "2"})
+                    self.assertEqual(page.locator("#tubeGrid .tube-card-ext").all_text_contents(), ["유튜브 ↗"] * 4)
+
                     self.assertEqual(
                         page.locator("#tubeMore").get_attribute("href"),
                         "https://www.youtube.com/@mooconomy/shorts",
@@ -421,13 +460,156 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                         )
                         self.assertLessEqual(heights["caH"], heights["csH"] + 1)
 
+                        first_id = page.locator("#tubeGrid .tube-stage").first.get_attribute("data-yt-id")
                         page.locator("#tubeGrid .tube-stage").first.click()
                         page.wait_for_timeout(300)
                         self.assertEqual(page.locator("iframe").count(), 1)
                         src = page.locator("#tubeGrid iframe").first.get_attribute("src")
-                        self.assertTrue(src.startswith("https://www.youtube-nocookie.com/embed/ZnC57dPjf9U"), src)
+                        self.assertTrue(src.startswith(f"https://www.youtube-nocookie.com/embed/{first_id}"), src)
                 finally:
-                    page.close()
+                    ctx.close()
+
+    def test_video_counts_0_2_4_6_and_dedup_and_new_badge_rules(self):
+        today_kst = dt.datetime.now(uy.KST).strftime("%Y-%m-%d")
+        yday_kst = (dt.datetime.now(uy.KST) - dt.timedelta(days=1)).strftime("%Y-%m-%d")
+        today_md = f"{today_kst[5:7]}.{today_kst[8:10]}"
+        yday_md = f"{yday_kst[5:7]}.{yday_kst[8:10]}"
+
+        all_six = [
+            {
+                "id": f"VidCase000{i}",
+                "title": f"쇼츠 테스트 제목 {i} 긴 문장 두 줄 말줄임 검증용 텍스트 #Shorts",
+                "published": (
+                    f"{today_kst}T09:0{6 - i}:00+09:00" if i < 2 else f"{yday_kst}T09:0{6 - i}:00+09:00"
+                ),
+                "url": f"https://www.youtube.com/shorts/VidCase000{i}",
+            }
+            for i in range(6)
+        ]
+
+        cases = [
+            (0, [], 0, 1, None, None),
+            (2, all_six[:2], 2, 1, None, None),
+            (4, all_six[:4], 4, 0, None, None),
+            # 6 videos plus a duplicate in latest.summary -> still top 4 unique cards
+            (6, all_six, 4, 0, all_six[0], all_six[1]),
+        ]
+
+        for total_in, vids, exp_cards, exp_channel, lat_sum, lat_ai in cases:
+            sample = self._make_dataset(vids, latest_summary=lat_sum, latest_ai=lat_ai)
+
+            def mutate(root: Path, data=sample):
+                (root / "data" / "youtube.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+            with self.subTest(input_count=total_in), _served_site_copy(mutate) as (base_url, _):
+                ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+                try:
+                    self.assertEqual(page_errs, [])
+                    self.assertEqual(console_errs, [])
+                    self.assertEqual(page.locator("#tubeGrid .tube-card").count(), exp_cards)
+                    self.assertEqual(page.locator("#tubeGrid .tube-stage").count(), exp_cards)
+                    self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), exp_channel)
+                    if exp_cards > 0:
+                        # Card 0 is today KST -> ONLY card 0 gets 'NEW' badge (even though card 1 is also today KST)
+                        badges = page.locator("#tubeGrid .tube-badge").all_text_contents()
+                        self.assertEqual(badges, ["NEW"])
+                        self.assertEqual(page.locator("#tubeGrid .tube-card").first.locator(".tube-badge").count(), 1)
+                        self.assertEqual(page.locator("#tubeGrid .tube-card").nth(1).locator(".tube-badge").count(), 0)
+                        dates = page.locator("#tubeGrid .tube-card-date").all_text_contents()
+                        self.assertEqual(dates[:2], [today_md, today_md])
+                        if exp_cards == 4:
+                            self.assertEqual(dates[2:], [yday_md, yday_md])
+                        ids = page.eval_on_selector_all("#tubeGrid .tube-stage", "els => els.map(e => e.dataset.ytId)")
+                        self.assertEqual(len(ids), len(set(ids)), "duplicate video ids rendered")
+                        self.assertEqual(ids, [f"VidCase000{i}" for i in range(exp_cards)])
+
+                        # Check height <= left column and equal width for cards
+                        heights = page.evaluate(
+                            """() => {
+                                const cg = document.querySelector('.cover-grid');
+                                const cs = document.querySelector('.cover-story');
+                                const ca = document.querySelector('.cover-aside');
+                                const at = document.querySelector('.ac-tube');
+                                cg.style.alignItems = 'start';
+                                at.style.flex = '0 0 auto';
+                                const res = { csH: cs.getBoundingClientRect().height, caH: ca.getBoundingClientRect().height };
+                                cg.style.alignItems = '';
+                                at.style.flex = '';
+                                return res;
+                            }"""
+                        )
+                        self.assertLessEqual(heights["caH"], heights["csH"] + 1)
+                finally:
+                    ctx.close()
+
+    def test_utc_timezone_keeps_kst_fmtmd_and_calendar_today(self):
+        # Fix clock to 2026-12-15T16:00:00Z == 2026-12-16 01:00:00 KST.
+        # Under UTC timezone, local date is Dec 15 while Asia/Seoul date is Dec 16.
+        fixed_clock_js = """
+            (() => {
+              const FIXED = Date.parse('2026-12-15T16:00:00.000Z');
+              const OrigDate = Date;
+              class MockDate extends OrigDate {
+                constructor(...args) {
+                  if (args.length === 0) super(FIXED);
+                  else super(...args);
+                }
+                static now() { return FIXED; }
+              }
+              window.Date = MockDate;
+            })();
+        """
+        sample = self._make_dataset(
+            [
+                {
+                    "id": "UtcKstVid01",
+                    "title": "UTC 자정 전 KST 12월 16일 영상 #Shorts",
+                    "published": "2026-12-15T15:30:00+00:00",  # 2026-12-16 00:30 KST
+                    "url": "https://www.youtube.com/shorts/UtcKstVid01",
+                },
+                {
+                    "id": "UtcKstVid02",
+                    "title": "전일 영상 #Shorts",
+                    "published": "2026-12-15T00:25:03+00:00",  # 2026-12-15 09:25 KST
+                    "url": "https://www.youtube.com/shorts/UtcKstVid02",
+                },
+            ]
+        )
+
+        def mutate(root: Path):
+            (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+
+        with _served_site_copy(mutate) as (base_url, _):
+            ctx, page, console_errs, page_errs = self._open_page(
+                base_url, "/", width=1280, timezone_id="UTC", init_script=fixed_clock_js
+            )
+            try:
+                self.assertEqual(page_errs, [])
+                self.assertEqual(console_errs, [])
+                # 2026-12-16 edition must render as "12.16" even in UTC browser
+                self.assertIn("12.16", page.locator("#csFlagR").text_content())
+                self.assertIn("12.16", page.locator("#mastMetaRow .status-badge").text_content())
+                self.assertIn("2026년 12월 16일", page.locator("#mastMetaRow .mm-date").text_content())
+                self.assertEqual(page.locator("#dailyRecent li .date").first.text_content(), "12.16")
+                # Shorts card date & NEW badge follow Asia/Seoul (12.16 == today KST)
+                self.assertEqual(page.locator("#tubeGrid .tube-card-date").all_text_contents(), ["12.16", "12.15"])
+                self.assertEqual(page.locator("#tubeGrid .tube-badge").all_text_contents(), ["NEW"])
+                # Home mini calendar marks day 16 as '오늘' (not UTC's day 15)
+                self.assertEqual(page.locator("#calDays .cd-today").get_attribute("data-day"), "16")
+                self.assertEqual(page.locator("#calDays .cd-today .cd-today-mark").text_content(), "오늘")
+            finally:
+                ctx.close()
+
+            # /calendar/ page also highlights day 16 under UTC timezone
+            cal_ctx, cal_page, cal_console, cal_errs = self._open_page(
+                base_url, "/calendar/", width=1280, timezone_id="UTC", init_script=fixed_clock_js
+            )
+            try:
+                self.assertEqual(cal_errs, [])
+                self.assertEqual(cal_console, [])
+                self.assertEqual(cal_page.locator("#bcDays .bcd-today .bcd-n").text_content(), "16")
+            finally:
+                cal_ctx.close()
 
     def test_missing_corrupt_and_empty_history_fallbacks(self):
         cases = [
@@ -443,7 +625,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
         ]
         for name, mutate in cases:
             with self.subTest(case=name), _served_site_copy(mutate) as (base_url, _):
-                page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+                ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
                 try:
                     self.assertEqual(page_errs, [], f"{name} page errors: {page_errs}")
                     if name != "missing":
@@ -452,7 +634,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 1)
                     self.assertEqual(page.locator("#tubeGrid .tube-stage").count(), 0)
                 finally:
-                    page.close()
+                    ctx.close()
 
     def test_summary_only_and_date_heading_and_archive_play_links(self):
         yesterday_kst = (dt.datetime.now(uy.KST) - dt.timedelta(days=1)).strftime("%Y-%m-%d")
@@ -485,23 +667,24 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
 
         with _served_site_copy(mutate) as (base_url, _):
-            # Homepage check
-            page, console_errs, page_errs = self._open_page(base_url, "/", width=390)
+            # Homepage check (same id in latest & history -> deduped to 1 video + 1 channel card, no NEW badge since yesterday)
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=390)
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
-                self.assertEqual(page.locator("#tubeHeading").text_content(), "MOO:TUBE · 오늘의 쇼츠")
+                self.assertEqual(page.locator("#tubeHeading").text_content(), "MOO:TUBE · 최신 쇼츠")
                 self.assertEqual(page.locator("#tubeGrid .tube-stage").count(), 1)
-                self.assertEqual(page.locator("#tubeGrid .tube-card-channel").count(), 1)
+                self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 1)
+                self.assertEqual(page.locator("#tubeGrid .tube-badge").count(), 0)
                 # The Archive (#dailyRecent) has ▶ link for 2026-12-12
                 arch_link = page.locator("#dailyRecent a.rc-tube-link").first
                 self.assertEqual(arch_link.text_content(), "▶")
                 self.assertEqual(arch_link.get_attribute("href"), "https://www.youtube.com/shorts/ZnC57dPjf9U")
             finally:
-                page.close()
+                ctx.close()
 
             # /archive/ page check (also verifies #42 retired MOO:Q link preserved)
-            arch_page, a_console, a_page_errs = self._open_page(base_url, "/archive/", width=1280)
+            arch_ctx, arch_page, a_console, a_page_errs = self._open_page(base_url, "/archive/", width=1280)
             try:
                 self.assertEqual(a_page_errs, [])
                 self.assertEqual(a_console, [])
@@ -514,10 +697,9 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 self.assertEqual(retired.text_content(), "MOO:Q 질문 기록(종료)")
                 self.assertEqual(retired.get_attribute("href"), "/questions/")
             finally:
-                arch_page.close()
+                arch_ctx.close()
 
-
-    def test_unprefixed_two_shorts_when_latest_empty_shows_latest_shorts_label(self):
+    def test_unprefixed_three_shorts_fills_fourth_slot_with_channel_card_and_no_new_badge(self):
         sample = {
             "channel_id": "UCPq0u3k3-RVftkwA-UaE-Aw",
             "channel_url": "https://www.youtube.com/@mooconomy",
@@ -560,15 +742,16 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
 
         with _served_site_copy(mutate) as (base_url, _):
-            page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
                 self.assertEqual(page.locator("#tubeHeading").text_content(), "MOO:TUBE · 최신 쇼츠")
                 self.assertEqual(page.locator("iframe").count(), 0)
-                self.assertEqual(page.locator("#tubeGrid .tube-card").count(), 2)
-                self.assertEqual(page.locator("#tubeGrid .tube-badge").all_text_contents(), ["최신 쇼츠", "최신 쇼츠"])
-                self.assertEqual(page.locator("#tubeGrid .tube-card-date").all_text_contents(), ["12.13", "12.13"])
+                self.assertEqual(page.locator("#tubeGrid .tube-card").count(), 3)
+                self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 1)
+                self.assertEqual(page.locator("#tubeGrid .tube-badge").count(), 0)
+                self.assertEqual(page.locator("#tubeGrid .tube-card-date").all_text_contents(), ["12.13", "12.13", "12.11"])
                 self.assertIn("12.13", page.locator("#tubeDateBadge").text_content())
                 page.locator("#tubeGrid .tube-stage").nth(1).click()
                 page.wait_for_timeout(250)
@@ -579,7 +762,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     )
                 )
             finally:
-                page.close()
+                ctx.close()
 
     def test_instagram_link_hidden_when_handle_empty(self):
         def mutate(root: Path):
@@ -590,7 +773,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             js_path.write_text(updated, encoding="utf-8")
 
         with _served_site_copy(mutate) as (base_url, _):
-            page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
@@ -598,7 +781,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 self.assertEqual(page.locator("#tubeInsta").count(), 0)
                 self.assertEqual(page.locator("#tubeMore").count(), 1)
             finally:
-                page.close()
+                ctx.close()
 
 
 if __name__ == "__main__":

@@ -57,21 +57,40 @@
     }
   }
 
+  var KST_FMT = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  function kstParts(input) {
+    if (input == null || input === '') return null;
+    var d = input instanceof Date ? input
+      : (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input))
+        ? new Date(input + 'T00:00:00+09:00')
+        : new Date(input);
+    if (isNaN(d)) return null;
+    var map = {};
+    KST_FMT.formatToParts(d).forEach(function (pt) { map[pt.type] = pt.value; });
+    return {
+      y: parseInt(map.year, 10), m: parseInt(map.month, 10), d: parseInt(map.day, 10),
+      ymd: map.year + '-' + map.month + '-' + map.day,
+      md: map.month + '.' + map.day
+    };
+  }
+
   function dateToYMD(d) {
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var p = kstParts(d);
+    return p ? p.ymd : '';
   }
 
   function ymdMinus(dateStr, days) {
-    var d = new Date(dateStr + 'T00:00:00+09:00');
-    d.setDate(d.getDate() - days);
-    return dateToYMD(d);
+    var p = kstParts(dateStr);
+    if (!p) return dateStr;
+    return new Date(Date.UTC(p.y, p.m - 1, p.d - days)).toISOString().slice(0, 10);
   }
 
   function fmtMD(dateStr) {
     if (!dateStr) return '—';
-    var d = new Date(dateStr + 'T00:00:00+09:00');
-    if (isNaN(d)) return dateStr;
-    return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+    var p = kstParts(dateStr);
+    return p ? p.md : dateStr;
   }
 
   function fmtValue(value, meta) {
@@ -166,11 +185,10 @@
     if (dates.length) {
       candidates = dates.filter(function (d) { return d >= fromDate && d <= endTarget; });
     } else {
-      var cur = new Date(fromDate + 'T00:00:00+09:00');
-      var end = new Date(endTarget + 'T00:00:00+09:00');
-      while (cur <= end) {
-        candidates.push(dateToYMD(cur));
-        cur.setDate(cur.getDate() + 1);
+      var p0 = kstParts(fromDate), p1 = kstParts(endTarget);
+      if (p0 && p1) {
+        var cur = Date.UTC(p0.y, p0.m - 1, p0.d), end = Date.UTC(p1.y, p1.m - 1, p1.d);
+        for (var t = cur; t <= end; t += 86400000) candidates.push(new Date(t).toISOString().slice(0, 10));
       }
     }
 

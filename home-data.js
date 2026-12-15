@@ -47,8 +47,30 @@
       return await res.json();
     } catch (e) { return null; }
   }
+  var KST_FMT = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  function kstParts(input) {
+    if (input == null || input === '') return null;
+    var d = input instanceof Date ? input
+      : (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input))
+        ? new Date(input + 'T00:00:00+09:00')
+        : new Date(input);
+    if (isNaN(d)) return null;
+    var map = {};
+    KST_FMT.formatToParts(d).forEach(function (pt) { map[pt.type] = pt.value; });
+    var y = parseInt(map.year, 10), m = parseInt(map.month, 10), day = parseInt(map.day, 10);
+    return {
+      y: y, m: m, d: day,
+      ym: map.year + '-' + map.month,
+      ymd: map.year + '-' + map.month + '-' + map.day,
+      md: map.month + '.' + map.day,
+      dow: new Date(Date.UTC(y, m - 1, day)).getUTCDay()
+    };
+  }
   function dateToYMD(d) {
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var p = kstParts(d);
+    return p ? p.ymd : '';
   }
   var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
@@ -59,14 +81,12 @@
   };
   function countryLabel(code) { return (code && COUNTRY_KO[code]) || code; }
   function fmtKoreanDate(dateStr) {
-    var d = new Date(dateStr + 'T00:00:00+09:00');
-    if (isNaN(d)) return dateStr;
-    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW_KR[d.getDay()] + '요일';
+    var p = kstParts(dateStr);
+    return p ? (p.y + '년 ' + p.m + '월 ' + p.d + '일 ' + DOW_KR[p.dow] + '요일') : dateStr;
   }
   function fmtMD(dateStr) {
-    var d = new Date(dateStr + 'T00:00:00+09:00');
-    if (isNaN(d)) return dateStr;
-    return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+    var p = kstParts(dateStr);
+    return p ? p.md : dateStr;
   }
 
   /* ─── 1. 마스트헤드 메타 (최신 발행일 — manifest 실제값만) ─── */
@@ -226,38 +246,44 @@
     var base = (yt && typeof yt.channel_url === 'string' && YT_URL_RE.test(yt.channel_url)) ? yt.channel_url.replace(/\/+$/, '') : YT_CH;
     return /\/shorts$/.test(base) ? base : base + '/shorts';
   }
-  function kstYMD(ms) { return new Date(ms + 32400000).toISOString().slice(0, 10); }
   function ytDateKST(it) {
-    var t = it && it.published ? Date.parse(it.published) : NaN;
-    return isNaN(t) ? '' : kstYMD(t);
+    var p = it && it.published ? kstParts(it.published) : null;
+    return p ? p.ymd : '';
   }
   function pickTubeCards(yt) {
-    if (!yt || typeof yt !== 'object') return { mode: 'empty', cards: [] };
-    var latest = yt.latest && typeof yt.latest === 'object' ? yt.latest : null, cards = [];
+    if (!yt || typeof yt !== 'object') return [];
+    var pool = [];
+    var push = function (slot, it, prio) {
+      if (!isValidYt(it)) return;
+      pool.push({ slot: slot, item: it, ts: Date.parse(it.published || '') || 0, prio: prio });
+    };
+    var latest = yt.latest && typeof yt.latest === 'object' ? yt.latest : null;
     if (latest) {
-      if (isValidYt(latest.summary)) cards.push({ slot: 'summary', badge: '요약', item: latest.summary });
-      if (isValidYt(latest.ai)) cards.push({ slot: 'ai', badge: 'AI', item: latest.ai });
+      push('summary', latest.summary, 2);
+      push('ai', latest.ai, 2);
+      if (Array.isArray(latest.other)) latest.other.forEach(function (it) { push('other', it, 2); });
     }
-    if (cards.length) return { mode: 'today', cards: cards };
     var hist = yt.history && typeof yt.history === 'object' ? yt.history : null;
-    if (!hist) return { mode: 'empty', cards: [] };
-    var pool = [], seen = {};
-    Object.keys(hist).forEach(function (d) {
-      var b = hist[d];
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !b || typeof b !== 'object') return;
-      [b.summary, b.ai].concat(Array.isArray(b.other) ? b.other : []).forEach(function (it) {
-        if (isValidYt(it)) pool.push(it);
+    if (hist) {
+      Object.keys(hist).forEach(function (d) {
+        var b = hist[d];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !b || typeof b !== 'object') return;
+        push('summary', b.summary, 1);
+        push('ai', b.ai, 1);
+        if (Array.isArray(b.other)) b.other.forEach(function (it) { push('other', it, 1); });
       });
-    });
+    }
     pool.sort(function (a, b) {
-      return ((Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0)) || (a.id < b.id ? 1 : -1);
+      return (b.ts - a.ts) || (b.prio - a.prio) || (a.item.id < b.item.id ? 1 : a.item.id > b.item.id ? -1 : 0);
     });
-    var picked = pool.filter(function (it) {
-      if (seen[it.id]) return false;
-      seen[it.id] = 1;
-      return true;
-    }).slice(0, 2).map(function (it) { return { slot: 'other', badge: '최신 쇼츠', item: it }; });
-    return picked.length ? { mode: 'latest', cards: picked } : { mode: 'empty', cards: [] };
+    var seen = {}, out = [];
+    for (var i = 0; i < pool.length && out.length < 4; i++) {
+      var id = pool[i].item.id;
+      if (seen[id]) continue;
+      seen[id] = 1;
+      out.push({ slot: pool[i].slot, item: pool[i].item });
+    }
+    return out;
   }
   function pickHistoryVideoForDate(yt, d) {
     var b = yt && yt.history && d ? yt.history[d] : null;
@@ -266,20 +292,29 @@
     for (var i = 0; i < list.length; i++) if (isValidYt(list[i])) return list[i];
     return null;
   }
-  function tubeCardHTML(c) {
+  function tubeCardHTML(c, idx, todayKST) {
     var it = c.item, id = it.id, d = ytDateKST(it);
+    var isNew = idx === 0 && !!d && d === todayKST;
     var title = c.slot === 'summary' ? it.title.replace(/^\s*\[요약\]\s*/, '') : c.slot === 'ai' ? it.title.replace(/^\s*\[AI\]\s*/i, '') : it.title;
     title = title.trim() || it.title.trim();
     return '<article class="tube-card" data-yt-slot="' + esc(c.slot) + '">' +
       '<div class="tube-media"><button type="button" class="tube-stage" data-yt-id="' + esc(id) + '" data-yt-title="' + esc(it.title) + '" aria-label="' + esc(it.title) + ' 재생">' +
         '<img class="tube-thumb" src="https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/oardefault.jpg" data-yt-id="' + esc(id) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
-        '<span class="tube-badge' + (c.slot === 'ai' ? ' is-ai' : '') + '">' + esc(c.badge) + '</span>' +
+        (isNew ? '<span class="tube-badge">NEW</span>' : '') +
         '<span class="tube-play" aria-hidden="true"><svg class="tube-play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg></span>' +
       '</button></div>' +
       '<div class="tube-body"><h3 class="tube-card-title" title="' + esc(it.title) + '">' + esc(title) + '</h3>' +
         '<div class="tube-card-foot"><span class="tube-card-date">' + esc(d ? fmtMD(d) : 'SHORTS') + '</span>' +
         '<a class="tube-card-ext" href="' + esc(ytUrl(it)) + '" target="_blank" rel="noopener noreferrer">유튜브 ↗</a></div>' +
       '</div></article>';
+  }
+  function tubeChannelCardHTML(ch, isFiller) {
+    return '<a class="tube-channel-card' + (isFiller ? ' is-filler' : '') + '" href="' + esc(ch) + '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="tcc-flag">MOO<span class="colon">:</span>TUBE · SHORTS</div>' +
+      '<div class="tcc-title">무코노미 유튜브 쇼츠</div>' +
+      '<p class="tcc-desc">60초 시장 요약과 AI 브리핑을 유튜브에서 바로 확인하세요.</p>' +
+      (isFiller ? '<span class="tcc-cta">채널 보기 →</span>' : '') +
+    '</a>';
   }
   function renderTubeInsta() {
     var box = $('tubeLinks');
@@ -305,29 +340,22 @@
     if (!grid) return;
     var ch = ytShortsUrl(yt);
     if ($('tubeMore')) $('tubeMore').href = ch;
-    var picked = pickTubeCards(yt), cards = picked.cards, newest = '';
-    cards.forEach(function (c) { var d = ytDateKST(c.item); if (d > newest) newest = d; });
-    if ($('tubeTitle')) $('tubeTitle').textContent = picked.mode === 'latest' ? '최신 쇼츠' : '오늘의 쇼츠';
+    var cards = pickTubeCards(yt);
+    var todayKST = kstParts(new Date()).ymd;
+    var newest = cards.length ? ytDateKST(cards[0].item) : '';
+    if ($('tubeTitle')) $('tubeTitle').textContent = (!cards.length || (newest && newest === todayKST)) ? '오늘의 쇼츠' : '최신 쇼츠';
     if ($('tubeDateBadge')) $('tubeDateBadge').textContent = newest ? fmtMD(newest) + ' 기준' : '';
+    grid.dataset.tubeCount = String(cards.length);
     if (!cards.length) {
       grid.classList.add('is-single');
       var ex = grid.querySelector('.tube-channel-card');
-      if (ex) { ex.href = ch; return; }
-      grid.innerHTML = '<a class="tube-channel-card" href="' + esc(ch) + '" target="_blank" rel="noopener noreferrer">' +
-        '<div class="tcc-flag">MOO<span class="colon">:</span>TUBE · SHORTS</div>' +
-        '<div class="tcc-title">무코노미 유튜브 쇼츠</div>' +
-        '<p class="tcc-desc">60초 시장 요약과 AI 브리핑을 유튜브에서 바로 확인하세요.</p></a>';
+      if (ex && !grid.querySelector('.tube-card')) { ex.href = ch; return; }
+      grid.innerHTML = tubeChannelCardHTML(ch, false);
       return;
     }
     grid.classList.remove('is-single');
-    var html = cards.map(tubeCardHTML).join('');
-    if (cards.length === 1) {
-      html += '<a class="tube-card tube-card-channel" href="' + esc(ch) + '" target="_blank" rel="noopener noreferrer">' +
-        '<div class="tube-media"><div class="tcc-media-inner"><div class="tcc-media-mark">MOO<span class="colon">:</span>TUBE</div>' +
-        '<div class="tcc-media-title">유튜브 쇼츠</div><span class="tcc-media-btn">전체 보기 →</span></div></div>' +
-        '<div class="tube-body"><h3 class="tube-card-title">무코노미 전체 쇼츠</h3>' +
-        '<div class="tube-card-foot"><span class="tube-card-date">YouTube</span><span class="tube-card-ext">채널 ↗</span></div></div></a>';
-    }
+    var html = cards.map(function (c, i) { return tubeCardHTML(c, i, todayKST); }).join('');
+    if (cards.length < 4) html += tubeChannelCardHTML(ch, true);
     grid.innerHTML = html;
     grid.querySelectorAll('.tube-thumb').forEach(function (img) {
       var fb = function () {
@@ -361,9 +389,9 @@
 
   /* ─── 5. Market Pulse — data/history/*.json 최근 창(최대 20일 후보) ─── */
   function ymdMinus(dateStr, days) {
-    var d = new Date(dateStr + 'T00:00:00+09:00');
-    d.setDate(d.getDate() - days);
-    return dateToYMD(d);
+    var p = kstParts(dateStr);
+    if (!p) return dateStr;
+    return new Date(Date.UTC(p.y, p.m - 1, p.d - days)).toISOString().slice(0, 10);
   }
 
   /* data/history/index.json(build_history_index.py가 daily.yml 안에서
@@ -403,11 +431,10 @@
 
   async function fetchHistoryRange(fromDate, toDate) {
     var dates = [];
-    var cur = new Date(fromDate + 'T00:00:00+09:00');
-    var end = new Date(toDate + 'T00:00:00+09:00');
-    while (cur <= end) {
-      dates.push(dateToYMD(cur));
-      cur.setDate(cur.getDate() + 1);
+    var p0 = kstParts(fromDate), p1 = kstParts(toDate);
+    if (p0 && p1) {
+      var cur = Date.UTC(p0.y, p0.m - 1, p0.d), end = Date.UTC(p1.y, p1.m - 1, p1.d);
+      for (var t = cur; t <= end; t += 86400000) dates.push(new Date(t).toISOString().slice(0, 10));
     }
     var indexSet = await fetchHistoryIndex();
     var candidates = indexSet ? dates.filter(function (d) { return indexSet[d]; }) : dates;
@@ -653,25 +680,25 @@
   }
 
   function renderHomeCalendar(events) {
-    var today = new Date();
-    var y = today.getFullYear(), m = today.getMonth();
-    var todayStr = dateToYMD(today);
+    var today = kstParts(new Date());
+    var y = today.y, m = today.m - 1;
+    var todayStr = today.ymd;
     $('cmhNum').textContent = String(m + 1).padStart(2, '0');
     $('cmhYear').textContent = y;
     $('cmhMo').textContent = MONTH_KO[m];
     $('evMonthLabel').textContent = '· ' + (m + 1) + '월 이벤트 캘린더';
 
-    var monthEvents = events.filter(function (e) { return e.time && e.time.slice(0, 7) === (y + '-' + String(m + 1).padStart(2, '0')); });
+    var monthEvents = events.filter(function (e) { return e.time && e.time.slice(0, 7) === today.ym; });
     var byDate = {};
     monthEvents.forEach(function (e) { (byDate[e.time] = byDate[e.time] || []).push(e); });
 
-    var firstDow = new Date(y, m, 1).getDay();
-    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     var cells = [];
     for (var i = 0; i < firstDow; i++) cells.push('<div class="cd cd-blank"></div>');
     for (var day = 1; day <= daysInMonth; day++) {
-      var ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      var dow = new Date(y, m, day).getDay();
+      var ds = today.ym + '-' + String(day).padStart(2, '0');
+      var dow = new Date(Date.UTC(y, m, day)).getUTCDay();
       var evs = byDate[ds] || [];
       var cls = ['cd'];
       if (dow === 0) cls.push('cd-sun-cell');
@@ -698,11 +725,11 @@
       $('calSideRange').textContent = '';
     } else {
       listEl.innerHTML = upcoming.map(function (e) {
-        var d = new Date(e.time + 'T00:00:00+09:00');
+        var p = kstParts(e.time);
         var isToday = e.time === todayStr;
         var isHi = e.importance === 'high';
         return '<li class="cl-item' + (isToday ? ' cl-today' : '') + (isHi ? ' cl-hi' : '') + '">' +
-          '<div class="cl-day"><span class="cl-d">' + d.getDate() + '</span><span class="cl-dow">' + DOW_KO[d.getDay()] + '</span></div>' +
+          '<div class="cl-day"><span class="cl-d">' + (p ? p.d : '') + '</span><span class="cl-dow">' + (p ? DOW_KO[p.dow] : '') + '</span></div>' +
           '<div class="cl-body">' +
             '<div class="cl-tag-row"><span class="cl-tag' + (isHi ? ' cl-t-hi' : '') + '">' + (isHi ? '주요' : esc(countryLabel(e.country) || '매크로')) + '</span>' +
             (isToday ? '<span class="cl-status">● 오늘</span>' : '') + '</div>' +
@@ -711,7 +738,7 @@
           '</div>' +
         '</li>';
       }).join('');
-      var dd = function (e) { return Math.round((new Date(e.time) - new Date(todayStr)) / 86400000); };
+      var dd = function (e) { return Math.round((Date.parse(e.time + 'T00:00:00Z') - Date.parse(todayStr + 'T00:00:00Z')) / 86400000); };
       $('calSideRange').textContent = 'D-' + dd(upcoming[0]) + ' → D-' + dd(upcoming[upcoming.length - 1]);
     }
   }
