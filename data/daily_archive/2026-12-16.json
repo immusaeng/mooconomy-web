@@ -1,0 +1,250 @@
+{
+  "schema_version": "normalized-daily-issue/v1",
+  "edition_id": "2026-12-16",
+  "edition_date_kst": "2026-12-16",
+  "canonical_status": "production",
+  "production_status": "SEND_CONFIRMED",
+  "source_commit_sha": "963901be6d11173c532b6e5ec3dbb48ccc45566d",
+  "subject": "주담대 변동금리 6.6%…조달비용 상승",
+  "preheader": "미 연준 인사의 추가 금리 인상 시사에 따른 통화정책 불확실성 지속",
+  "thesis": {
+    "headline": "원/달러 환율 15.44원 급등…코스피 하락 속 코스닥은 왜 올랐나",
+    "three_signals": [
+      "미 연준 추가 긴축 우려로 간밤 뉴욕증시와 기술주가 일제히 하락했습니다.",
+      "전일 코스피는 외국인 대규모 매도로 내렸으나 코스닥은 소폭 상승했습니다.",
+      "주요 중앙은행 회의를 앞두고 원/달러 환율이 15.44원 급등하며 1,339.85원에 마감했습니다."
+    ]
+  },
+  "main_story": {
+    "headline": "주담대 변동금리 6.6%…조달비용 상승",
+    "verified_fact": "은행권 주택담보대출 변동금리의 기준이 되는 코픽스(COFIX·자금조달비용지수)가 석 달 연속 오르며 2년 11개월 만에 최고 수준을 기록했다. 예금금리 상승으로 은행의 조달비용이 늘어나면서 변동형 금리 하단마저 고정형을 추월해 차주의 이자 부담이 커진 상황이다.",
+    "why_it_matters": null,
+    "sources": []
+  },
+  "entities": [
+    {
+      "name": "코스피",
+      "type": "index"
+    },
+    {
+      "name": "코스닥",
+      "type": "index"
+    },
+    {
+      "name": "원/달러",
+      "type": "fx"
+    },
+    {
+      "name": "금",
+      "type": "commodity"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "kospi",
+      "value": 5010.04,
+      "change": -2.362,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 740.52,
+      "change": 0.8649,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 23106.43,
+      "change": -0.868,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 6893.46,
+      "change": -1.3046,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1339.85,
+      "change": 15.44,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 4.84,
+      "change": -0.02,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 76.04,
+      "change": -1.8965,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 25.4,
+      "change": 3.2101,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    }
+  ],
+  "market_changes": [
+    {
+      "id": "kospi",
+      "change": -2.362,
+      "changeUnit": "%",
+      "direction": "down"
+    },
+    {
+      "id": "kosdaq",
+      "change": 0.8649,
+      "changeUnit": "%",
+      "direction": "up"
+    },
+    {
+      "id": "nasdaq",
+      "change": -0.868,
+      "changeUnit": "%",
+      "direction": "down"
+    },
+    {
+      "id": "sp500",
+      "change": -1.3046,
+      "changeUnit": "%",
+      "direction": "down"
+    },
+    {
+      "id": "usdkrw",
+      "change": 15.44,
+      "changeUnit": "원",
+      "direction": "up"
+    },
+    {
+      "id": "us10y",
+      "change": -0.02,
+      "changeUnit": "%p",
+      "direction": "down"
+    },
+    {
+      "id": "wti",
+      "change": -1.8965,
+      "changeUnit": "%",
+      "direction": "down"
+    },
+    {
+      "id": "vix",
+      "change": 3.2101,
+      "changeUnit": "%",
+      "direction": "up"
+    }
+  ],
+  "narratives": {
+    "moo_view": "전일 지수 하단의 방어력을 기대했던 시각과 달리, 오늘 코스피는 대외 긴축 경계감이 유입되며 하락세로 돌아섰습니다. 뉴욕 연은 총재의 추가 금리 인상 시사와 주요 중앙은행 회의를 앞둔 달러 강세 압력이 위험회피 심리를 자극하며 외환과 주식시장을 동시에 압박했습니다. 이에 따라 원/달러 환율이 급등하면서 외국인 투자자의 대규모 자금 이탈을 부추기는 전달 경로가 작동한 것으로 풀이됩니다.\n\n국내 증시는 지수별·업종별 차별화가 뚜렷하게 전개됐습니다. 유가증권시장에서는 외국인이 대규모 순매도로 하락을 주도한 반면, 개인과 기관의 순매수가 유입되며 지수 하단을 일부 방어했습니다. 반면 코스닥은 외국인 매도세에도 개인과 기관의 동반 매수세에 힘입어 상승 마감했으며, 업종별로는 건강관리기술이 강세를 띤 반면 은행과 생명보험 등 금융 업종은 조달비용 상승 부담 우려 속에 약세로 마감했습니다.\n\n향후 미국의 추가 긴축 경계감과 달러 강세 압력이 진정된다면 외국인 수급 이탈이 완화되며 지수 안정의 실마리를 찾을 수 있고, 그렇지 않고 중앙은행 회의를 전후해 긴축 우려가 장기화하고 환율 상승 압력이 이어진다면 대형주 중심의 외국인 매도 공세가 지속될 가능성이 있습니다.\n\n다음 거래일에는 주요 중앙은행 통화정책 회의 관련 소식과 통화정책 방향을 가늠할 미국 경제 지표 흐름이 핵심 변수로 작용할 전망입니다. 아울러 유가증권시장에서 외국인의 순매도 강도가 둔화하는지 여부와 원/달러 환율의 안착 여부가 시장 방향성을 가늠할 기준점이 됩니다.\n\n다만 일각에서는 코스닥 시장에서 개인과 기관의 동반 매수세가 유지되며 상승 마감했다는 점에 주목합니다. 간밤 브렌트유 등 국제유가 역시 하락세를 보였습니다. 대외 긴축 경계가 국내 증시 전반의 추세적 하락으로 직결될지에 대해서는 수급 차별화 흐름과 비용 부담 완화 여지를 함께 지켜볼 여지가 남아 있습니다.",
+    "todays_watch": [
+      "주요 중앙은행 통화정책 회의를 앞둔 달러화(1년래 최고권)의 추가 강세 흐름",
+      "뉴욕 연은 총재 발언 이후 미국 경제 지표 흐름과 추가 금리 인상 경계감의 시장 반영",
+      "원/달러 환율 15.44원 급등 이후 안착 여부 및 코스피 외국인 순매도 완화 추이"
+    ],
+    "todays_watch_oneliner": "대외 긴축 경계와 환율 급등이 촉발한 외국인 이탈이 진정되는지가 국내 대형주 향방을 가를 핵심 분수령이 될 전망입니다.",
+    "content_status": "GENERATED_REPAIRED"
+  },
+  "moo_q": null,
+  "moo_check": [
+    {
+      "previous_claim": "외국인 매도 흐름이 이어지는 가운데 원/달러가 내릴까요?",
+      "claim_date": "2026-12-12",
+      "evaluation_date": null,
+      "observed_result": null,
+      "verdict": "PENDING",
+      "evidence": null,
+      "source": null
+    }
+  ],
+  "moo_word": {
+    "id": "open_통화량",
+    "term": "통화량",
+    "definition": "통화량은 경제생활의 흐름을 원활하게 해주는 거래의 매개체로, 나라 전체의 돈의 양을 의미하며 금융기관 저축 등에 연동된다.",
+    "why_today": "코스피 급락 속에 개인이 주식 저가 매수에 나서고 기업들이 예금 자금을 인출하면서 10월 시중 통화량 증가 폭이 전월의 4분의 1 수준으로 크게 줄어들며 8개월 만에 최소치를 기록했다.",
+    "memory_hook": null,
+    "source_label": "파이낸셜뉴스",
+    "article_id": "news_7",
+    "article_url": "https://www.fnnews.com/news/202612152013210985",
+    "article_publisher": "파이낸셜뉴스",
+    "evidence_snippets": [
+      "[파이낸셜뉴스] 지난 10월 시중 통화량 증가 폭이 전월의 4분의 1 수준으로 크게 줄어들며 8개월 만에 최소치를 기록했다."
+    ],
+    "definition_source_name": "한국은행 경제금융용어 700선",
+    "definition_source_url": "https://ecos.bok.or.kr/",
+    "definition_priority": "P1_SOURCES_VERIFIED",
+    "origin": "llm_proposed",
+    "grounded_in_article": true,
+    "definition_evidence_verified": true,
+    "status": "ELIGIBLE_FOR_PUBLICATION",
+    "eligible_for_publication": true
+  },
+  "sources": [
+    {
+      "source_name": "파이낸셜뉴스",
+      "source_url": "https://www.fnnews.com/news/202612152013210985",
+      "published_at": "2026-12-16",
+      "source_headline": "코스피 16% 폭락하자 통장 깬 개미들…10월 가계 통화 증가 폭 '7분의 1'로 뚝"
+    },
+    {
+      "source_name": "연합뉴스",
+      "source_url": "https://www.yna.co.kr/view/AKR20261215178800002",
+      "published_at": "2026-12-16",
+      "source_headline": "저축은행 레버리지 투자 규제 강화…서민·지역금융 확대"
+    },
+    {
+      "source_name": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+      "published_at": "2026-12-15",
+      "source_headline": "New York Fed President Williams points to more rate hikes, cites AI's impact"
+    },
+    {
+      "source_name": "Investing",
+      "source_url": "https://www.investing.com/news/economy-news/feds-williams-says-flow-of-data-will-drive-future-policy-decisions-5088132",
+      "published_at": "2026-12-15",
+      "source_headline": "Fed’s Williams says ’flow of data’ will drive future policy decisions"
+    },
+    {
+      "source_name": "MarketWatch",
+      "source_url": "https://www.marketwatch.com/story/dow-and-nasdaq-turn-negative-for-2026-as-sellers-seize-control-of-the-stock-market-841cfe05?mod=mw_rss_topstories",
+      "published_at": "2026-12-15",
+      "source_headline": "Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market"
+    },
+    {
+      "source_name": "Investing",
+      "source_url": "https://www.investing.com/news/economy-news/dollar-at-oneyear-high-pressure-ahead-from-central-bank-rate-moves-5086096",
+      "published_at": "2026-12-15",
+      "source_headline": "Dollar hovers around one-year high ahead of central bank meetings"
+    }
+  ],
+  "public_url": "https://mooconomy.co.kr/latest-email.html",
+  "validation_status": {
+    "main_story_status": "SELECTED",
+    "content_provenance": "VALIDATED_GEMINI_4_HYDROGEN",
+    "moo_word_present": true,
+    "sources_count": 6,
+    "is_approximate": false
+  },
+  "content_hash": "18bb8fe53f8c8084ad97f4c2f804c302a9bfbe9eb6cde4159aa9d1321517190d",
+  "archived_at": "2026-12-15T21:45:53.280548+00:00"
+}

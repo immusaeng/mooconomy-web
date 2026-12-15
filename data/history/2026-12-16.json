@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T06:43:34+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5010.04,
+      "change": -2.362,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 740.52,
+      "change": 0.8649,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 23106.43,
+      "change": -0.868,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 6893.46,
+      "change": -1.3046,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1339.85,
+      "change": 15.44,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 4.84,
+      "change": -0.02,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 76.04,
+      "change": -1.8965,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 25.4,
+      "change": 3.2101,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5010.04,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 740.52,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 23106.43,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 6893.46,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1339.85,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 4.84,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 76.04,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 25.4,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3731.1,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 105.76,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 81.81,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 47713.51,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 58683.56,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3632.58,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.14
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 1.0
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.85
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-23-미국 개인소득·지출(PCE)",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 개인소득·지출(PCE)",
+      "importance": "high"
+    }
+  ],
+  "marketTemperature": {
+    "label": "risk_off",
+    "displayLabel": "위험회피",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "뉴욕 연은 총재의 추가 금리 인상 시사와 AI 투자 우려가 간밤 미국 증시 하락 및 VIX 상승과 동시에 나타났다.",
+    "지난 거래일(2026-12-15) 원/달러 환율이 15.44원 상승한 가운데 코스피에서 외국인이 -28,033억원 순매도하며 지수가 2.362% 하락했다.",
+    "미국의 추가 긴축 경계와 달러 강세가 외국인 자금 이탈을 자극해 코스피 하락 압력으로 작용했을 가능성이 있다."
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-14",
+    "source": "calendar_events.json",
+    "createdAt": "2026-12-16T06:43:24.516010+09:00",
+    "events": [
+      {
+        "id": "fred-producer-price-index-2026-12-15-eefd3fed0740",
+        "date": "2026-12-15",
+        "us_date": null,
+        "at": "2026-12-15T22:30:00+09:00",
+        "country": "US",
+        "importance": "medium",
+        "category": "macro",
+        "title": "생산자물가지수(PPI)",
+        "ord": null
+      },
+      {
+        "id": "fred-advance-monthly-sales-for-retail-and-food-services-2026-12-16-a655f545d215",
+        "date": "2026-12-16",
+        "us_date": null,
+        "at": "2026-12-16T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 소매판매 속보",
+        "ord": null
+      }
+    ],
+    "sourceGeneratedAt": "2026-12-15T20:30:59.454641+00:00"
+  }
+}
