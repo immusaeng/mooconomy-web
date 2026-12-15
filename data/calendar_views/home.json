@@ -1,19 +1,17 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-15T15:00:22.216013+00:00",
+  "generatedAt": "2026-12-15T20:30:59.454641+00:00",
   "timezone": "Asia/Seoul",
   "range": {
     "from": "2026-12-15",
     "to": "2026-12-29"
   },
   "freshness": {
-    "status": "partial",
-    "lastSuccessfulAt": "2026-12-15T15:00:22.216020+00:00",
-    "failedSources": [
-      "fred"
-    ],
+    "status": "fresh",
+    "lastSuccessfulAt": "2026-12-15T20:30:59.454648+00:00",
+    "failedSources": [],
     "sources": {
-      "fred": "failed",
+      "fred": "ok",
       "bok": "ok",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
@@ -26,6 +24,130 @@
     }
   },
   "events": [
+    {
+      "id": "fred-advance-monthly-sales-for-retail-and-food-services-2026-12-16-a655f545d215",
+      "title": "Advance Monthly Sales for Retail and Food Services",
+      "originalTitle": "Advance Monthly Sales for Retail and Food Services",
+      "titleKo": "미국 소매판매 속보",
+      "country": "US",
+      "category": "macro",
+      "importance": "high",
+      "scheduledDate": "2026-12-16",
+      "scheduledAt": "2026-12-16T22:30:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
+      "sourceEventId": "9",
+      "updatedAt": "2026-12-15T20:30:59.453647+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=9",
+          "sourceTier": "official_aggregator"
+        }
+      ]
+    },
+    {
+      "id": "fred-gross-domestic-product-2026-12-23-644f87b1b33a",
+      "title": "Gross Domestic Product",
+      "originalTitle": "Gross Domestic Product",
+      "titleKo": "미국 국내총생산(GDP)",
+      "country": "US",
+      "category": "macro",
+      "importance": "high",
+      "scheduledDate": "2026-12-23",
+      "scheduledAt": "2026-12-23T22:30:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=53",
+      "sourceEventId": "53",
+      "updatedAt": "2026-12-15T20:30:59.453661+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=53",
+          "sourceTier": "official_aggregator"
+        }
+      ]
+    },
+    {
+      "id": "fred-personal-income-and-outlays-2026-12-23-0373125334e6",
+      "title": "Personal Income and Outlays",
+      "originalTitle": "Personal Income and Outlays",
+      "titleKo": "개인소득 및 소비지출",
+      "country": "US",
+      "category": "macro",
+      "importance": "high",
+      "scheduledDate": "2026-12-23",
+      "scheduledAt": "2026-12-23T22:30:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=54",
+      "sourceEventId": "54",
+      "updatedAt": "2026-12-15T20:30:59.453667+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=54",
+          "sourceTier": "official_aggregator"
+        }
+      ]
+    },
+    {
+      "id": "fred-producer-price-index-2026-12-15-eefd3fed0740",
+      "title": "Producer Price Index",
+      "originalTitle": "Producer Price Index",
+      "titleKo": "생산자물가지수(PPI)",
+      "country": "US",
+      "category": "macro",
+      "importance": "medium",
+      "scheduledDate": "2026-12-15",
+      "scheduledAt": "2026-12-15T22:30:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
+      "sourceEventId": "46",
+      "updatedAt": "2026-12-15T20:30:59.453636+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=46",
+          "sourceTier": "official_aggregator"
+        }
+      ]
+    },
     {
       "id": "bok-2026-11-2026-12-22-5f9d3578bd7b",
       "title": "2026년 11월 생산자물가지수(잠정)",
@@ -47,7 +169,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-15T15:00:22.215113+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453677+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -78,7 +200,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215100003",
       "sourceEventId": "20261215100003",
-      "updatedAt": "2026-12-15T15:00:22.215154+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453704+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -109,7 +231,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901819",
       "sourceEventId": "20261215901819",
-      "updatedAt": "2026-12-15T15:00:22.215157+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453707+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
@@ -545,7 +667,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000503",
       "sourceEventId": "20261215000503",
-      "updatedAt": "2026-12-15T15:00:22.215167+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453717+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -576,7 +698,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901786",
       "sourceEventId": "20261215901786",
-      "updatedAt": "2026-12-15T15:00:22.215195+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453745+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -607,7 +729,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801766",
       "sourceEventId": "20261215801766",
-      "updatedAt": "2026-12-15T15:00:22.215219+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453770+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -638,7 +760,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801716",
       "sourceEventId": "20261215801716",
-      "updatedAt": "2026-12-15T15:00:22.215252+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453802+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -669,7 +791,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901759",
       "sourceEventId": "20261215901759",
-      "updatedAt": "2026-12-15T15:00:22.215307+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453830+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -700,7 +822,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901758",
       "sourceEventId": "20261215901758",
-      "updatedAt": "2026-12-15T15:00:22.215310+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453832+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -731,7 +853,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000484",
       "sourceEventId": "20261215000484",
-      "updatedAt": "2026-12-15T15:00:22.215317+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453840+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -762,7 +884,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901707",
       "sourceEventId": "20261215901707",
-      "updatedAt": "2026-12-15T15:00:22.215324+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453845+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -793,7 +915,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000482",
       "sourceEventId": "20261215000482",
-      "updatedAt": "2026-12-15T15:00:22.215326+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453847+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -824,7 +946,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801714",
       "sourceEventId": "20261215801714",
-      "updatedAt": "2026-12-15T15:00:22.215335+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453857+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
@@ -860,7 +982,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901736",
       "sourceEventId": "20261215901736",
-      "updatedAt": "2026-12-15T15:00:22.215343+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453864+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -891,7 +1013,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801693",
       "sourceEventId": "20261215801693",
-      "updatedAt": "2026-12-15T15:00:22.215345+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453866+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -922,7 +1044,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801686",
       "sourceEventId": "20261215801686",
-      "updatedAt": "2026-12-15T15:00:22.215347+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453868+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -953,7 +1075,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801683",
       "sourceEventId": "20261215801683",
-      "updatedAt": "2026-12-15T15:00:22.215367+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453888+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -984,7 +1106,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000456",
       "sourceEventId": "20261215000456",
-      "updatedAt": "2026-12-15T15:00:22.215375+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453896+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1015,13 +1137,44 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901660",
       "sourceEventId": "20261215901660",
-      "updatedAt": "2026-12-15T15:00:22.215385+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453906+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
           "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901660",
           "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "fred-u-s-import-and-export-price-indexes-2026-12-17-7bcd2c3bd089",
+      "title": "U.S. Import and Export Price Indexes",
+      "originalTitle": "U.S. Import and Export Price Indexes",
+      "titleKo": "미국 수출입 물가지수",
+      "country": "US",
+      "category": "macro",
+      "importance": "low",
+      "scheduledDate": "2026-12-17",
+      "scheduledAt": "2026-12-17T22:30:00+09:00",
+      "timezone": "Asia/Seoul",
+      "timePrecision": "datetime",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "FRED",
+      "sourceTier": "official_aggregator",
+      "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
+      "sourceEventId": "188",
+      "updatedAt": "2026-12-15T20:30:59.453654+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "FRED",
+          "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
+          "sourceTier": "official_aggregator"
         }
       ]
     },
@@ -1046,7 +1199,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-15T15:00:22.215134+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453685+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1077,7 +1230,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-15T15:00:22.215398+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453917+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -1108,7 +1261,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-15T15:00:22.215143+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453693+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1139,7 +1292,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
       "sourceEventId": null,
-      "updatedAt": "2026-12-15T15:00:22.215151+00:00",
+      "updatedAt": "2026-12-15T20:30:59.453701+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
