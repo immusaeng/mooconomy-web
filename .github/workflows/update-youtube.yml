@@ -1,0 +1,55 @@
+name: Update YouTube Shorts
+
+# workflow_dispatch 전용 (schedule 금지 — 머지 후 대표가 cron-job.org 09:30 KST로 호출).
+# 새 secret 금지: GITHUB_TOKEN(contents: write)만 사용.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# 근거: 03-dataflow.md L74-76(mooconomy-web main push 지점 3곳),
+#       L82(2초 간격 이중 push로 GitHub Pages 빌드 cancelled 전례).
+concurrency:
+  group: update-youtube
+  cancel-in-progress: false
+
+jobs:
+  update-youtube:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch YouTube Shorts RSS and update data/youtube.json
+        run: |
+          python scripts/youtube/update_youtube.py --output data/youtube.json
+
+      - name: Commit and push changed JSON only (rebase-retry)
+        run: |
+          git config user.name "mooconomy-youtube-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/youtube.json
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(youtube): refresh shorts feed"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push failed (attempt ${attempt}/3), retrying after rebase..."
+            sleep 3
+          done
+          echo "push failed after 3 rebase-retry attempts" >&2
+          exit 1

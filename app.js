@@ -60,3 +60,37 @@ if (navLinks.length) {
   };
   window.addEventListener('scroll', updateActiveNav, { passive: true });
 }
+
+/* ─── 3. 아카이브(/archive/) 타임라인 쇼츠 ▶ 링크 ─── */
+(async function () {
+  var items = document.querySelectorAll('.timeline .tl-item');
+  if (!items.length) return;
+  try {
+    var r = await fetch((document.body.getAttribute('data-root') || '') + 'data/youtube.json?v=' + Date.now(), { cache: 'no-cache' });
+    var h = r.ok ? (await r.json()).history : null;
+    if (!h || typeof h !== 'object') return;
+    var idRe = /^[A-Za-z0-9_-]{6,20}$/, ytRe = /^https:\/\/(www\.)?youtube\.com\//;
+    items.forEach(function (it) {
+      var card = it.querySelector('a.tl-card'), box = it.querySelector('.tl-date');
+      if (!card || !box || box.querySelector('.tl-tube-link')) return;
+      var m = (card.getAttribute('href') || '').match(/\/issues\/(\d{4}-\d{2}-\d{2})\.html/);
+      var flag = !m && card.querySelector('.tlc-flag span');
+      var ds = m ? m[1] : (flag && /^\d{4}-\d{2}-\d{2}$/.test(flag.textContent.trim()) ? flag.textContent.trim() : '');
+      var b = ds && h[ds];
+      if (!b || typeof b !== 'object') return;
+      var v = [b.summary, b.ai].concat(Array.isArray(b.other) ? b.other : []).find(function (c) {
+        return c && typeof c === 'object' && idRe.test(String(c.id || '')) && c.title;
+      });
+      if (!v) return;
+      var a = document.createElement('a');
+      a.className = 'tl-tube-link';
+      a.href = (typeof v.url === 'string' && ytRe.test(v.url)) ? v.url : 'https://www.youtube.com/shorts/' + encodeURIComponent(v.id);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = '▶';
+      a.setAttribute('aria-label', ds + ' 쇼츠 보기');
+      a.title = '쇼츠: ' + v.title;
+      box.appendChild(a);
+    });
+  } catch (e) {}
+})();
