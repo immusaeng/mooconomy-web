@@ -79,7 +79,7 @@ if (navLinks.length) {
       var b = ds && h[ds];
       if (!b || typeof b !== 'object') return;
       var v = [b.summary, b.ai].concat(Array.isArray(b.other) ? b.other : []).find(function (c) {
-        return c && typeof c === 'object' && idRe.test(String(c.id || '')) && c.title;
+        return c && typeof c === 'object' && idRe.test(String(c.id || '')) && c.title && c.playable !== false;
       });
       if (!v) return;
       var a = document.createElement('a');

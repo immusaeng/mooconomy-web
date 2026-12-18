@@ -406,6 +406,112 @@ class RssParserAndMergeUnitTests(unittest.TestCase):
             self.assertEqual(rc2, 0)
             mock_replace.assert_not_called()
 
+    def test_history_only_404_recheck_marks_playable_false_keeps_non404_and_caps_calls(self):
+        # Build existing youtube.json with 40 history-only videos (absent from RSS),
+        # including: (1) a 404 summary video, (2) a 404 other video, (3) a 503 error video,
+        # and (4) an already-marked playable:false video (must not be re-queried).
+        existing_entries = [
+            {
+                "id": "HistDead001",
+                "title": "[요약] RSS에서 빠진 삭제 쇼츠 #Shorts",
+                "published": "2026-12-18T09:10:00+09:00",
+                "url": "https://www.youtube.com/shorts/HistDead001",
+            },
+            {
+                "id": "HistDead002",
+                "title": "RSS에서 빠진 삭제 일반 쇼츠 #Shorts",
+                "published": "2026-12-18T09:05:00+09:00",
+                "url": "https://www.youtube.com/shorts/HistDead002",
+            },
+            {
+                "id": "HistErr503a",
+                "title": "[AI] 일시 503 오류 쇼츠 #Shorts",
+                "published": "2026-12-18T09:00:00+09:00",
+                "url": "https://www.youtube.com/shorts/HistErr503a",
+            },
+            {
+                "id": "AlreadyDead",
+                "title": "이미 playable:false 마킹된 쇼츠 #Shorts",
+                "published": "2026-12-17T09:00:00+09:00",
+                "url": "https://www.youtube.com/shorts/AlreadyDead",
+                "playable": False,
+            },
+        ]
+        # Add 36 more playable older history videos so total unchecked playable in history = 39 > HISTORY_RECHECK_LIMIT (30)
+        for i in range(36):
+            day = 16 - (i // 3)
+            hour = 9 + (i % 3)
+            existing_entries.append(
+                {
+                    "id": f"HistOld{i:04d}",
+                    "title": f"과거 정상 쇼츠 {i} #Shorts",
+                    "published": f"2026-12-{day:02d}T{hour:02d}:00:00+09:00",
+                    "url": f"https://www.youtube.com/shorts/HistOld{i:04d}",
+                }
+            )
+        existing_ds = uy.merge_dataset(None, existing_entries)
+
+        # RSS has only 2 brand-new videos (none of the 40 existing history videos are in RSS)
+        rss_xml = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
+ <entry>
+  <yt:videoId>FreshRss001</yt:videoId>
+  <title>신규 RSS 쇼츠 1 #Shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/FreshRss001"/>
+  <published>2026-12-19T00:10:00+00:00</published>
+ </entry>
+ <entry>
+  <yt:videoId>FreshRss002</yt:videoId>
+  <title>신규 RSS 쇼츠 2 #Shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/FreshRss002"/>
+  <published>2026-12-19T00:05:00+00:00</published>
+ </entry>
+</feed>
+"""
+        called_ids: list[str] = []
+
+        def fake_fetch(url, timeout):
+            if "HistDead001" in url or "HistDead002" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            if "HistErr503a" in url:
+                raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, None)
+            return '{"title":"ok"}'
+
+        def spy_checker(vid, timeout):
+            called_ids.append(vid)
+            return uy.check_video_playable(vid, timeout, fetcher=fake_fetch)
+
+        with tempfile.TemporaryDirectory() as td:
+            rss_path = Path(td) / "rss.xml"
+            out_path = Path(td) / "youtube.json"
+            rss_path.write_text(rss_xml, encoding="utf-8")
+            out_path.write_text(json.dumps(existing_ds, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+            rc = uy.main(["--rss-file", str(rss_path), "--output", str(out_path), "--check-oembed"], oembed_checker=spy_checker)
+            self.assertEqual(rc, 0)
+
+            updated = json.loads(out_path.read_text(encoding="utf-8"))
+            # 1) History-only 404 videos are now marked playable:false and preserved in history
+            self.assertIs(updated["history"]["2026-12-18"]["summary"]["playable"], False)
+            other_by_id = {o["id"]: o for o in updated["history"]["2026-12-18"]["other"]}
+            self.assertIs(other_by_id["HistDead002"]["playable"], False)
+            # latest.summary dropped the now-404 HistDead001
+            self.assertIsNone(updated["latest"]["summary"])
+            # 2) Non-404 (503) video stays playable (not excluded)
+            self.assertNotIn("playable", updated["history"]["2026-12-18"]["ai"])
+            self.assertEqual(updated["latest"]["ai"]["id"], "HistErr503a")
+            # 3) Already-marked playable:false item was NOT re-queried
+            self.assertNotIn("AlreadyDead", called_ids)
+            # 4) Call cap strictly enforced: 2 RSS + HISTORY_RECHECK_LIMIT (30) == 32 (<= 45)
+            self.assertEqual(len(called_ids), 2 + uy.HISTORY_RECHECK_LIMIT)
+            self.assertEqual(len(called_ids), len(set(called_ids)), "duplicate oEmbed checks for same video id")
+
+            # 5) Second run with same inputs makes no changes -> os.replace skipped
+            with mock.patch.object(uy.os, "replace") as mock_replace:
+                rc2 = uy.main(["--rss-file", str(rss_path), "--output", str(out_path), "--check-oembed"], oembed_checker=spy_checker)
+            self.assertEqual(rc2, 0)
+            mock_replace.assert_not_called()
+
 
 class YoutubeShortsPlaywrightTests(unittest.TestCase):
     @classmethod
@@ -983,6 +1089,86 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 self.assertEqual(retired.get_attribute("href"), "/questions/")
             finally:
                 arch_ctx.close()
+
+    def test_archive_play_link_skips_unplayable_and_hides_when_only_404(self):
+        manifest = json.loads((ROOT / "data" / "archive" / "issues_manifest.json").read_text(encoding="utf-8"))
+        d1 = manifest[-1]["issue_date"]  # newest issue: ONLY playable:false video -> no ▶
+        d2 = manifest[-2]["issue_date"]  # second newest: playable:false first + playable second -> ▶ links to playable
+        sample = {
+            "channel_id": "UCPq0u3k3-RVftkwA-UaE-Aw",
+            "channel_url": "https://www.youtube.com/@mooconomy",
+            "latest": {"summary": None, "ai": None},
+            "history": {
+                d1: {
+                    "summary": None,
+                    "ai": None,
+                    "other": [
+                        {
+                            "id": "DeadOnly001",
+                            "title": "삭제된 쇼츠만 있는 날 #Shorts",
+                            "published": f"{d1}T09:00:00+09:00",
+                            "url": "https://www.youtube.com/shorts/DeadOnly001",
+                            "playable": False,
+                        }
+                    ],
+                },
+                d2: {
+                    "summary": None,
+                    "ai": None,
+                    "other": [
+                        {
+                            "id": "DeadFirst02",
+                            "title": "삭제된 1번 쇼츠 #Shorts",
+                            "published": f"{d2}T09:10:00+09:00",
+                            "url": "https://www.youtube.com/shorts/DeadFirst02",
+                            "playable": False,
+                        },
+                        {
+                            "id": "LiveBack002",
+                            "title": "정상 2번 쇼츠 #Shorts",
+                            "published": f"{d2}T09:05:00+09:00",
+                            "url": "https://www.youtube.com/shorts/LiveBack002",
+                        },
+                    ],
+                },
+            },
+        }
+
+        def mutate(root: Path):
+            (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+
+        with _served_site_copy(mutate) as (base_url, _):
+            # Home #dailyRecent check
+            h_ctx, h_page, h_c, h_e = self._open_page(base_url, "/", width=1280)
+            try:
+                self.assertEqual(h_e, [])
+                self.assertEqual(h_c, [])
+                daily_links = h_page.locator("#dailyRecent a.rc-tube-link")
+                self.assertEqual(daily_links.count(), 1)
+                self.assertEqual(daily_links.first.get_attribute("href"), "https://www.youtube.com/shorts/LiveBack002")
+            finally:
+                h_ctx.close()
+
+            # /archive/ timeline check (app.js:81-83)
+            a_ctx, a_page, a_c, a_e = self._open_page(base_url, "/archive/", width=1280)
+            try:
+                self.assertEqual(a_e, [])
+                self.assertEqual(a_c, [])
+                # d1 has ONLY playable:false -> zero ▶ link on d1 card
+                d1_item = a_page.locator(f".timeline .tl-item:has(a.tl-card[href*='/issues/{d1}.html'])")
+                self.assertEqual(d1_item.count(), 1)
+                self.assertEqual(d1_item.locator(".tl-tube-link").count(), 0)
+                # d2 has playable:false + playable -> ▶ link points to LiveBack002
+                d2_item = a_page.locator(f".timeline .tl-item:has(a.tl-card[href*='/issues/{d2}.html'])")
+                self.assertEqual(d2_item.count(), 1)
+                self.assertEqual(d2_item.locator(".tl-tube-link").count(), 1)
+                self.assertEqual(
+                    d2_item.locator(".tl-tube-link").first.get_attribute("href"),
+                    "https://www.youtube.com/shorts/LiveBack002",
+                )
+                self.assertEqual(a_page.locator(".timeline .tl-tube-link").count(), 1)
+            finally:
+                a_ctx.close()
 
     def test_unprefixed_three_shorts_fills_fourth_slot_with_channel_card_and_no_new_badge(self):
         sample = {

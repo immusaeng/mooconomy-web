@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -26,6 +27,9 @@ UUSH_PLAYLIST_ID = "UUSH" + CHANNEL_ID[2:]
 SHORTS_RSS_URL = f"https://www.youtube.com/feeds/videos.xml?playlist_id={UUSH_PLAYLIST_ID}"
 CHANNEL_RSS_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 OEMBED_URL_TMPL = "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
+HISTORY_RECHECK_LIMIT = 30
+OEMBED_TIMEOUT = 10
+OEMBED_DELAY_SEC = 0.05
 
 KST = dt.timezone(dt.timedelta(hours=9))
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
@@ -148,20 +152,76 @@ def check_video_playable(
 
 def annotate_playability(
     entries: list[dict],
-    timeout: int = 10,
+    timeout: int = OEMBED_TIMEOUT,
     oembed_checker: Callable[[str, int], bool] | None = None,
+    delay: float | None = None,
 ) -> list[dict]:
     """Check oEmbed for each RSS entry and mark HTTP 404 entries with playable=False (normal entries stay minimal)."""
     checker = oembed_checker or check_video_playable
+    pace = OEMBED_DELAY_SEC if (delay is None and oembed_checker is None) else (delay or 0.0)
     out: list[dict] = []
-    for raw in entries:
+    for idx, raw in enumerate(entries):
         item = copy.deepcopy(raw)
         vid = str(item.get("id") or "").strip()
-        if vid and VIDEO_ID_RE.match(vid) and not checker(vid, timeout):
-            item["playable"] = False
-        else:
-            item.pop("playable", None)
+        if vid and VIDEO_ID_RE.match(vid):
+            if idx > 0 and pace > 0:
+                time.sleep(pace)
+            if not checker(vid, timeout):
+                item["playable"] = False
+            else:
+                item.pop("playable", None)
         out.append(item)
+    return out
+
+
+def _derive_latest(sorted_history: dict[str, dict]) -> dict[str, dict | None]:
+    latest_summary = None
+    latest_ai = None
+    for bucket in sorted_history.values():
+        if bucket.get("summary") and bucket["summary"].get("playable") is not False:
+            if latest_summary is None or _parse_iso_dt(bucket["summary"]["published"]) > _parse_iso_dt(latest_summary["published"]):
+                latest_summary = copy.deepcopy(bucket["summary"])
+        if bucket.get("ai") and bucket["ai"].get("playable") is not False:
+            if latest_ai is None or _parse_iso_dt(bucket["ai"]["published"]) > _parse_iso_dt(latest_ai["published"]):
+                latest_ai = copy.deepcopy(bucket["ai"])
+    return {"summary": latest_summary, "ai": latest_ai}
+
+
+def recheck_history_playability(
+    dataset: dict,
+    checked_ids: set[str] | None = None,
+    limit: int = HISTORY_RECHECK_LIMIT,
+    timeout: int = OEMBED_TIMEOUT,
+    oembed_checker: Callable[[str, int], bool] | None = None,
+    delay: float | None = None,
+) -> dict:
+    """Re-check up to `limit` newest unchecked playable items in history via oEmbed; mark 404 as playable=False."""
+    if not isinstance(dataset, dict) or not isinstance(dataset.get("history"), dict) or limit <= 0:
+        return dataset
+    checker = oembed_checker or check_video_playable
+    pace = OEMBED_DELAY_SEC if (delay is None and oembed_checker is None) else (delay or 0.0)
+    already = set(checked_ids or ())
+    out = copy.deepcopy(dataset)
+    candidates: list[dict] = []
+    for bucket in out["history"].values():
+        if not isinstance(bucket, dict):
+            continue
+        for key in ("summary", "ai"):
+            it = bucket.get(key)
+            if isinstance(it, dict) and it.get("id") and it["id"] not in already and it.get("playable") is not False:
+                candidates.append(it)
+        for it in bucket.get("other") or []:
+            if isinstance(it, dict) and it.get("id") and it["id"] not in already and it.get("playable") is not False:
+                candidates.append(it)
+
+    candidates.sort(key=lambda it: (_parse_iso_dt(it["published"]), it["id"]), reverse=True)
+    for idx, it in enumerate(candidates[:limit]):
+        if idx > 0 and pace > 0:
+            time.sleep(pace)
+        if not checker(it["id"], timeout):
+            it["playable"] = False
+
+    out["latest"] = _derive_latest(out["history"])
     return out
 
 
@@ -288,23 +348,10 @@ def merge_dataset(existing: dict | None, entries: list[dict]) -> dict:
             sorted_history[date_key] = out_bucket
 
     # Derive latest.summary and latest.ai strictly from playable classified slots.
-    latest_summary = None
-    latest_ai = None
-    for bucket in sorted_history.values():
-        if bucket["summary"] and bucket["summary"].get("playable") is not False:
-            if latest_summary is None or _parse_iso_dt(bucket["summary"]["published"]) > _parse_iso_dt(latest_summary["published"]):
-                latest_summary = copy.deepcopy(bucket["summary"])
-        if bucket["ai"] and bucket["ai"].get("playable") is not False:
-            if latest_ai is None or _parse_iso_dt(bucket["ai"]["published"]) > _parse_iso_dt(latest_ai["published"]):
-                latest_ai = copy.deepcopy(bucket["ai"])
-
     return {
         "channel_id": CHANNEL_ID,
         "channel_url": CHANNEL_URL,
-        "latest": {
-            "summary": latest_summary,
-            "ai": latest_ai,
-        },
+        "latest": _derive_latest(sorted_history),
         "history": sorted_history,
     }
 
@@ -332,19 +379,31 @@ def main(
     args = parser.parse_args(argv)
 
     try:
+        run_oembed = False
         if args.rss_file is not None:
             xml_text = args.rss_file.read_text(encoding="utf-8")
             entries = parse_feed_xml(xml_text)
             source = str(args.rss_file)
             if not entries:
                 raise RuntimeError(f"0 valid entries in {args.rss_file}")
-            if args.check_oembed or oembed_checker is not None:
-                entries = annotate_playability(entries, oembed_checker=oembed_checker)
+            run_oembed = bool(args.check_oembed or oembed_checker is not None)
         else:
             entries, source = fetch_rss_entries()
-            entries = annotate_playability(entries, oembed_checker=oembed_checker)
+            run_oembed = True
+        checked_ids: set[str] = set()
+        if run_oembed:
+            entries = annotate_playability(entries, timeout=OEMBED_TIMEOUT, oembed_checker=oembed_checker)
+            checked_ids = {it["id"] for it in entries}
         existing = None if args.fresh else load_existing(args.output)
         dataset = merge_dataset(existing, entries)
+        if run_oembed:
+            dataset = recheck_history_playability(
+                dataset,
+                checked_ids=checked_ids,
+                limit=HISTORY_RECHECK_LIMIT,
+                timeout=OEMBED_TIMEOUT,
+                oembed_checker=oembed_checker,
+            )
     except Exception as exc:  # noqa: BLE001
         print(f"ERROR: {exc}; preserving existing {args.output}", file=sys.stderr)
         return 1
