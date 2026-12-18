@@ -26,8 +26,28 @@
       return await res.json();
     } catch (e) { return null; }
   }
+  var KST_FMT = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  function kstParts(input) {
+    if (input == null || input === '') return null;
+    var d = input instanceof Date ? input
+      : (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input))
+        ? new Date(input + 'T00:00:00+09:00')
+        : new Date(input);
+    if (isNaN(d)) return null;
+    var map = {};
+    KST_FMT.formatToParts(d).forEach(function (pt) { map[pt.type] = pt.value; });
+    var y = parseInt(map.year, 10), m = parseInt(map.month, 10), day = parseInt(map.day, 10);
+    return {
+      y: y, m: m, d: day,
+      ymd: map.year + '-' + map.month + '-' + map.day,
+      dow: new Date(Date.UTC(y, m - 1, day)).getUTCDay()
+    };
+  }
   function dateToYMD(d) {
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var p = kstParts(d);
+    return p ? p.ymd : '';
   }
   var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
   function monthLabel(y, m) { return y + '년 ' + (m + 1) + '월'; }
@@ -81,38 +101,38 @@
       var parts = q.split('-');
       return { y: parseInt(parts[0], 10), m: parseInt(parts[1], 10) - 1 };
     }
-    var today = new Date();
-    return { y: today.getFullYear(), m: today.getMonth() };
+    var today = kstParts(new Date());
+    return { y: today.y, m: today.m - 1 };
   }
 
   function render(events, ym) {
-    var today = new Date();
-    var todayStr = dateToYMD(today);
+    var today = kstParts(new Date());
+    var todayStr = today.ymd;
     var y = ym.y, m = ym.m;
     var monthKey = y + '-' + String(m + 1).padStart(2, '0');
 
     $('curYear').textContent = y + ' · ' + (m + 1);
     $('curMonth').textContent = monthLabel(y, m);
 
-    var prev = new Date(y, m - 1, 1), next = new Date(y, m + 1, 1);
-    $('prevNum').textContent = String(prev.getMonth() + 1).padStart(2, '0');
-    $('prevName').textContent = monthLabel(prev.getFullYear(), prev.getMonth()) + ' · 지난달';
-    $('nextNum').textContent = String(next.getMonth() + 1).padStart(2, '0');
-    $('nextName').textContent = monthLabel(next.getFullYear(), next.getMonth()) + ' · 다음달';
-    $('calPrev').href = '?m=' + prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0');
-    $('calNext').href = '?m=' + next.getFullYear() + '-' + String(next.getMonth() + 1).padStart(2, '0');
+    var prev = new Date(Date.UTC(y, m - 1, 1)), next = new Date(Date.UTC(y, m + 1, 1));
+    $('prevNum').textContent = String(prev.getUTCMonth() + 1).padStart(2, '0');
+    $('prevName').textContent = monthLabel(prev.getUTCFullYear(), prev.getUTCMonth()) + ' · 지난달';
+    $('nextNum').textContent = String(next.getUTCMonth() + 1).padStart(2, '0');
+    $('nextName').textContent = monthLabel(next.getUTCFullYear(), next.getUTCMonth()) + ' · 다음달';
+    $('calPrev').href = '?m=' + prev.getUTCFullYear() + '-' + String(prev.getUTCMonth() + 1).padStart(2, '0');
+    $('calNext').href = '?m=' + next.getUTCFullYear() + '-' + String(next.getUTCMonth() + 1).padStart(2, '0');
 
     var monthEvents = events.filter(function (e) { return e.time.slice(0, 7) === monthKey; });
     var byDate = {};
     monthEvents.forEach(function (e) { (byDate[e.time] = byDate[e.time] || []).push(e); });
 
-    var firstDow = new Date(y, m, 1).getDay();
-    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     var cells = [];
     for (var i = 0; i < firstDow; i++) cells.push('<div class="bcd bcd-blank"></div>');
     for (var day = 1; day <= daysInMonth; day++) {
       var ds = monthKey + '-' + String(day).padStart(2, '0');
-      var dow = new Date(y, m, day).getDay();
+      var dow = new Date(Date.UTC(y, m, day)).getUTCDay();
       var evs = byDate[ds] || [];
       var cls = ['bcd'];
       if (dow === 0) cls.push('bcd-sun-cell');
@@ -151,8 +171,8 @@
     var highlights = monthEvents.filter(function (e) { return e.importance === 'high'; }).slice(0, 3);
     if (highlights.length) {
       $('csHighlights').innerHTML = highlights.map(function (e) {
-        var d = new Date(e.time + 'T00:00:00+09:00');
-        return '<div class="cs-highlight"><div class="csh-top"><span class="csh-day">' + d.getDate() + '</span><span class="csh-dow">' + DOW_KO[d.getDay()] + '</span></div>' +
+        var p = kstParts(e.time);
+        return '<div class="cs-highlight"><div class="csh-top"><span class="csh-day">' + (p ? p.d : '') + '</span><span class="csh-dow">' + (p ? DOW_KO[p.dow] : '') + '</span></div>' +
           '<h5 class="csh-title" lang="ko">' + esc(e.title) + '</h5></div>';
       }).join('');
     }
@@ -164,7 +184,7 @@
       tl.innerHTML = '<p class="cal-tl-empty">이번 달 예정된 이벤트 데이터가 없습니다.</p>';
     } else {
       tl.innerHTML = monthEvents.map(function (e) {
-        var d = new Date(e.time + 'T00:00:00+09:00');
+        var p = kstParts(e.time);
         var isToday = e.time === todayStr;
         var isHi = e.importance === 'high';
         var tags = isHi ? '<span class="ct-tag t-hi">주요</span>' : '';
@@ -173,7 +193,7 @@
         var origLine = (e.originalTitle && e.originalTitle !== e.title)
           ? '<span class="ct-title-original" lang="en">' + esc(e.originalTitle) + '</span>' : '';
         return '<article class="ct-item' + (isToday ? ' ct-today' : '') + '">' +
-          '<div class="ct-date"><span class="ct-date-day">' + d.getDate() + '</span><span class="ct-date-dow">' + DOW_KO[d.getDay()] + '</span></div>' +
+          '<div class="ct-date"><span class="ct-date-day">' + (p ? p.d : '') + '</span><span class="ct-date-dow">' + (p ? DOW_KO[p.dow] : '') + '</span></div>' +
           '<div class="ct-body"><div class="ct-tags">' + tags + '</div><h4 class="ct-title" lang="ko">' + esc(e.title) + '</h4>' + origLine +
           (e.resultText ? '<p class="ct-desc">' + esc(e.resultText) + '</p>' : '') + '</div>' +
           '</article>';
