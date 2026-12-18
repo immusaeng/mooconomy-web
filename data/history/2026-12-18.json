@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T06:48:27+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5153.66,
+      "change": 2.2614,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 743.46,
+      "change": 1.4935,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24420.18,
+      "change": 4.1439,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7196.6,
+      "change": 3.1907,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1339.56,
+      "change": -16.28,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 4.97,
+      "change": 0.08,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 80.61,
+      "change": 2.9,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 20.38,
+      "change": -14.2617,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5153.66,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 743.46,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24420.18,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7196.6,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1339.56,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 4.97,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 80.61,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 20.38,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3719.1,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 106.06,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 87.48,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 48973.79,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 58033.11,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3622.14,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.19
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 1.0
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.89
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-23-미국 개인소득·지출(PCE)",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 개인소득·지출(PCE)",
+      "importance": "high"
+    }
+  ],
+  "marketTemperature": {
+    "label": "neutral",
+    "displayLabel": "중립",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "미 국 상무장관 청문회 관련 악재 부재 및 마이크론 실적 호조가 기술주 급등 유발"
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-14",
+    "source": "calendar_events.json",
+    "createdAt": "2026-12-18T06:48:19.604394+09:00",
+    "events": [
+      {
+        "id": "fred-producer-price-index-2026-12-15-eefd3fed0740",
+        "date": "2026-12-15",
+        "us_date": null,
+        "at": "2026-12-15T22:30:00+09:00",
+        "country": "US",
+        "importance": "medium",
+        "category": "macro",
+        "title": "생산자물가지수(PPI)",
+        "ord": null
+      },
+      {
+        "id": "fred-advance-monthly-sales-for-retail-and-food-services-2026-12-16-a655f545d215",
+        "date": "2026-12-16",
+        "us_date": null,
+        "at": "2026-12-16T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 소매판매 속보",
+        "ord": null
+      }
+    ],
+    "sourceGeneratedAt": "2026-12-17T20:31:13.745860+00:00"
+  }
+}

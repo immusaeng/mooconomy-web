@@ -1,25 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T06:43:17+09:00",
-  "publishDate": "2026-12-16",
-  "marketDateKr": "2026-12-15",
-  "marketDateUs": "2026-12-15",
+  "generatedAt": "2026-12-19T07:00:07+09:00",
+  "publishDate": "2026-12-19",
+  "marketDateKr": "2026-12-18",
+  "marketDateUs": "2026-12-18",
   "isDelayed": true,
   "status": "ok",
   "marketTemperature": {
-    "label": "risk_off",
-    "displayLabel": "위험회피",
-    "summary": "간밤 미국 증시 하락과 원화 약세가 겹치며 국내 증시가 큰 폭으로 내려 위험회피 심리가 짙어지는 모습입니다. VIX가 불안 구간에 진입하고 외국인의 대규모 순매도가 관찰됩니다.",
+    "label": "neutral",
+    "displayLabel": "중립",
+    "summary": "간밤 미국 증시 상승세에도 불구하고 외국인 코스피 순매도가 이어지면서, 국내 시장은 제한된 차별화 양상을 보이는 것으로 보입니다.",
     "reasons": [
-      "간밤 미국 증시 평균 -1.26% 하락",
-      "국내 증시 -2.36% 하락",
-      "VIX 25.40로 불안 구간",
-      "원/달러 +1.17%(원화 약세)",
-      "외국인 코스피 순매도 28,033억원"
+      "간밤 미국 증시 평균 +1.53% 상승",
+      "외국인 코스피 순매도 2,675억원"
     ],
     "watchItems": [
-      "VIX 변동성",
-      "원/달러 환율",
       "외국인 수급"
     ],
     "status": "ok"
@@ -28,19 +23,19 @@
     {
       "id": "overnight-global",
       "title": "간밤 글로벌 시장",
-      "text": "나스닥과 S&P500을 비롯한 간밤 글로벌 증시가 일제히 하락세를 보였고, VIX는 25.40, 미국채 10년물은 4.84%를 기록했습니다.",
+      "text": "나스닥과 S&P500 등 주요 지수가 상승하고 VIX와 미국채 10년 금리가 관찰되는 등 글로벌 증시의 완화된 분위기가 확인됩니다.",
       "status": "ok"
     },
     {
       "id": "today-domestic",
       "title": "전일 국내 시장",
-      "text": "코스피 -2.36%, 코스닥 +0.86%, 외국인 코스피 순매도 28,033억원, 원/달러 +1.17%.",
+      "text": "전일 국내 시장에서는 코스피가 소폭 하락한 반면 코스닥은 상승했고, 원/달러 환율이 소폭 상승한 점이 관찰됩니다.",
       "status": "ok"
     },
     {
       "id": "today-checkpoint",
       "title": "오늘의 체크포인트",
-      "text": "글로벌 시장의 긴축 경계와 국내외 지표의 불안 흐름이 맞물리며, 시장은 적극적인 반등보다 리스크 관리와 방어에 무게를 두는 분위기입니다.",
+      "text": "글로벌 증시의 기술주 랠리와 국내의 엇갈린 수급 흐름 속에서, 시장은 뚜렷한 방향성보다 신중한 관망세를 나타내는 분위기입니다.",
       "status": "ok"
     }
   ],
@@ -49,17 +44,17 @@
       {
         "role": "방향 전환",
         "label": "코스피",
-        "detail": "코스피가 전일 상승 흐름에서 2026-12-15 기준 하락으로 전환됐습니다(5,010.04)."
+        "detail": "코스피가 전일 상승 흐름에서 2026-12-18 기준 하락으로 전환됐습니다(5,150.48)."
       },
       {
         "role": "새 동인",
         "label": "동인 변화",
-        "detail": "새로 등장한 동인이 관측됩니다: 뉴욕 연은 총재의 추가 금리 인상 시사와 AI 투자 우려가 간밤 미국 증시 하락 및 VIX 상승과 동시에 나타났다."
+        "detail": "새로 등장한 동인이 관측됩니다: 국내 외환시장 환율 상승 및 코스피 외국인 순매도 지속"
       },
       {
         "role": "변화폭 1위",
-        "label": "원/달러",
-        "detail": "오늘 변화 폭이 가장 큰 지표는 원/달러입니다(+15.44원)."
+        "label": "VIX",
+        "detail": "오늘 변화 폭이 가장 큰 지표는 VIX입니다(-14.67%)."
       }
     ],
     "topologyId": "DELTA_MODEL_V1",
@@ -72,71 +67,57 @@
       {
         "id": "foreign",
         "label": "외국인 수급",
-        "value": -28033,
-        "displayValue": "-28,033억원",
+        "value": -2675,
+        "displayValue": "-2,675억원",
         "direction": "down",
         "status": "ok"
       },
       {
         "id": "institution",
         "label": "기관 수급",
-        "value": 2926,
-        "displayValue": "+2,926억원",
+        "value": 4440,
+        "displayValue": "+4,440억원",
         "direction": "up",
         "status": "ok"
       },
       {
         "id": "individual",
         "label": "개인 수급",
-        "value": 16974,
-        "displayValue": "+16,974억원",
-        "direction": "up",
+        "value": -2451,
+        "displayValue": "-2,451억원",
+        "direction": "down",
         "status": "ok"
       },
       {
         "id": "usdkrw",
         "label": "원/달러",
-        "value": 1339.85,
-        "displayValue": "1,339.8원",
+        "value": 1342.58,
+        "displayValue": "1,342.6원",
         "direction": "up",
         "status": "ok"
       },
       {
         "id": "leading-sector",
         "label": "주도 업종",
-        "value": 7.96,
-        "displayValue": "건강관리기술 +7.96%",
+        "value": 6.58,
+        "displayValue": "건강관리기술 +6.58%",
         "direction": "up",
         "status": "ok"
       }
     ],
-    "summary": "외국인이 28,033억원을 순매도하며 이탈세를 보인 반면, 기관과 개인은 각각 2,926억원과 16,974억원을 순매수했고 주도 업종으로는 건강관리기술이 강세를 보였습니다.",
+    "summary": "외국인과 개인이 순매도한 반면 기관은 순매수를 기록했고, 원/달러 환율과 주도 업종의 움직임이 주목됩니다.",
     "status": "ok"
   },
-  "risks": [
-    {
-      "id": "vix-volatility",
-      "title": "변동성 확대 국면",
-      "detail": "VIX가 25.40으로 전일 대비 3.21% 상승하며 시장 전반의 변동성 확대 국면이 관찰됩니다.",
-      "level": "주의",
-      "status": "ok"
-    },
-    {
-      "id": "foreign-outflow",
-      "title": "외국인 수급 이탈",
-      "detail": "외국인이 코스피 시장에서 28,033억원을 순매도하며 수급 이탈 흐름이 나타나고 있습니다.",
-      "level": "주의",
-      "status": "ok"
-    },
-    {
-      "id": "fx-swing",
-      "title": "환율 변동성",
-      "detail": "원/달러 환율이 1.17% 상승하며 환율 변동성이 커지는 모습이 확인됩니다.",
-      "level": "관찰",
-      "status": "ok"
-    }
-  ],
+  "risks": [],
   "calendar": [
+    {
+      "id": "us-2026-12-23-미국 GDP",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 GDP",
+      "importance": "high",
+      "status": "ok"
+    },
     {
       "id": "us-2026-12-23-미국 개인소득·지출(PCE)",
       "time": "2026-12-23",
@@ -149,143 +130,143 @@
   "news": {
     "items": [
       {
-        "id": "news-매일경제-“금리 내릴 줄 알았습니다”…변동금리의 배신, 주담대 이자 어느새 6.6%",
+        "id": "news-매일경제-李대통령 “한은 지방이전, 균형발전 위해 불가피…정책독립 예외 안 돼”",
         "category": "news",
         "source": "매일경제",
-        "title": "“금리 내릴 줄 알았습니다”…변동금리의 배신, 주담대 이자 어느새 6.6%",
-        "url": "https://www.mk.co.kr/news/economy/12235176",
-        "publishedAt": "2026-12-16",
+        "title": "李대통령 “한은 지방이전, 균형발전 위해 불가피…정책독립 예외 안 돼”",
+        "url": "https://www.mk.co.kr/news/economy/12238243",
+        "publishedAt": "2026-12-19",
         "status": "ok"
       },
       {
-        "id": "news-연합뉴스마켓-실적·수주 확인된 AI주 급등…엔비디아는 올해 최저권",
-        "category": "news",
-        "source": "연합뉴스마켓",
-        "title": "실적·수주 확인된 AI주 급등…엔비디아는 올해 최저권",
-        "url": "https://www.yna.co.kr/view/AKR20261216013200009",
-        "publishedAt": "2026-12-16",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스마켓-뉴욕증시, 추가 긴축 우려에 약세…엔비디아 52주 최저",
-        "category": "news",
-        "source": "연합뉴스마켓",
-        "title": "뉴욕증시, 추가 긴축 우려에 약세…엔비디아 52주 최저",
-        "url": "https://www.yna.co.kr/view/AKR20261216011200072",
-        "publishedAt": "2026-12-16",
-        "status": "ok"
-      },
-      {
-        "id": "news-머니투데이-브라질·캐나다·멕시코, 새 협력 체제 출범…핵심 광물·무역 연대 강화",
+        "id": "news-머니투데이-李대통령, 트럼프와 회담…\"경제·안보 분야서 할 수 있는 역할 같이 논의\"",
         "category": "news",
         "source": "머니투데이",
-        "title": "브라질·캐나다·멕시코, 새 협력 체제 출범…핵심 광물·무역 연대 강화",
-        "url": "https://www.mt.co.kr/world/2026/12/16/2026121605370549626",
-        "publishedAt": "2026-12-16",
+        "title": "李대통령, 트럼프와 회담…\"경제·안보 분야서 할 수 있는 역할 같이 논의\"",
+        "url": "https://www.mt.co.kr/politics/2026/12/19/2026121906390681144",
+        "publishedAt": "2026-12-19",
         "status": "ok"
       },
       {
-        "id": "news-머니투데이-\"12월인데 아이스 판매량이 절반 이상\"…포근한 겨울에 '찬 메뉴' 전성시대",
+        "id": "news-머니투데이-美 스타트업 '골수은행' 추진…절박한 기다림 줄어들까[월드콘]",
         "category": "news",
         "source": "머니투데이",
-        "title": "\"12월인데 아이스 판매량이 절반 이상\"…포근한 겨울에 '찬 메뉴' 전성시대",
-        "url": "https://www.mt.co.kr/living/2026/12/16/2026121515034238124",
-        "publishedAt": "2026-12-16",
+        "title": "美 스타트업 '골수은행' 추진…절박한 기다림 줄어들까[월드콘]",
+        "url": "https://www.mt.co.kr/world/2026/12/19/2026121809432088542",
+        "publishedAt": "2026-12-19",
         "status": "ok"
       },
       {
-        "id": "news-연합뉴스-서울시복지재단, 3년간 금융취약 청년 2천398명에 교육 지원",
+        "id": "news-연합뉴스마켓-마이크론, 사상 최대 실적에도 장중 11%↓…메모리주 약세",
+        "category": "news",
+        "source": "연합뉴스마켓",
+        "title": "마이크론, 사상 최대 실적에도 장중 11%↓…메모리주 약세",
+        "url": "https://www.yna.co.kr/view/AKR20261219010300009",
+        "publishedAt": "2026-12-19",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스마켓-뉴욕증시, 기술주 강세에 사흘째 상승…나스닥 1.9%↑",
+        "category": "news",
+        "source": "연합뉴스마켓",
+        "title": "뉴욕증시, 기술주 강세에 사흘째 상승…나스닥 1.9%↑",
+        "url": "https://www.yna.co.kr/view/AKR20261219008900072",
+        "publishedAt": "2026-12-19",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스-[부동산캘린더] 남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양",
         "category": "news",
         "source": "연합뉴스",
-        "title": "서울시복지재단, 3년간 금융취약 청년 2천398명에 교육 지원",
-        "url": "https://www.yna.co.kr/view/AKR20261215173300004",
-        "publishedAt": "2026-12-16",
+        "title": "[부동산캘린더] 남한산성입구역 한신더휴 아르크엘 등 전국 3천900가구 분양",
+        "url": "https://www.yna.co.kr/view/AKR20261218152500003",
+        "publishedAt": "2026-12-19",
         "status": "ok"
       },
       {
-        "id": "news-연합뉴스-저축은행 레버리지 투자 규제 강화…서민·지역금융 확대",
+        "id": "news-연합뉴스-李대통령,한은에 \"지방이전 협조해야…정책독립, 예외근거 아냐\"",
         "category": "news",
         "source": "연합뉴스",
-        "title": "저축은행 레버리지 투자 규제 강화…서민·지역금융 확대",
-        "url": "https://www.yna.co.kr/view/AKR20261215178800002",
-        "publishedAt": "2026-12-16",
+        "title": "李대통령,한은에 \"지방이전 협조해야…정책독립, 예외근거 아냐\"",
+        "url": "https://www.yna.co.kr/view/AKR20261219005200001",
+        "publishedAt": "2026-12-19",
         "status": "ok"
       },
       {
-        "id": "news-파이낸셜뉴스-코스피 16% 폭락하자 통장 깬 개미들…10월 가계 통화 증가 폭 '7분의 1'로 뚝",
+        "id": "news-매일경제-나랏빚 1년새 156조 급증…부채비율도 53% ‘역대 최고’",
         "category": "news",
-        "source": "파이낸셜뉴스",
-        "title": "코스피 16% 폭락하자 통장 깬 개미들…10월 가계 통화 증가 폭 '7분의 1'로 뚝",
-        "url": "https://www.fnnews.com/news/202612152013210985",
-        "publishedAt": "2026-12-16",
+        "source": "매일경제",
+        "title": "나랏빚 1년새 156조 급증…부채비율도 53% ‘역대 최고’",
+        "url": "https://www.mk.co.kr/news/economy/12238065",
+        "publishedAt": "2026-12-18",
         "status": "ok"
       },
       {
-        "id": "news-MarketWatch-Pfizer spent $80 billion to find its next blockbuster. Its outl",
-        "category": "news",
-        "source": "MarketWatch",
-        "title": "Pfizer spent $80 billion to find its next blockbuster. Its outlook for 2027 shows why.",
-        "url": "https://www.marketwatch.com/story/pfizer-spent-80-billion-to-find-its-next-blockbuster-its-outlook-for-2027-shows-why-8451bb71?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-15",
-        "status": "ok"
-      },
-      {
-        "id": "news-Investing-Fed’s Williams says ’some further’ policy tightening likely in 20",
-        "category": "news",
-        "source": "Investing",
-        "title": "Fed’s Williams says ’some further’ policy tightening likely in 2027",
-        "url": "https://www.investing.com/news/economy-news/feds-williams-says-some-further-tightening-of-us-monetary-policy-likely-5088058",
-        "publishedAt": "2026-12-15",
-        "status": "ok"
-      },
-      {
-        "id": "news-MarketWatch-Dow and Nasdaq turn negative for 2026 as sellers seize control ",
-        "category": "news",
-        "source": "MarketWatch",
-        "title": "Dow and Nasdaq turn negative for 2026 as sellers seize control of the stock market",
-        "url": "https://www.marketwatch.com/story/dow-and-nasdaq-turn-negative-for-2026-as-sellers-seize-control-of-the-stock-market-841cfe05?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-15",
-        "status": "ok"
-      },
-      {
-        "id": "news-CNBC-Border Patrol agent charged with murder of Alex Pretti in Minneapolis",
+        "id": "news-CNBC-Anthropic soars 12% to close above $2 trillion market cap for the firs",
         "category": "news",
         "source": "CNBC",
-        "title": "Border Patrol agent charged with murder of Alex Pretti in Minneapolis",
-        "url": "https://www.cnbc.com/2026/12/15/alex-pretti-murder-dhs-jesus-ochoa-minneapolis.html",
-        "publishedAt": "2026-12-15",
+        "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+        "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+        "publishedAt": "2026-12-18",
         "status": "ok"
       },
       {
-        "id": "news-Investing-Dollar hovers around one-year high ahead of central bank meetings",
-        "category": "news",
-        "source": "Investing",
-        "title": "Dollar hovers around one-year high ahead of central bank meetings",
-        "url": "https://www.investing.com/news/economy-news/dollar-at-oneyear-high-pressure-ahead-from-central-bank-rate-moves-5086096",
-        "publishedAt": "2026-12-15",
-        "status": "ok"
-      },
-      {
-        "id": "news-MarketWatch-Micron’s earnings will put a new memory-chip debate on display ",
-        "category": "news",
-        "source": "MarketWatch",
-        "title": "Micron’s earnings will put a new memory-chip debate on display as downturn fears creep in",
-        "url": "https://www.marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-15",
-        "status": "ok"
-      },
-      {
-        "id": "news-CNBC-New York Fed President Williams points to more rate hikes, cites AI's ",
+        "id": "news-CNBC-Commerce blacklists Megaspeed Indonesia, dozens more entities after Lu",
         "category": "news",
         "source": "CNBC",
-        "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-        "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
-        "publishedAt": "2026-12-15",
+        "title": "Commerce blacklists Megaspeed Indonesia, dozens more entities after Lutnick Senate hearing",
+        "url": "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
+        "publishedAt": "2026-12-18",
+        "status": "ok"
+      },
+      {
+        "id": "news-MarketWatch-Marijuana stocks plunge after judge recommends against reschedu",
+        "category": "news",
+        "source": "MarketWatch",
+        "title": "Marijuana stocks plunge after judge recommends against rescheduling for recreational weed",
+        "url": "https://www.marketwatch.com/story/marijuana-stocks-plunge-after-judge-recommends-against-rescheduling-for-recreational-weed-4737e6f1?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-18",
+        "status": "ok"
+      },
+      {
+        "id": "news-Investing-Canadian stocks close higher amid hopes for year-end rally",
+        "category": "news",
+        "source": "Investing",
+        "title": "Canadian stocks close higher amid hopes for year-end rally",
+        "url": "https://www.investing.com/news/economy-news/canadian-stocks-extend-gains-amid-hopes-for-yearend-rally-5094907",
+        "publishedAt": "2026-12-18",
+        "status": "ok"
+      },
+      {
+        "id": "news-CNBC-Chocolate, beer and auto parts once fueled this corner of the Rust Bel",
+        "category": "news",
+        "source": "CNBC",
+        "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+        "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+        "publishedAt": "2026-12-18",
+        "status": "ok"
+      },
+      {
+        "id": "news-Investing-Brazil sees 2027 opening to trim costly floating-rate debt",
+        "category": "news",
+        "source": "Investing",
+        "title": "Brazil sees 2027 opening to trim costly floating-rate debt",
+        "url": "https://www.investing.com/news/economy-news/brazil-sees-federal-debt-climbing-as-much-as-16-in-2027-5095460",
+        "publishedAt": "2026-12-18",
+        "status": "ok"
+      },
+      {
+        "id": "news-MarketWatch-Perella Weinberg’s stock plunge exposes Wall Street’s increasin",
+        "category": "news",
+        "source": "MarketWatch",
+        "title": "Perella Weinberg’s stock plunge exposes Wall Street’s increasing run-on-the-rainmaker risk",
+        "url": "https://www.marketwatch.com/story/perella-weinbergs-stock-plunge-exposes-wall-streets-increasing-run-on-the-rainmaker-risk-60603b74?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-18",
         "status": "ok"
       }
     ],
     "clusters": [],
-    "summary": "추가 긴축 우려로 뉴욕증시가 약세를 보이고 엔비디아가 52주 최저를 기록한 가운데, 국내에서도 주담대 이자 부담과 관련된 보도가 이어지는 등 긴장감이 감돌고 있습니다.",
+    "summary": "마이크론의 사상 최대 실적 발표 이후 메모리주가 약세를 보인 점이 주요하게 다뤄집니다.",
     "status": "ok"
   },
   "latestBriefing": null,
@@ -293,30 +274,30 @@
     {
       "id": "kospi",
       "name": "코스피",
-      "value": 5010.04,
-      "displayValue": "5,010.04",
-      "change": -2.362,
+      "value": 5150.48,
+      "displayValue": "5,150.48",
+      "change": -0.0617,
       "changeUnit": "%",
       "displayMode": "pct",
       "direction": "down",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-18",
       "source": "KRX",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 큰 폭 하락"
+      "insight": "전일 대비 소폭 하락"
     },
     {
       "id": "kosdaq",
       "name": "코스닥",
-      "value": 740.52,
-      "displayValue": "740.52",
-      "change": 0.8649,
+      "value": 746.92,
+      "displayValue": "746.92",
+      "change": 0.4654,
       "changeUnit": "%",
       "displayMode": "pct",
       "direction": "up",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-18",
       "source": "KRX",
       "sourceUrl": "",
       "frequency": "daily",
@@ -327,47 +308,47 @@
     {
       "id": "nasdaq",
       "name": "나스닥",
-      "value": 23106.43,
-      "displayValue": "23,106.43",
-      "change": -0.868,
+      "value": 24888.18,
+      "displayValue": "24,888.18",
+      "change": 1.9164,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "down",
-      "asOf": "2026-12-15",
+      "direction": "up",
+      "asOf": "2026-12-18",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 하락"
+      "insight": "전일 대비 큰 폭 상승"
     },
     {
       "id": "sp500",
       "name": "S&P500",
-      "value": 6893.46,
-      "displayValue": "6,893.46",
-      "change": -1.3046,
+      "value": 7301.33,
+      "displayValue": "7,301.33",
+      "change": 1.4553,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "down",
-      "asOf": "2026-12-15",
+      "direction": "up",
+      "asOf": "2026-12-18",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 하락"
+      "insight": "전일 대비 상승"
     },
     {
       "id": "usdkrw",
       "name": "원/달러",
-      "value": 1339.85,
-      "displayValue": "1,339.8",
-      "change": 15.44,
+      "value": 1342.58,
+      "displayValue": "1,342.6",
+      "change": 3.02,
       "changeUnit": "원",
       "displayMode": "delta",
       "direction": "up",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-18",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
@@ -378,13 +359,13 @@
     {
       "id": "us10y",
       "name": "미국채10년",
-      "value": 4.84,
-      "displayValue": "4.84%",
-      "change": -0.02,
+      "value": 4.98,
+      "displayValue": "4.98%",
+      "change": 0.01,
       "changeUnit": "%p",
       "displayMode": "delta",
-      "direction": "down",
-      "asOf": "2026-12-15",
+      "direction": "up",
+      "asOf": "2026-12-18",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
@@ -395,36 +376,36 @@
     {
       "id": "wti",
       "name": "WTI",
-      "value": 76.04,
-      "displayValue": "$76.04",
-      "change": -1.8965,
+      "value": 80.99,
+      "displayValue": "$80.99",
+      "change": -0.64,
       "changeUnit": "%",
       "displayMode": "pct",
       "direction": "down",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-18",
+      "source": "FinanceDataReader",
+      "sourceUrl": "",
+      "frequency": "daily",
+      "isDelayed": true,
+      "status": "ok",
+      "insight": "전일 대비 하락"
+    },
+    {
+      "id": "vix",
+      "name": "VIX",
+      "value": 17.39,
+      "displayValue": "17.39",
+      "change": -14.6712,
+      "changeUnit": "%",
+      "displayMode": "pct",
+      "direction": "down",
+      "asOf": "2026-12-18",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
       "insight": "전일 대비 큰 폭 하락"
-    },
-    {
-      "id": "vix",
-      "name": "VIX",
-      "value": 25.4,
-      "displayValue": "25.40",
-      "change": 3.2101,
-      "changeUnit": "%",
-      "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-15",
-      "source": "FinanceDataReader",
-      "sourceUrl": "",
-      "frequency": "daily",
-      "isDelayed": true,
-      "status": "ok",
-      "insight": "전일 대비 큰 폭 상승"
     }
   ],
   "signals": [
@@ -432,11 +413,11 @@
       "id": "recession",
       "name": "경기침체 경보등",
       "color": "green",
-      "value": 0.14,
-      "valueLabel": "+0.14%p",
+      "value": 0.18,
+      "valueLabel": "+0.18%p",
       "insight": "장단기 금리차가 정상 범위에 있어 침체 신호는 뚜렷하지 않습니다.",
       "sourceLabel": "장단기 금리차 (미국채 10Y-2Y)",
-      "asOf": "2026-12-16"
+      "asOf": "2026-12-19"
     },
     {
       "id": "rate-gap",
@@ -446,17 +427,17 @@
       "valueLabel": "+1.00%p",
       "insight": "한미 금리차가 관리 가능한 수준이라 자본유출 압력은 크지 않습니다.",
       "sourceLabel": "한미 기준금리차 (Fed-한은)",
-      "asOf": "2026-12-16"
+      "asOf": "2026-12-19"
     },
     {
       "id": "liquidity-stress",
       "name": "유동성 스트레스",
       "color": "green",
-      "value": 3.85,
-      "valueLabel": "3.85%p",
+      "value": 3.71,
+      "valueLabel": "3.71%p",
       "insight": "신용시장 스프레드가 평상 수준이라 유동성 경색 신호는 없습니다.",
       "sourceLabel": "하이일드 스프레드 (BAMLH0A0HYM2)",
-      "asOf": "2026-12-16"
+      "asOf": "2026-12-19"
     }
   ],
   "claims": {
