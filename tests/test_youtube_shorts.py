@@ -10,11 +10,13 @@ import os
 import re
 import shutil
 import socket
+import struct
 import sys
 import tempfile
 import threading
 import unittest
 import urllib.error
+import zlib
 from pathlib import Path
 from unittest import mock
 
@@ -79,12 +81,19 @@ EMPTY_XML = """<?xml version="1.0" encoding="UTF-8"?>
 </feed>
 """
 
-# 1x1 dark PNG for offline-safe thumbnail interception in Playwright tests.
-TINY_PNG = (
-    b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
-    b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc`\x00\x00\x00\x02\x00\x01"
-    b"\xe2!\xbc3\x00\x00\x00\x00IEND\xaeB`\x82"
-)
+def _make_solid_png(width: int, height: int, rgb=(26, 22, 19)) -> bytes:
+    """Minimal solid-color PNG for offline thumbnail stubs (naturalWidth > 120 avoids 120px YouTube 404 stub)."""
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    row = b"\x00" + bytes(rgb) * width
+    raw = row * height
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+# Valid 180x320 (9:16) dark PNG for normal offline-safe thumbnail interception.
+VALID_THUMB_PNG = _make_solid_png(180, 320)
 
 
 def _free_port() -> int:
@@ -331,7 +340,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
         cls.browser.close()
         cls.pw.stop()
 
-    def _open_page(self, base_url, path="/", width=1280, height=900, timezone_id="Asia/Seoul", init_script=None):
+    def _open_page(self, base_url, path="/", width=1280, height=900, timezone_id="Asia/Seoul", init_script=None, ytimg_handler=None):
         context = self.browser.new_context(viewport={"width": width, "height": height}, timezone_id=timezone_id)
         if init_script:
             context.add_init_script(init_script)
@@ -344,7 +353,10 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             if url.startswith(base_url):
                 route.continue_()
             elif "i.ytimg.com/" in url:
-                route.fulfill(status=200, content_type="image/png", body=TINY_PNG)
+                if ytimg_handler is not None:
+                    ytimg_handler(route, url)
+                else:
+                    route.fulfill(status=200, content_type="image/png", body=VALID_THUMB_PNG)
             elif "youtube-nocookie.com/embed/" in url:
                 route.fulfill(status=200, content_type="text/html", body="<!doctype html><title>yt</title><body>embed ok</body>")
             else:
@@ -375,7 +387,7 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
 
     def test_initial_load_zero_iframes_click_mounts_nocookie_and_responsive_four_cards(self):
         with _served_site_copy() as (base_url, _):
-            for width in (1280, 760, 390):
+            for width in (1280, 1100, 1025, 760, 390):
                 ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=width)
                 try:
                     self.assertEqual(page_errs, [], f"page errors at {width}: {page_errs}")
@@ -383,15 +395,18 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     self.assertEqual(overflow, 0, f"horizontal overflow at {width}px")
                     self.assertEqual(page.locator("iframe").count(), 0, f"iframe count on load at {width}px")
+                    self.assertEqual(page.locator("#tubeGrid .tube-stage.is-fallback").count(), 0, f"unexpected fallback at {width}px")
 
                     rects = page.eval_on_selector_all(
                         "#tubeGrid .tube-card",
-                        "els => els.map(e => { const r = e.getBoundingClientRect(); return {left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width}; })",
+                        "els => els.map(e => { const r = e.getBoundingClientRect(); const f = e.querySelector('.tube-card-foot'); return {left:r.left, right:r.right, top:r.top, bottom:r.bottom, width:r.width, footOverflow: f ? f.scrollWidth - f.clientWidth : 0}; })",
                     )
                     self.assertEqual(len(rects), 4, f"expected 4 cards at {width}px")
                     self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 0)
 
-                    # All 4 cards must have identical width
+                    # All 4 cards must have identical width and zero footer overflow
+                    for r in rects:
+                        self.assertLessEqual(r["footOverflow"], 0, f"footer overflow at {width}px: {r}")
                     for r in rects[1:]:
                         self.assertAlmostEqual(r["width"], rects[0]["width"], delta=1.5, msg=f"unequal widths at {width}px: {rects}")
 
@@ -401,21 +416,21 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     )
                     self.assertAlmostEqual(grid_box["gw"], grid_box["innerW"], delta=2.0, msg=f"grid not full width at {width}px: {grid_box}")
 
-                    if width >= 760:
+                    if width >= 1100:
                         for i in range(1, 4):
                             self.assertAlmostEqual(rects[0]["top"], rects[i]["top"], delta=2.0, msg=f"card {i} not in single row at {width}px")
                             self.assertGreater(rects[i]["left"], rects[i - 1]["right"] - 1, f"cards overlap at {width}px")
                         self.assertAlmostEqual(rects[0]["left"], grid_box["gl"], delta=2.0)
                         self.assertAlmostEqual(rects[3]["right"], grid_box["gr"], delta=2.0)
                     else:
-                        # 390px: 2x2 grid
-                        self.assertAlmostEqual(rects[0]["top"], rects[1]["top"], delta=2.0)
-                        self.assertAlmostEqual(rects[2]["top"], rects[3]["top"], delta=2.0)
-                        self.assertGreater(rects[2]["top"], rects[0]["bottom"] - 1)
-                        self.assertGreater(rects[1]["left"], rects[0]["right"] - 1)
-                        self.assertGreater(rects[3]["left"], rects[2]["right"] - 1)
+                        # <=1099px (1025, 760, 390): 2x2 grid
+                        self.assertAlmostEqual(rects[0]["top"], rects[1]["top"], delta=2.0, msg=f"row 1 broken at {width}px")
+                        self.assertAlmostEqual(rects[2]["top"], rects[3]["top"], delta=2.0, msg=f"row 2 broken at {width}px")
+                        self.assertGreater(rects[2]["top"], rects[0]["bottom"] - 1, f"rows overlap at {width}px")
+                        self.assertGreater(rects[1]["left"], rects[0]["right"] - 1, f"row 1 overlap at {width}px")
+                        self.assertGreater(rects[3]["left"], rects[2]["right"] - 1, f"row 2 overlap at {width}px")
 
-                    # All 4 cards preserve 9:16 ratio, 2-line clamp, and '유튜브 ↗' link
+                    # All 4 cards preserve 9:16 ratio, 2-line clamp with keep-all, and '유튜브 ↗' link
                     media_ratio = page.eval_on_selector(
                         "#tubeGrid .tube-media",
                         "el => { const r = el.getBoundingClientRect(); return r.width / r.height; }",
@@ -424,9 +439,9 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
 
                     clamp_style = page.eval_on_selector(
                         "#tubeGrid .tube-card-title",
-                        "el => { const s = getComputedStyle(el); return {ov: s.overflow, lc: s.webkitLineClamp}; }",
+                        "el => { const s = getComputedStyle(el); return {ov: s.overflow, lc: s.webkitLineClamp, wb: s.wordBreak}; }",
                     )
-                    self.assertEqual(clamp_style, {"ov": "hidden", "lc": "2"})
+                    self.assertEqual(clamp_style, {"ov": "hidden", "lc": "2", "wb": "keep-all"})
                     self.assertEqual(page.locator("#tubeGrid .tube-card-ext").all_text_contents(), ["유튜브 ↗"] * 4)
 
                     self.assertEqual(
@@ -441,6 +456,16 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     self.assertEqual(insta.text_content(), "뉴스카드는 인스타그램에서 →")
 
                     if width == 1280:
+                        # Play button must be compact (<=20px) and positioned in bottom-right corner (not covering center text)
+                        play_geom = page.eval_on_selector(
+                            "#tubeGrid .tube-stage",
+                            "el => { const sr = el.getBoundingClientRect(); const pr = el.querySelector('.tube-play').getBoundingClientRect(); return {w: pr.width, h: pr.height, cx: (pr.left + pr.right) / 2 - sr.left, cy: (pr.top + pr.bottom) / 2 - sr.top, sw: sr.width, sh: sr.height}; }",
+                        )
+                        self.assertLessEqual(play_geom["w"], 20.5)
+                        self.assertLessEqual(play_geom["h"], 20.5)
+                        self.assertGreater(play_geom["cx"], play_geom["sw"] * 0.65)
+                        self.assertGreater(play_geom["cy"], play_geom["sh"] * 0.75)
+
                         heights = page.evaluate(
                             """() => {
                                 const cg = document.querySelector('.cover-grid');
@@ -468,6 +493,89 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                         self.assertTrue(src.startswith(f"https://www.youtube-nocookie.com/embed/{first_id}"), src)
                 finally:
                     ctx.close()
+
+    def test_thumbnail_404_fallback_placeholder_and_embed_preserved(self):
+        vids = [
+            {
+                "id": "Dead404Vid1",
+                "title": "썸네일 404 방어 검증 쇼츠 #Shorts",
+                "published": "2026-12-18T00:23:57+00:00",
+                "url": "https://www.youtube.com/shorts/Dead404Vid1",
+            },
+            {
+                "id": "HqOnlyVid02",
+                "title": "oardefault만 404이고 hqdefault는 정상인 쇼츠 #Shorts",
+                "published": "2026-12-17T23:06:49+00:00",
+                "url": "https://www.youtube.com/shorts/HqOnlyVid02",
+            },
+            {
+                "id": "NormalVid03",
+                "title": "정상 썸네일 쇼츠 3 #Shorts",
+                "published": "2026-12-17T00:19:08+00:00",
+                "url": "https://www.youtube.com/shorts/NormalVid03",
+            },
+            {
+                "id": "NormalVid04",
+                "title": "정상 썸네일 쇼츠 4 #Shorts",
+                "published": "2026-12-16T23:02:40+00:00",
+                "url": "https://www.youtube.com/shorts/NormalVid04",
+            },
+        ]
+        sample = self._make_dataset(vids)
+        requested_urls: list[str] = []
+
+        def ytimg_handler(route, url):
+            requested_urls.append(url)
+            if "/Dead404Vid1/" in url:
+                route.fulfill(status=404, content_type="text/plain", body="not found")
+            elif "/HqOnlyVid02/oardefault.jpg" in url:
+                route.fulfill(status=404, content_type="text/plain", body="not found")
+            else:
+                route.fulfill(status=200, content_type="image/png", body=VALID_THUMB_PNG)
+
+        def mutate(root: Path):
+            (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+
+        with _served_site_copy(mutate) as (base_url, _):
+            ctx, page, console_errs, page_errs = self._open_page(
+                base_url, "/", width=1280, ytimg_handler=ytimg_handler
+            )
+            try:
+                page.wait_for_timeout(300)
+                self.assertEqual(page_errs, [])
+                # Card 0 (Dead404Vid1): tried oardefault then hqdefault (exact 2 attempts, no loop), then dark placeholder
+                dead_reqs = [u for u in requested_urls if "/Dead404Vid1/" in u]
+                self.assertEqual(
+                    dead_reqs,
+                    [
+                        "https://i.ytimg.com/vi/Dead404Vid1/oardefault.jpg",
+                        "https://i.ytimg.com/vi/Dead404Vid1/hqdefault.jpg",
+                    ],
+                )
+                first_card = page.locator("#tubeGrid .tube-card").first
+                self.assertEqual(first_card.locator(".tube-stage.is-fallback").count(), 1)
+                self.assertEqual(first_card.locator("img.tube-thumb").count(), 0)
+                self.assertEqual(first_card.locator(".tube-fallback-mark").text_content(), "MOO:TUBE")
+                self.assertEqual(first_card.locator(".tube-play").count(), 1)
+                self.assertIn("썸네일 404 방어 검증 쇼츠", first_card.locator(".tube-card-title").text_content())
+
+                # Card 1 (HqOnlyVid02): fell back to hqdefault.jpg cleanly without placeholder
+                second_card = page.locator("#tubeGrid .tube-card").nth(1)
+                self.assertEqual(second_card.locator(".tube-stage.is-fallback").count(), 0)
+                self.assertTrue(second_card.locator("img.tube-thumb").get_attribute("src").endswith("/hqdefault.jpg"))
+
+                # Cards 2-3 (normal): intact oardefault.jpg
+                self.assertEqual(page.locator("#tubeGrid .tube-stage.is-fallback").count(), 1)
+
+                # Clicking fallback card still mounts youtube-nocookie iframe
+                self.assertEqual(page.locator("iframe").count(), 0)
+                first_card.locator(".tube-stage").click()
+                page.wait_for_timeout(300)
+                self.assertEqual(page.locator("iframe").count(), 1)
+                src = first_card.locator("iframe").get_attribute("src")
+                self.assertTrue(src.startswith("https://www.youtube-nocookie.com/embed/Dead404Vid1"), src)
+            finally:
+                ctx.close()
 
     def test_video_counts_0_2_4_6_and_dedup_and_new_badge_rules(self):
         today_kst = dt.datetime.now(uy.KST).strftime("%Y-%m-%d")
@@ -579,6 +687,12 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
         def mutate(root: Path):
             (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
 
+        manifest = json.loads((ROOT / "data" / "archive" / "issues_manifest.json").read_text(encoding="utf-8"))
+        latest_issue_date = manifest[-1]["issue_date"]  # e.g. "2026-12-19"
+        latest_y, latest_m, latest_d = [int(x) for x in latest_issue_date.split("-")]
+        latest_md = f"{latest_m:02d}.{latest_d:02d}"
+        latest_ko = f"{latest_y}년 {latest_m}월 {latest_d}일"
+
         with _served_site_copy(mutate) as (base_url, _):
             ctx, page, console_errs, page_errs = self._open_page(
                 base_url, "/", width=1280, timezone_id="UTC", init_script=fixed_clock_js
@@ -586,11 +700,11 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
-                # 2026-12-16 edition must render as "12.16" even in UTC browser
-                self.assertIn("12.16", page.locator("#csFlagR").text_content())
-                self.assertIn("12.16", page.locator("#mastMetaRow .status-badge").text_content())
-                self.assertIn("2026년 12월 16일", page.locator("#mastMetaRow .mm-date").text_content())
-                self.assertEqual(page.locator("#dailyRecent li .date").first.text_content(), "12.16")
+                # Latest edition date must render in Asia/Seoul even in UTC browser (no -1 day shift)
+                self.assertIn(latest_md, page.locator("#csFlagR").text_content())
+                self.assertIn(latest_md, page.locator("#mastMetaRow .status-badge").text_content())
+                self.assertIn(latest_ko, page.locator("#mastMetaRow .mm-date").text_content())
+                self.assertEqual(page.locator("#dailyRecent li .date").first.text_content(), latest_md)
                 # Shorts card date & NEW badge follow Asia/Seoul (12.16 == today KST)
                 self.assertEqual(page.locator("#tubeGrid .tube-card-date").all_text_contents(), ["12.16", "12.15"])
                 self.assertEqual(page.locator("#tubeGrid .tube-badge").all_text_contents(), ["NEW"])
@@ -610,6 +724,32 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 self.assertEqual(cal_page.locator("#bcDays .bcd-today .bcd-n").text_content(), "16")
             finally:
                 cal_ctx.close()
+
+            # /markets.html dates (fmtMD in .tc-period-flow & #termRangeDates) must match identically between UTC and Asia/Seoul
+            mkt_kst_ctx, mkt_kst_page, mk_c, mk_e = self._open_page(
+                base_url, "/markets.html", width=1280, timezone_id="Asia/Seoul", init_script=fixed_clock_js
+            )
+            try:
+                self.assertEqual(mk_e, [])
+                self.assertEqual(mk_c, [])
+                kst_range = mkt_kst_page.locator("#termRangeDates").text_content()
+                kst_flows = mkt_kst_page.locator(".tc-period-flow").all_text_contents()
+            finally:
+                mkt_kst_ctx.close()
+
+            mkt_utc_ctx, mkt_utc_page, mu_c, mu_e = self._open_page(
+                base_url, "/markets.html", width=1280, timezone_id="UTC", init_script=fixed_clock_js
+            )
+            try:
+                self.assertEqual(mu_e, [])
+                self.assertEqual(mu_c, [])
+                utc_range = mkt_utc_page.locator("#termRangeDates").text_content()
+                utc_flows = mkt_utc_page.locator(".tc-period-flow").all_text_contents()
+                self.assertTrue(len(kst_flows) > 0, "expected .tc-period-flow entries on /markets.html")
+                self.assertEqual(utc_range, kst_range)
+                self.assertEqual(utc_flows, kst_flows)
+            finally:
+                mkt_utc_ctx.close()
 
     def test_missing_corrupt_and_empty_history_fallbacks(self):
         cases = [
@@ -638,6 +778,8 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
 
     def test_summary_only_and_date_heading_and_archive_play_links(self):
         yesterday_kst = (dt.datetime.now(uy.KST) - dt.timedelta(days=1)).strftime("%Y-%m-%d")
+        manifest = json.loads((ROOT / "data" / "archive" / "issues_manifest.json").read_text(encoding="utf-8"))
+        recent_issue_date = manifest[-1]["issue_date"]
         sample = {
             "channel_id": "UCPq0u3k3-RVftkwA-UaE-Aw",
             "channel_url": "https://www.youtube.com/@mooconomy",
@@ -651,11 +793,11 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 "ai": None,
             },
             "history": {
-                "2026-12-12": {
+                recent_issue_date: {
                     "summary": {
                         "id": "ZnC57dPjf9U",
-                        "title": "[요약] 12월 12일 발행판 쇼츠",
-                        "published": "2026-12-12T09:05:00+09:00",
+                        "title": f"[요약] {recent_issue_date} 발행판 쇼츠",
+                        "published": f"{yesterday_kst}T09:05:00+09:00",
                         "url": "https://www.youtube.com/shorts/ZnC57dPjf9U",
                     },
                     "ai": None,

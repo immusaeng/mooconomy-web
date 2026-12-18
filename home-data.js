@@ -358,14 +358,37 @@
     if (cards.length < 4) html += tubeChannelCardHTML(ch, true);
     grid.innerHTML = html;
     grid.querySelectorAll('.tube-thumb').forEach(function (img) {
-      var fb = function () {
-        if (img.dataset.fbDone) return;
-        img.dataset.fbDone = '1';
+      var toPlaceholder = function () {
+        img.dataset.fbState = 'done';
+        img.removeEventListener('error', onFail);
+        img.removeEventListener('load', onLoad);
+        var stage = img.closest ? img.closest('.tube-stage') : img.parentElement;
+        if (stage) {
+          stage.classList.add('is-fallback');
+          if (!stage.querySelector('.tube-fallback-mark')) {
+            var mark = document.createElement('span');
+            mark.className = 'tube-fallback-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.innerHTML = 'MOO<span class="colon">:</span>TUBE';
+            stage.insertBefore(mark, stage.firstChild);
+          }
+        }
+        img.remove();
+      };
+      var onFail = function () {
+        if (img.dataset.fbState === 'done') return;
+        if (img.dataset.fbState === 'hq') { toPlaceholder(); return; }
+        img.dataset.fbState = 'hq';
         var id = img.getAttribute('data-yt-id') || '';
         if (YT_ID_RE.test(id)) img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+        else toPlaceholder();
       };
-      img.addEventListener('error', fb);
-      img.addEventListener('load', function () { if (img.naturalWidth > 0 && img.naturalWidth <= 120) fb(); });
+      var onLoad = function () {
+        if (img.naturalWidth > 0 && img.naturalWidth <= 120) onFail();
+      };
+      img.addEventListener('error', onFail);
+      img.addEventListener('load', onLoad);
+      if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) onFail();
     });
     if (!grid.dataset.wired) {
       grid.dataset.wired = '1';
