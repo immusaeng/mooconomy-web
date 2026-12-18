@@ -328,6 +328,84 @@ class RssParserAndMergeUnitTests(unittest.TestCase):
         self.assertNotIn("2026-11-01", ds2["history"])
         self.assertEqual(ds2["history"]["2026-12-15"]["ai"]["id"], "VidOld00000")
 
+    def test_oembed_check_excludes_404_only_and_keeps_200_5xx_network_errors(self):
+        def fake_fetch(url, timeout):
+            if "DeadVid0404" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            if "SrvErr0503" in url:
+                raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, None)
+            if "NetErr0001" in url:
+                raise urllib.error.URLError("timed out")
+            return '{"title":"ok"}'
+
+        self.assertFalse(uy.check_video_playable("DeadVid0404", fetcher=fake_fetch))
+        self.assertTrue(uy.check_video_playable("OkVid00200", fetcher=fake_fetch))
+        self.assertTrue(uy.check_video_playable("SrvErr0503", fetcher=fake_fetch))
+        self.assertTrue(uy.check_video_playable("NetErr0001", fetcher=fake_fetch))
+
+    def test_oembed_404_excluded_from_latest_but_preserved_in_history(self):
+        entries = [
+            {
+                "id": "DeadSum404",
+                "title": "[요약] 삭제된 최신 쇼츠 #Shorts",
+                "published": "2026-12-18T09:00:00+09:00",
+                "url": "https://www.youtube.com/shorts/DeadSum404",
+            },
+            {
+                "id": "LiveSum200",
+                "title": "[요약] 정상 이전 쇼츠 #Shorts",
+                "published": "2026-12-17T09:00:00+09:00",
+                "url": "https://www.youtube.com/shorts/LiveSum200",
+            },
+            {
+                "id": "NetErrAi01",
+                "title": "[AI] 5xx 오류지만 제외하면 안 되는 쇼츠 #Shorts",
+                "published": "2026-12-18T09:05:00+09:00",
+                "url": "https://www.youtube.com/shorts/NetErrAi01",
+            },
+        ]
+
+        def fake_fetch(url, timeout):
+            if "DeadSum404" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            if "NetErrAi01" in url:
+                raise urllib.error.HTTPError(url, 502, "Bad Gateway", {}, None)
+            return '{"title":"ok"}'
+
+        annotated = uy.annotate_playability(
+            entries,
+            oembed_checker=lambda vid, t: uy.check_video_playable(vid, t, fetcher=fake_fetch),
+        )
+        ds = uy.merge_dataset(None, annotated)
+
+        # 404 video is preserved in history with playable=False
+        self.assertIn("2026-12-18", ds["history"])
+        self.assertEqual(ds["history"]["2026-12-18"]["summary"]["id"], "DeadSum404")
+        self.assertIs(ds["history"]["2026-12-18"]["summary"]["playable"], False)
+        # latest.summary skips 404 video and picks LiveSum200
+        self.assertEqual(ds["latest"]["summary"]["id"], "LiveSum200")
+        self.assertNotIn("playable", ds["latest"]["summary"])
+        # Non-404 (502) video is NOT excluded
+        self.assertEqual(ds["latest"]["ai"]["id"], "NetErrAi01")
+        self.assertNotIn("playable", ds["latest"]["ai"])
+
+        # CLI --rss-file --check-oembed path preserves idempotency (no overwrite when unchanged)
+        with tempfile.TemporaryDirectory() as td:
+            rss_path = Path(td) / "feed.xml"
+            out_path = Path(td) / "youtube.json"
+            rss_path.write_text(SAMPLE_STRUCTURED_XML, encoding="utf-8")
+            checker = lambda vid, t: vid != "SumVid12345"
+            rc1 = uy.main(["--rss-file", str(rss_path), "--output", str(out_path), "--check-oembed"], oembed_checker=checker)
+            self.assertEqual(rc1, 0)
+            written = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertIsNone(written["latest"]["summary"])
+            self.assertIs(written["history"]["2026-12-14"]["summary"]["playable"], False)
+            self.assertEqual(written["latest"]["ai"]["id"], "AiVid678901")
+            with mock.patch.object(uy.os, "replace") as mock_replace:
+                rc2 = uy.main(["--rss-file", str(rss_path), "--output", str(out_path), "--check-oembed"], oembed_checker=checker)
+            self.assertEqual(rc2, 0)
+            mock_replace.assert_not_called()
+
 
 class YoutubeShortsPlaywrightTests(unittest.TestCase):
     @classmethod
@@ -395,7 +473,6 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                     overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     self.assertEqual(overflow, 0, f"horizontal overflow at {width}px")
                     self.assertEqual(page.locator("iframe").count(), 0, f"iframe count on load at {width}px")
-                    self.assertEqual(page.locator("#tubeGrid .tube-stage.is-fallback").count(), 0, f"unexpected fallback at {width}px")
 
                     rects = page.eval_on_selector_all(
                         "#tubeGrid .tube-card",
@@ -494,86 +571,120 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
                 finally:
                     ctx.close()
 
-    def test_thumbnail_404_fallback_placeholder_and_embed_preserved(self):
-        vids = [
+    def test_thumbnail_404_hides_broken_card_and_backfills_next_candidate_and_late_error(self):
+        five_vids = [
             {
-                "id": "Dead404Vid1",
-                "title": "썸네일 404 방어 검증 쇼츠 #Shorts",
-                "published": "2026-12-18T00:23:57+00:00",
-                "url": "https://www.youtube.com/shorts/Dead404Vid1",
-            },
-            {
-                "id": "HqOnlyVid02",
-                "title": "oardefault만 404이고 hqdefault는 정상인 쇼츠 #Shorts",
-                "published": "2026-12-17T23:06:49+00:00",
-                "url": "https://www.youtube.com/shorts/HqOnlyVid02",
-            },
-            {
-                "id": "NormalVid03",
-                "title": "정상 썸네일 쇼츠 3 #Shorts",
-                "published": "2026-12-17T00:19:08+00:00",
-                "url": "https://www.youtube.com/shorts/NormalVid03",
-            },
-            {
-                "id": "NormalVid04",
-                "title": "정상 썸네일 쇼츠 4 #Shorts",
-                "published": "2026-12-16T23:02:40+00:00",
-                "url": "https://www.youtube.com/shorts/NormalVid04",
-            },
+                "id": f"TubeBack00{i}",
+                "title": f"쇼츠 후보 영상 {i} 제목 테스트 #Shorts",
+                "published": f"2026-12-1{8 - i}T09:00:00+09:00",
+                "url": f"https://www.youtube.com/shorts/TubeBack00{i}",
+            }
+            for i in range(5)
         ]
-        sample = self._make_dataset(vids)
-        requested_urls: list[str] = []
 
-        def ytimg_handler(route, url):
-            requested_urls.append(url)
-            if "/Dead404Vid1/" in url:
-                route.fulfill(status=404, content_type="text/plain", body="not found")
-            elif "/HqOnlyVid02/oardefault.jpg" in url:
-                route.fulfill(status=404, content_type="text/plain", body="not found")
-            else:
-                route.fulfill(status=200, content_type="image/png", body=VALID_THUMB_PNG)
+        # 1) 5 videos where #0 returns 404 -> #0 removed from DOM, #4 backfilled -> 4 clean equal-width cards in 1 row
+        sample5 = self._make_dataset(five_vids)
+        with _served_site_copy(
+            lambda root: (root / "data" / "youtube.json").write_text(json.dumps(sample5, ensure_ascii=False), encoding="utf-8")
+        ) as (base_url, _):
+            def ytimg_404_first(route, url):
+                if "/TubeBack000/" in url:
+                    route.fulfill(status=404, content_type="text/plain", body="not found")
+                else:
+                    route.fulfill(status=200, content_type="image/png", body=VALID_THUMB_PNG)
 
-        def mutate(root: Path):
-            (root / "data" / "youtube.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
-
-        with _served_site_copy(mutate) as (base_url, _):
-            ctx, page, console_errs, page_errs = self._open_page(
-                base_url, "/", width=1280, ytimg_handler=ytimg_handler
-            )
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280, ytimg_handler=ytimg_404_first)
             try:
                 page.wait_for_timeout(300)
                 self.assertEqual(page_errs, [])
-                # Card 0 (Dead404Vid1): tried oardefault then hqdefault (exact 2 attempts, no loop), then dark placeholder
-                dead_reqs = [u for u in requested_urls if "/Dead404Vid1/" in u]
-                self.assertEqual(
-                    dead_reqs,
-                    [
-                        "https://i.ytimg.com/vi/Dead404Vid1/oardefault.jpg",
-                        "https://i.ytimg.com/vi/Dead404Vid1/hqdefault.jpg",
-                    ],
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 0)
+                ids = page.eval_on_selector_all("#tubeGrid .tube-stage", "els => els.map(e => e.dataset.ytId)")
+                self.assertEqual(ids, ["TubeBack001", "TubeBack002", "TubeBack003", "TubeBack004"])
+                self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 0)
+                # Zero broken images on screen, all 4 equal width in single row
+                img_states = page.eval_on_selector_all(
+                    "#tubeGrid .tube-card",
+                    "els => els.map(e => { const r = e.getBoundingClientRect(); const img = e.querySelector('img.tube-thumb'); return {w: r.width, top: r.top, ok: !!(img && img.complete && img.naturalWidth > 120)}; })",
                 )
-                first_card = page.locator("#tubeGrid .tube-card").first
-                self.assertEqual(first_card.locator(".tube-stage.is-fallback").count(), 1)
-                self.assertEqual(first_card.locator("img.tube-thumb").count(), 0)
-                self.assertEqual(first_card.locator(".tube-fallback-mark").text_content(), "MOO:TUBE")
-                self.assertEqual(first_card.locator(".tube-play").count(), 1)
-                self.assertIn("썸네일 404 방어 검증 쇼츠", first_card.locator(".tube-card-title").text_content())
-
-                # Card 1 (HqOnlyVid02): fell back to hqdefault.jpg cleanly without placeholder
-                second_card = page.locator("#tubeGrid .tube-card").nth(1)
-                self.assertEqual(second_card.locator(".tube-stage.is-fallback").count(), 0)
-                self.assertTrue(second_card.locator("img.tube-thumb").get_attribute("src").endswith("/hqdefault.jpg"))
-
-                # Cards 2-3 (normal): intact oardefault.jpg
-                self.assertEqual(page.locator("#tubeGrid .tube-stage.is-fallback").count(), 1)
-
-                # Clicking fallback card still mounts youtube-nocookie iframe
-                self.assertEqual(page.locator("iframe").count(), 0)
-                first_card.locator(".tube-stage").click()
-                page.wait_for_timeout(300)
+                self.assertEqual(len(img_states), 4)
+                for st in img_states:
+                    self.assertTrue(st["ok"], f"broken image remained: {st}")
+                    self.assertAlmostEqual(st["w"], img_states[0]["w"], delta=1.5)
+                    self.assertAlmostEqual(st["top"], img_states[0]["top"], delta=2.0)
+                # Clicking a surviving card still mounts youtube-nocookie iframe
+                page.locator("#tubeGrid .tube-stage").first.click()
+                page.wait_for_timeout(250)
                 self.assertEqual(page.locator("iframe").count(), 1)
-                src = first_card.locator("iframe").get_attribute("src")
-                self.assertTrue(src.startswith("https://www.youtube-nocookie.com/embed/Dead404Vid1"), src)
+                self.assertTrue(
+                    page.locator("#tubeGrid iframe").first.get_attribute("src").startswith(
+                        "https://www.youtube-nocookie.com/embed/TubeBack001"
+                    )
+                )
+            finally:
+                ctx.close()
+
+        # 2) 4 videos where #0 returns 404 (no 5th candidate) -> 3 cards + 1 channel card, 0 broken cards
+        sample4 = self._make_dataset(five_vids[:4])
+        with _served_site_copy(
+            lambda root: (root / "data" / "youtube.json").write_text(json.dumps(sample4, ensure_ascii=False), encoding="utf-8")
+        ) as (base_url, _):
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280, ytimg_handler=ytimg_404_first)
+            try:
+                page.wait_for_timeout(300)
+                self.assertEqual(page_errs, [])
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 0)
+                ids = page.eval_on_selector_all("#tubeGrid .tube-stage", "els => els.map(e => e.dataset.ytId)")
+                self.assertEqual(ids, ["TubeBack001", "TubeBack002", "TubeBack003"])
+                self.assertEqual(page.locator("#tubeGrid .tube-channel-card").count(), 1)
+                self.assertEqual(page.locator("#tubeGrid").get_attribute("data-tube-count"), "3")
+            finally:
+                ctx.close()
+
+        # 3) Late error after initial render -> removes failed card and backfills #4 cleanly
+        with _served_site_copy(
+            lambda root: (root / "data" / "youtube.json").write_text(json.dumps(sample5, ensure_ascii=False), encoding="utf-8")
+        ) as (base_url, _):
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280)
+            try:
+                self.assertEqual(page_errs, [])
+                self.assertEqual(console_errs, [])
+                self.assertEqual(
+                    page.eval_on_selector_all("#tubeGrid .tube-stage", "els => els.map(e => e.dataset.ytId)"),
+                    ["TubeBack000", "TubeBack001", "TubeBack002", "TubeBack003"],
+                )
+                # Fire late error on card #1 after render
+                page.evaluate("document.querySelectorAll('#tubeGrid img.tube-thumb')[1].dispatchEvent(new Event('error'))")
+                page.wait_for_timeout(250)
+                self.assertEqual(
+                    page.eval_on_selector_all("#tubeGrid .tube-stage", "els => els.map(e => e.dataset.ytId)"),
+                    ["TubeBack000", "TubeBack002", "TubeBack003", "TubeBack004"],
+                )
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 0)
+            finally:
+                ctx.close()
+
+        # 4) playable: false in youtube.json is skipped before rendering (0 requests for it, 0 console errors)
+        flagged_vids = [dict(v) for v in five_vids]
+        flagged_vids[0]["playable"] = False
+        sample_flagged = self._make_dataset(flagged_vids)
+        requested_urls: list[str] = []
+
+        def track_ytimg(route, url):
+            requested_urls.append(url)
+            route.fulfill(status=200, content_type="image/png", body=VALID_THUMB_PNG)
+
+        with _served_site_copy(
+            lambda root: (root / "data" / "youtube.json").write_text(json.dumps(sample_flagged, ensure_ascii=False), encoding="utf-8")
+        ) as (base_url, _):
+            ctx, page, console_errs, page_errs = self._open_page(base_url, "/", width=1280, ytimg_handler=track_ytimg)
+            try:
+                self.assertEqual(page_errs, [])
+                self.assertEqual(console_errs, [])
+                self.assertEqual(
+                    page.eval_on_selector_all("#tubeGrid .tube-stage", "els => els.map(e => e.dataset.ytId)"),
+                    ["TubeBack001", "TubeBack002", "TubeBack003", "TubeBack004"],
+                )
+                self.assertFalse(any("TubeBack000" in u for u in requested_urls), f"fetched unplayable video: {requested_urls}")
             finally:
                 ctx.close()
 
@@ -694,19 +805,51 @@ class YoutubeShortsPlaywrightTests(unittest.TestCase):
         latest_ko = f"{latest_y}년 {latest_m}월 {latest_d}일"
 
         with _served_site_copy(mutate) as (base_url, _):
+            # Compare UTC vs Asia/Seoul across home top, shorts, Market Snapshot, and Market Pulse
+            kst_ctx, kst_page, kst_c, kst_e = self._open_page(
+                base_url, "/", width=1280, timezone_id="Asia/Seoul", init_script=fixed_clock_js
+            )
+            try:
+                self.assertEqual(kst_e, [])
+                self.assertEqual(kst_c, [])
+                kst_home_dates = {
+                    "csFlagR": kst_page.locator("#csFlagR").text_content(),
+                    "mastBadge": kst_page.locator("#mastMetaRow .status-badge").text_content(),
+                    "mastDate": kst_page.locator("#mastMetaRow .mm-date").text_content(),
+                    "metricsAsOf": kst_page.locator("#metricsAsOf").text_content(),
+                    "tubeDates": kst_page.locator("#tubeGrid .tube-card-date").all_text_contents(),
+                    "tubeBadge": kst_page.locator("#tubeDateBadge").text_content(),
+                    "pulseDates": kst_page.locator("#pulseGrid .pulse-date").all_text_contents(),
+                    "dailyFirst": kst_page.locator("#dailyRecent li .date").first.text_content(),
+                }
+            finally:
+                kst_ctx.close()
+
             ctx, page, console_errs, page_errs = self._open_page(
                 base_url, "/", width=1280, timezone_id="UTC", init_script=fixed_clock_js
             )
             try:
                 self.assertEqual(page_errs, [])
                 self.assertEqual(console_errs, [])
+                utc_home_dates = {
+                    "csFlagR": page.locator("#csFlagR").text_content(),
+                    "mastBadge": page.locator("#mastMetaRow .status-badge").text_content(),
+                    "mastDate": page.locator("#mastMetaRow .mm-date").text_content(),
+                    "metricsAsOf": page.locator("#metricsAsOf").text_content(),
+                    "tubeDates": page.locator("#tubeGrid .tube-card-date").all_text_contents(),
+                    "tubeBadge": page.locator("#tubeDateBadge").text_content(),
+                    "pulseDates": page.locator("#pulseGrid .pulse-date").all_text_contents(),
+                    "dailyFirst": page.locator("#dailyRecent li .date").first.text_content(),
+                }
+                self.assertEqual(utc_home_dates, kst_home_dates)
                 # Latest edition date must render in Asia/Seoul even in UTC browser (no -1 day shift)
-                self.assertIn(latest_md, page.locator("#csFlagR").text_content())
-                self.assertIn(latest_md, page.locator("#mastMetaRow .status-badge").text_content())
-                self.assertIn(latest_ko, page.locator("#mastMetaRow .mm-date").text_content())
-                self.assertEqual(page.locator("#dailyRecent li .date").first.text_content(), latest_md)
+                self.assertIn(latest_md, utc_home_dates["csFlagR"])
+                self.assertIn(latest_md, utc_home_dates["mastBadge"])
+                self.assertIn(latest_ko, utc_home_dates["mastDate"])
+                self.assertEqual(utc_home_dates["dailyFirst"], latest_md)
+                self.assertTrue(len(utc_home_dates["pulseDates"]) > 0)
                 # Shorts card date & NEW badge follow Asia/Seoul (12.16 == today KST)
-                self.assertEqual(page.locator("#tubeGrid .tube-card-date").all_text_contents(), ["12.16", "12.15"])
+                self.assertEqual(utc_home_dates["tubeDates"], ["12.16", "12.15"])
                 self.assertEqual(page.locator("#tubeGrid .tube-badge").all_text_contents(), ["NEW"])
                 # Home mini calendar marks day 16 as '오늘' (not UTC's day 15)
                 self.assertEqual(page.locator("#calDays .cd-today").get_attribute("data-day"), "16")

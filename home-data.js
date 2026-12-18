@@ -239,6 +239,9 @@
   function isValidYt(it) {
     return !!(it && typeof it === 'object' && YT_ID_RE.test(String(it.id || '')) && typeof it.title === 'string' && it.title.trim());
   }
+  function isPlayableYt(it) {
+    return isValidYt(it) && it.playable !== false;
+  }
   function ytUrl(it) {
     return (it && typeof it.url === 'string' && YT_URL_RE.test(it.url)) ? it.url : 'https://www.youtube.com/shorts/' + it.id;
   }
@@ -250,11 +253,11 @@
     var p = it && it.published ? kstParts(it.published) : null;
     return p ? p.ymd : '';
   }
-  function pickTubeCards(yt) {
+  function pickTubePool(yt) {
     if (!yt || typeof yt !== 'object') return [];
     var pool = [];
     var push = function (slot, it, prio) {
-      if (!isValidYt(it)) return;
+      if (!isPlayableYt(it)) return;
       pool.push({ slot: slot, item: it, ts: Date.parse(it.published || '') || 0, prio: prio });
     };
     var latest = yt.latest && typeof yt.latest === 'object' ? yt.latest : null;
@@ -277,7 +280,7 @@
       return (b.ts - a.ts) || (b.prio - a.prio) || (a.item.id < b.item.id ? 1 : a.item.id > b.item.id ? -1 : 0);
     });
     var seen = {}, out = [];
-    for (var i = 0; i < pool.length && out.length < 4; i++) {
+    for (var i = 0; i < pool.length; i++) {
       var id = pool[i].item.id;
       if (seen[id]) continue;
       seen[id] = 1;
@@ -289,18 +292,16 @@
     var b = yt && yt.history && d ? yt.history[d] : null;
     if (!b || typeof b !== 'object') return null;
     var list = [b.summary, b.ai].concat(Array.isArray(b.other) ? b.other : []);
-    for (var i = 0; i < list.length; i++) if (isValidYt(list[i])) return list[i];
+    for (var i = 0; i < list.length; i++) if (isPlayableYt(list[i])) return list[i];
     return null;
   }
-  function tubeCardHTML(c, idx, todayKST) {
+  function tubeCardHTML(c) {
     var it = c.item, id = it.id, d = ytDateKST(it);
-    var isNew = idx === 0 && !!d && d === todayKST;
     var title = c.slot === 'summary' ? it.title.replace(/^\s*\[요약\]\s*/, '') : c.slot === 'ai' ? it.title.replace(/^\s*\[AI\]\s*/i, '') : it.title;
     title = title.trim() || it.title.trim();
-    return '<article class="tube-card" data-yt-slot="' + esc(c.slot) + '">' +
+    return '<article class="tube-card" data-yt-slot="' + esc(c.slot) + '" data-yt-date="' + esc(d) + '">' +
       '<div class="tube-media"><button type="button" class="tube-stage" data-yt-id="' + esc(id) + '" data-yt-title="' + esc(it.title) + '" aria-label="' + esc(it.title) + ' 재생">' +
         '<img class="tube-thumb" src="https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/oardefault.jpg" data-yt-id="' + esc(id) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
-        (isNew ? '<span class="tube-badge">NEW</span>' : '') +
         '<span class="tube-play" aria-hidden="true"><svg class="tube-play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg></span>' +
       '</button></div>' +
       '<div class="tube-body"><h3 class="tube-card-title" title="' + esc(it.title) + '">' + esc(title) + '</h3>' +
@@ -340,56 +341,75 @@
     if (!grid) return;
     var ch = ytShortsUrl(yt);
     if ($('tubeMore')) $('tubeMore').href = ch;
-    var cards = pickTubeCards(yt);
+    var pool = pickTubePool(yt);
     var todayKST = kstParts(new Date()).ymd;
-    var newest = cards.length ? ytDateKST(cards[0].item) : '';
-    if ($('tubeTitle')) $('tubeTitle').textContent = (!cards.length || (newest && newest === todayKST)) ? '오늘의 쇼츠' : '최신 쇼츠';
-    if ($('tubeDateBadge')) $('tubeDateBadge').textContent = newest ? fmtMD(newest) + ' 기준' : '';
-    grid.dataset.tubeCount = String(cards.length);
-    if (!cards.length) {
-      grid.classList.add('is-single');
-      var ex = grid.querySelector('.tube-channel-card');
-      if (ex && !grid.querySelector('.tube-card')) { ex.href = ch; return; }
-      grid.innerHTML = tubeChannelCardHTML(ch, false);
-      return;
+    var cursor = 0, failed = {};
+
+    function parseEl(htmlStr) {
+      var wrap = document.createElement('div');
+      wrap.innerHTML = htmlStr;
+      return wrap.firstElementChild;
     }
-    grid.classList.remove('is-single');
-    var html = cards.map(function (c, i) { return tubeCardHTML(c, i, todayKST); }).join('');
-    if (cards.length < 4) html += tubeChannelCardHTML(ch, true);
-    grid.innerHTML = html;
-    grid.querySelectorAll('.tube-thumb').forEach(function (img) {
-      var toPlaceholder = function () {
-        img.dataset.fbState = 'done';
-        img.removeEventListener('error', onFail);
-        img.removeEventListener('load', onLoad);
-        var stage = img.closest ? img.closest('.tube-stage') : img.parentElement;
-        if (stage) {
-          stage.classList.add('is-fallback');
-          if (!stage.querySelector('.tube-fallback-mark')) {
-            var mark = document.createElement('span');
-            mark.className = 'tube-fallback-mark';
-            mark.setAttribute('aria-hidden', 'true');
-            mark.innerHTML = 'MOO<span class="colon">:</span>TUBE';
-            stage.insertBefore(mark, stage.firstChild);
-          }
+    function syncTubeUI() {
+      var cardEls = grid.querySelectorAll('.tube-card');
+      var count = cardEls.length;
+      grid.dataset.tubeCount = String(count);
+      grid.classList.toggle('is-single', count === 0);
+      grid.querySelectorAll('.tube-channel-card').forEach(function (el) { el.remove(); });
+      if (count < 4) grid.appendChild(parseEl(tubeChannelCardHTML(ch, count > 0)));
+      var newest = '';
+      cardEls.forEach(function (el, idx) {
+        var d = el.getAttribute('data-yt-date') || '';
+        if (idx === 0) newest = d;
+        var stage = el.querySelector('.tube-stage');
+        if (!stage) return;
+        var existingBadge = stage.querySelector('.tube-badge');
+        var needNew = idx === 0 && !!d && d === todayKST;
+        if (needNew && !existingBadge) {
+          var b = document.createElement('span');
+          b.className = 'tube-badge';
+          b.textContent = 'NEW';
+          stage.appendChild(b);
+        } else if (!needNew && existingBadge) {
+          existingBadge.remove();
         }
-        img.remove();
+      });
+      if ($('tubeTitle')) $('tubeTitle').textContent = (!count || (newest && newest === todayKST)) ? '오늘의 쇼츠' : '최신 쇼츠';
+      if ($('tubeDateBadge')) $('tubeDateBadge').textContent = newest ? fmtMD(newest) + ' 기준' : '';
+    }
+    function appendCandidate(c) {
+      var cardEl = parseEl(tubeCardHTML(c));
+      var channelEl = grid.querySelector('.tube-channel-card');
+      if (channelEl) grid.insertBefore(cardEl, channelEl);
+      else grid.appendChild(cardEl);
+      var img = cardEl.querySelector('.tube-thumb');
+      if (!img) return;
+      var id = c.item.id;
+      var onBadThumb = function () {
+        if (cardEl.dataset.removed) return;
+        cardEl.dataset.removed = '1';
+        failed[id] = 1;
+        cardEl.remove();
+        fillTubeCards();
+        syncTubeUI();
       };
-      var onFail = function () {
-        if (img.dataset.fbState === 'done') return;
-        if (img.dataset.fbState === 'hq') { toPlaceholder(); return; }
-        img.dataset.fbState = 'hq';
-        var id = img.getAttribute('data-yt-id') || '';
-        if (YT_ID_RE.test(id)) img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
-        else toPlaceholder();
-      };
-      var onLoad = function () {
-        if (img.naturalWidth > 0 && img.naturalWidth <= 120) onFail();
-      };
-      img.addEventListener('error', onFail);
-      img.addEventListener('load', onLoad);
-      if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) onFail();
-    });
+      img.addEventListener('error', onBadThumb);
+      img.addEventListener('load', function () {
+        if (img.naturalWidth > 0 && img.naturalWidth <= 120) onBadThumb();
+      });
+      if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) onBadThumb();
+    }
+    function fillTubeCards() {
+      while (grid.querySelectorAll('.tube-card').length < 4 && cursor < pool.length) {
+        var next = pool[cursor++];
+        if (failed[next.item.id]) continue;
+        appendCandidate(next);
+      }
+    }
+
+    grid.innerHTML = '';
+    fillTubeCards();
+    syncTubeUI();
     if (!grid.dataset.wired) {
       grid.dataset.wired = '1';
       grid.addEventListener('click', function (e) {
