@@ -311,6 +311,15 @@ class WeeklyHtmlSharedShellAndCanonicalPolicyTests(unittest.TestCase):
         self.assertIn('id="weeklyEmptyState"', self.html)
         self.assertIn("아직 발행된 MOO:WEEKLY가 없습니다", self.html)
 
+    def test_home_weekly_card_omits_mooq_verification_copy(self):
+        # 2026-12-19(T-WK-NOQ): 홈 Weekly 카드에서 MOO:Q 검증 문구 제거
+        index_html_path = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..", "index.html"))
+        with open(index_html_path, encoding="utf-8") as f:
+            index_html = f.read()
+        self.assertIn("지표·뉴스·일정을 한 편의 리포트로 재구성합니다.", index_html)
+        self.assertNotIn("지표·뉴스·검증을 한 편의 리포트로 재구성합니다.", index_html)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
