@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T06:43:16+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5290.34,
+      "change": 2.7155,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 759.19,
+      "change": 1.6427,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 25017.28,
+      "change": 0.5187,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7349.16,
+      "change": 0.6551,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1333.6,
+      "change": -8.98,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 5.01,
+      "change": 0.03,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 81.8,
+      "change": 0.68,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 17.0,
+      "change": -2.2427,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5290.34,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 759.19,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 25017.28,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7349.16,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1333.6,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 5.01,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 81.8,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 17.0,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3634.6,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 106.19,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 88.74,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 49799.83,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 60482.35,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3619.74,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.17
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 1.0
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.65
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-23-미국 개인소득·지출(PCE)",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 개인소득·지출(PCE)",
+      "importance": "high"
+    }
+  ],
+  "marketTemperature": {
+    "label": "risk_on",
+    "displayLabel": "위험선호",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "코스피와 코스닥의 강한 반등은 기관의 대규모 순매수와 원/달러 환율 하락이 동시에 나타난 결과다.",
+    "간밤 미국 증시에서 알파벳 등 AI 기술주 강세가 나타나며 위험선호 심리(VIX 하락)를 지지했다.",
+    "미국채 10년물 금리가 PCE 물가 발표 대기와 통화긴축 지속 전망 속에서 5.01%로 올라 금리 경계감이 재부각됐다."
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-21",
+    "source": "calendar_events.json",
+    "createdAt": "2026-12-22T06:43:07.091654+09:00",
+    "events": [
+      {
+        "id": "fred-personal-income-and-outlays-2026-12-23-0373125334e6",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "개인소득 및 소비지출",
+        "ord": null
+      },
+      {
+        "id": "fred-gross-domestic-product-2026-12-23-644f87b1b33a",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 국내총생산(GDP)",
+        "ord": null
+      },
+      {
+        "id": "bok-2026-12-2026-12-24-197896e87142",
+        "date": "2026-12-24",
+        "us_date": null,
+        "at": null,
+        "country": "KR",
+        "importance": "low",
+        "category": "macro",
+        "title": "2026년 12월 소비자동향조사 결과",
+        "ord": null
+      }
+    ],
+    "sourceGeneratedAt": "2026-12-21T20:31:02.548949+00:00"
+  }
+}
