@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T06:43:36+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5173.41,
+      "change": -2.2103,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 744.27,
+      "change": -1.9653,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24745.98,
+      "change": -1.0845,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7318.07,
+      "change": -0.423,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1337.0,
+      "change": 3.4,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 5.01,
+      "change": 0.0,
+      "displayMode": "delta",
+      "direction": "flat",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 84.51,
+      "change": 3.313,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 17.35,
+      "change": 2.0588,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5173.41,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 744.27,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 24745.98,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7318.07,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1337.0,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 5.01,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 84.51,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 17.35,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3613.1,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 106.13,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 91.42,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 49781.23,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 61438.76,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3624.26,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.16
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 1.0
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.57
+    }
+  ],
+  "calendarSnapshot": [
+    {
+      "id": "us-2026-12-23-미국 GDP",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 GDP",
+      "importance": "high"
+    },
+    {
+      "id": "us-2026-12-23-미국 개인소득·지출(PCE)",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 개인소득·지출(PCE)",
+      "importance": "high"
+    }
+  ],
+  "marketTemperature": {
+    "label": "cautious",
+    "displayLabel": "경계",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "중동 무력 충돌 격화로 국제유가가 급등하며 인플레이션 경계감을 자극했다.",
+    "미국채 10년물 금리가 5%를 상회하는 가운데 엔비디아 신용등급 하향과 수출 통제 변수가 기술주 투자 심리를 위축시켰다.",
+    "원/달러 환율 상승과 함께 코스피 시장에서 외국인의 대규모 순매도가 출회되며 지수 하락을 주도했다."
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-21",
+    "source": "calendar_events.json",
+    "createdAt": "2026-12-23T06:43:28.217549+09:00",
+    "events": [
+      {
+        "id": "fred-personal-income-and-outlays-2026-12-23-0373125334e6",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "개인소득 및 소비지출",
+        "ord": null
+      },
+      {
+        "id": "fred-gross-domestic-product-2026-12-23-644f87b1b33a",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 국내총생산(GDP)",
+        "ord": null
+      },
+      {
+        "id": "bok-2026-12-2026-12-24-197896e87142",
+        "date": "2026-12-24",
+        "us_date": null,
+        "at": null,
+        "country": "KR",
+        "importance": "low",
+        "category": "macro",
+        "title": "2026년 12월 소비자동향조사 결과",
+        "ord": null
+      }
+    ],
+    "sourceGeneratedAt": "2026-12-22T20:31:20.063927+00:00"
+  }
+}

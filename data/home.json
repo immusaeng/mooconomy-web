@@ -1,20 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:43:05+09:00",
-  "publishDate": "2026-12-22",
-  "marketDateKr": "2026-12-21",
-  "marketDateUs": "2026-12-21",
+  "generatedAt": "2026-12-23T06:43:26+09:00",
+  "publishDate": "2026-12-23",
+  "marketDateKr": "2026-12-22",
+  "marketDateUs": "2026-12-22",
   "isDelayed": true,
   "status": "ok",
   "marketTemperature": {
-    "label": "risk_on",
-    "displayLabel": "위험선호",
-    "summary": "간밤 미국 증시와 국내 증시가 상승세를 보이고 원화가 강세를 보인 가운데, 외국인의 코스피 순매도가 관찰되며 위험선호 심리가 나타나는 것으로 보입니다.",
+    "label": "cautious",
+    "displayLabel": "경계",
+    "summary": "간밤 미국 증시와 국내 증시가 동반 하락세를 보였으며, 외국인의 대규모 순매도가 관찰되어 경계 심리가 짙어지는 모습입니다.",
     "reasons": [
-      "간밤 미국 증시 평균 +0.54% 상승",
-      "국내 증시 +2.72% 상승",
-      "원/달러 -0.67%(원화 강세)",
-      "외국인 코스피 순매도 4,757억원"
+      "간밤 미국 증시 평균 -0.51% 하락",
+      "국내 증시 -2.21% 하락",
+      "외국인 코스피 순매도 11,294억원"
     ],
     "watchItems": [
       "외국인 수급"
@@ -25,38 +24,38 @@
     {
       "id": "overnight-global",
       "title": "간밤 글로벌 시장",
-      "text": "나스닥과 S&P500, 다우지수가 모두 상승 마감하였으며, 미국채 10년물 금리는 5.01%, VIX는 17.00을 기록했습니다.",
+      "text": "나스닥과 S&P500 등 주요 미국 증시가 하락 마감한 가운데, 미국채 10년물 금리가 5%대를 기록하고 VIX는 17.35를 나타냈습니다.",
       "status": "ok"
     },
     {
       "id": "today-domestic",
       "title": "전일 국내 시장",
-      "text": "전일 국내 증시에서는 코스피와 코스닥이 각각 상승하였고, 원/달러 환율은 하락한 반면 외국인은 코스피 시장에서 순매도를 기록했습니다.",
+      "text": "코스피와 코스닥이 각각 큰 폭으로 하락한 가운데, 외국인이 코스피 시장에서 1조 원 넘게 순매도했고 원/달러 환율은 소폭 상승했습니다.",
       "status": "ok"
     },
     {
       "id": "today-checkpoint",
       "title": "오늘의 체크포인트",
-      "text": "글로벌 시장의 완만한 상승세와 국내 증시의 반등 흐름 속에서도, 지표들은 뚜렷한 추세 확신보다는 수급 변동성을 주시하며 신중한 접근이 필요한 국면임을 시사하는 분위기입니다.",
+      "text": "글로벌 금리 부담과 지정학적 긴장 속에서 국내외 위험자산 회피 심리가 맞물려 뚜렷한 반등보다는 방어적 흐름이 우세한 것으로 보입니다.",
       "status": "ok"
     }
   ],
   "connection": {
     "nodes": [
       {
+        "role": "방향 전환",
+        "label": "코스피",
+        "detail": "코스피가 전일 상승 흐름에서 2026-12-22 기준 하락으로 전환됐습니다(5,173.41)."
+      },
+      {
         "role": "새 동인",
         "label": "동인 변화",
-        "detail": "새로 등장한 동인이 관측됩니다: 간밤 미국 증시에서 알파벳 등 AI 기술주 강세가 나타나며 위험선호 심리(VIX 하락)를 지지했다."
+        "detail": "새로 등장한 동인이 관측됩니다: 미국채 10년물 금리가 5%를 상회하는 가운데 엔비디아 신용등급 하향과 수출 통제 변수가 기술주 투자 심리를 위축시켰다."
       },
       {
         "role": "변화폭 1위",
         "label": "원/달러",
-        "detail": "오늘 변화 폭이 가장 큰 지표는 원/달러입니다(-8.98원)."
-      },
-      {
-        "role": "연속 흐름",
-        "label": "코스피",
-        "detail": "코스피는 3거래일 연속 상승 흐름입니다."
+        "detail": "오늘 변화 폭이 가장 큰 지표는 원/달러입니다(+3.40원)."
       }
     ],
     "topologyId": "DELTA_MODEL_V1",
@@ -69,49 +68,65 @@
       {
         "id": "foreign",
         "label": "외국인 수급",
-        "value": -4757,
-        "displayValue": "-4,757억원",
+        "value": -11294,
+        "displayValue": "-11,294억원",
         "direction": "down",
         "status": "ok"
       },
       {
         "id": "institution",
         "label": "기관 수급",
-        "value": 13015,
-        "displayValue": "+13,015억원",
+        "value": 61,
+        "displayValue": "+61억원",
         "direction": "up",
         "status": "ok"
       },
       {
         "id": "individual",
         "label": "개인 수급",
-        "value": -8689,
-        "displayValue": "-8,689억원",
-        "direction": "down",
+        "value": 10009,
+        "displayValue": "+10,009억원",
+        "direction": "up",
         "status": "ok"
       },
       {
         "id": "usdkrw",
         "label": "원/달러",
-        "value": 1333.6,
-        "displayValue": "1,333.6원",
-        "direction": "down",
+        "value": 1337.0,
+        "displayValue": "1,337.0원",
+        "direction": "up",
         "status": "ok"
       },
       {
         "id": "leading-sector",
         "label": "주도 업종",
-        "value": 13.37,
-        "displayValue": "자동차 +13.37%",
+        "value": 3.09,
+        "displayValue": "가구 +3.09%",
         "direction": "up",
         "status": "ok"
       }
     ],
-    "summary": "기관이 대규모 순매수를 보인 반면 외국인과 개인은 순매도를 기록했고, 원/달러 환율은 1,333.6원이며 자동차 업종이 큰 폭의 상승세를 나타냈습니다.",
+    "summary": "외국인이 1조 원 넘게 순매도한 반면 기관은 소폭 순매수했고, 가구 업종이 상대적으로 양호한 흐름을 보였습니다.",
     "status": "ok"
   },
-  "risks": [],
+  "risks": [
+    {
+      "id": "foreign-outflow",
+      "title": "외국인 수급 이탈",
+      "detail": "외국인 투자자가 코스피 시장에서 11,294억 원을 순매도하며 수급 이탈 흐름이 관찰됩니다.",
+      "level": "주의",
+      "status": "ok"
+    }
+  ],
   "calendar": [
+    {
+      "id": "us-2026-12-23-미국 GDP",
+      "time": "2026-12-23",
+      "country": "US",
+      "title": "미국 GDP",
+      "importance": "high",
+      "status": "ok"
+    },
     {
       "id": "us-2026-12-23-미국 개인소득·지출(PCE)",
       "time": "2026-12-23",
@@ -124,143 +139,143 @@
   "news": {
     "items": [
       {
-        "id": "news-머니투데이-한은 \"내년 美 2%대 성장, 금리인상 지속…AI·재정이 변수\"",
-        "category": "news",
-        "source": "머니투데이",
-        "title": "한은 \"내년 美 2%대 성장, 금리인상 지속…AI·재정이 변수\"",
-        "url": "https://www.mt.co.kr/world/2026/12/22/2026122206285360814",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스마켓-알파벳 끌고 메타 밀고…빅테크 주도 산타랠리 기대",
-        "category": "news",
-        "source": "연합뉴스마켓",
-        "title": "알파벳 끌고 메타 밀고…빅테크 주도 산타랠리 기대",
-        "url": "https://www.yna.co.kr/view/AKR20261222011000009",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스마켓-국산 AI반도체 딥엑스와 협업 내세운 삼성전자…'성공사례' 소개",
-        "category": "news",
-        "source": "연합뉴스마켓",
-        "title": "국산 AI반도체 딥엑스와 협업 내세운 삼성전자…'성공사례' 소개",
-        "url": "https://www.yna.co.kr/view/AKR20261221120000017",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-머니투데이-\"엔비디아는 총기상\" 영업총괄 충격 발언…中 수출통제 '방조'했나",
-        "category": "news",
-        "source": "머니투데이",
-        "title": "\"엔비디아는 총기상\" 영업총괄 충격 발언…中 수출통제 '방조'했나",
-        "url": "https://www.mt.co.kr/world/2026/12/22/2026122206104569260",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스-고·저신용자 카드론 금리 올랐는데 중저신용자는 내렸다",
-        "category": "news",
-        "source": "연합뉴스",
-        "title": "고·저신용자 카드론 금리 올랐는데 중저신용자는 내렸다",
-        "url": "https://www.yna.co.kr/view/AKR20261221168100002",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-연합뉴스-올해 제약바이오 기술수출 23조원…건수·규모 작년보다 줄어",
-        "category": "news",
-        "source": "연합뉴스",
-        "title": "올해 제약바이오 기술수출 23조원…건수·규모 작년보다 줄어",
-        "url": "https://www.yna.co.kr/view/AKR20261221119600017",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-파이낸셜뉴스-금융서비스·돼지고기값 하락 등 여파, 11월 생산자물가 전월비 0.4%↓",
-        "category": "news",
-        "source": "파이낸셜뉴스",
-        "title": "금융서비스·돼지고기값 하락 등 여파, 11월 생산자물가 전월비 0.4%↓",
-        "url": "https://www.fnnews.com/news/202612211705456189",
-        "publishedAt": "2026-12-22",
-        "status": "ok"
-      },
-      {
-        "id": "news-매일경제-“하루에 순이익 548억씩 냈습니다”…4대금융 20조 벌어들인 돈줄 어디",
+        "id": "news-매일경제-“로또 1등 됐는데 은행 가기 무섭네요”…이제 온라인 수령도 가능해진다",
         "category": "news",
         "source": "매일경제",
-        "title": "“하루에 순이익 548억씩 냈습니다”…4대금융 20조 벌어들인 돈줄 어디",
-        "url": "https://www.mk.co.kr/news/economy/12239714",
-        "publishedAt": "2026-12-21",
+        "title": "“로또 1등 됐는데 은행 가기 무섭네요”…이제 온라인 수령도 가능해진다",
+        "url": "https://www.mk.co.kr/news/economy/12240850",
+        "publishedAt": "2026-12-23",
         "status": "ok"
       },
       {
-        "id": "news-CNBC-House passes AI export control bills, sending them to Trump amid Nvidi",
+        "id": "news-매일경제-신탁 전문가가 뜯어본 버핏의 유언장 … “한국선 절대 안 되는 게 있네” [버핏의 유언장②]",
         "category": "news",
-        "source": "CNBC",
-        "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
-        "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-        "publishedAt": "2026-12-21",
+        "source": "매일경제",
+        "title": "신탁 전문가가 뜯어본 버핏의 유언장 … “한국선 절대 안 되는 게 있네” [버핏의 유언장②]",
+        "url": "https://www.mk.co.kr/news/economy/12240488",
+        "publishedAt": "2026-12-23",
         "status": "ok"
       },
       {
-        "id": "news-MarketWatch-AST SpaceMobile’s stock just got a huge boost from America’s bi",
+        "id": "news-머니투데이-블룸버그 \"美 반도체 수출 통제 법안, 미중 무역 휴전 무너뜨릴 가능성\"",
+        "category": "news",
+        "source": "머니투데이",
+        "title": "블룸버그 \"美 반도체 수출 통제 법안, 미중 무역 휴전 무너뜨릴 가능성\"",
+        "url": "https://www.mt.co.kr/world/2026/12/23/2026122306134775990",
+        "publishedAt": "2026-12-23",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스-국제유가, 중동 무력충돌 격화에 3%대↑…브렌트유 5일연속 상승",
+        "category": "news",
+        "source": "연합뉴스",
+        "title": "국제유가, 중동 무력충돌 격화에 3%대↑…브렌트유 5일연속 상승",
+        "url": "https://www.yna.co.kr/view/AKR20261223008800072",
+        "publishedAt": "2026-12-23",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스마켓-[코스피·코스닥 전 거래일(22일) 주요공시]",
+        "category": "news",
+        "source": "연합뉴스마켓",
+        "title": "[코스피·코스닥 전 거래일(22일) 주요공시]",
+        "url": "https://www.yna.co.kr/view/AKR20261222177100008",
+        "publishedAt": "2026-12-23",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스마켓-올해 주식부호 100명 가치 18조 늘어…이재용 39조 1위",
+        "category": "news",
+        "source": "연합뉴스마켓",
+        "title": "올해 주식부호 100명 가치 18조 늘어…이재용 39조 1위",
+        "url": "https://www.yna.co.kr/view/AKR20261222168800003",
+        "publishedAt": "2026-12-23",
+        "status": "ok"
+      },
+      {
+        "id": "news-연합뉴스-내년 증시 전망은…증권사들, 코스피 상단 '7,500∼9,000' 제시",
+        "category": "news",
+        "source": "연합뉴스",
+        "title": "내년 증시 전망은…증권사들, 코스피 상단 '7,500∼9,000' 제시",
+        "url": "https://www.yna.co.kr/view/AKR20261222137600008",
+        "publishedAt": "2026-12-23",
+        "status": "ok"
+      },
+      {
+        "id": "news-한국경제-\"1300만원짜리 반지 사려다 포기\"…주가 급락에 달라진 연말",
+        "category": "news",
+        "source": "한국경제",
+        "title": "\"1300만원짜리 반지 사려다 포기\"…주가 급락에 달라진 연말",
+        "url": "https://www.hankyung.com/article/202612225533i",
+        "publishedAt": "2026-12-23",
+        "status": "ok"
+      },
+      {
+        "id": "news-MarketWatch-What happens if Jensen Huang gets ‘hit by a bus’? Nvidia now ha",
         "category": "news",
         "source": "MarketWatch",
-        "title": "AST SpaceMobile’s stock just got a huge boost from America’s biggest wireless carriers",
-        "url": "https://www.marketwatch.com/story/ast-spacemobiles-stock-just-got-a-huge-boost-from-americas-biggest-wireless-carriers-84d64701?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-21",
+        "title": "What happens if Jensen Huang gets ‘hit by a bus’? Nvidia now has a partial answer on succession.",
+        "url": "https://www.marketwatch.com/story/what-happens-if-jensen-huang-gets-hit-by-a-bus-nvidia-now-has-a-partial-answer-on-succession-0938d70b?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-22",
         "status": "ok"
       },
       {
-        "id": "news-MarketWatch-Alphabet’s stock gets a much-needed jolt from rapid-fire AI lau",
+        "id": "news-CNBC-Nvidia credit rating cut by S&P on potential export violations and lac",
+        "category": "news",
+        "source": "CNBC",
+        "title": "Nvidia credit rating cut by S&P on potential export violations and lack of executive oversight",
+        "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+        "publishedAt": "2026-12-22",
+        "status": "ok"
+      },
+      {
+        "id": "news-CNBC-10-year yield remains above 5% as investors look ahead to a key inflat",
+        "category": "news",
+        "source": "CNBC",
+        "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+        "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+        "publishedAt": "2026-12-22",
+        "status": "ok"
+      },
+      {
+        "id": "news-Investing-Analysis-Megadeals to drive global M&A surge into 2027, bankers s",
+        "category": "news",
+        "source": "Investing",
+        "title": "Analysis-Megadeals to drive global M&A surge into 2027, bankers say",
+        "url": "https://www.investing.com/news/economy-news/analysismegadeals-to-drive-global-ma-surge-into-2027-bankers-say-5099494",
+        "publishedAt": "2026-12-22",
+        "status": "ok"
+      },
+      {
+        "id": "news-Investing-IMF approves $1.6 billion for Ukraine as Russian attacks strain e",
+        "category": "news",
+        "source": "Investing",
+        "title": "IMF approves $1.6 billion for Ukraine as Russian attacks strain economy",
+        "url": "https://www.investing.com/news/economy-news/imf-approves-16-billion-for-ukraine-as-russian-attacks-strain-economy-5100875",
+        "publishedAt": "2026-12-22",
+        "status": "ok"
+      },
+      {
+        "id": "news-MarketWatch-‘This keeps me awake at night’: Could rogue AI agents empty my ",
         "category": "news",
         "source": "MarketWatch",
-        "title": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches",
-        "url": "https://www.marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories",
-        "publishedAt": "2026-12-21",
+        "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+        "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+        "publishedAt": "2026-12-22",
         "status": "ok"
       },
       {
-        "id": "news-CNBC-Congress passes bill to ban prediction market event contracts on terro",
+        "id": "news-CNBC-This Nvidia ETF is up about 40% in the quarter. Think twice before you",
         "category": "news",
         "source": "CNBC",
-        "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
-        "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-        "publishedAt": "2026-12-21",
-        "status": "ok"
-      },
-      {
-        "id": "news-CNBC-10-year Treasury yield retakes 5%. Here’s why it’s rising before the h",
-        "category": "news",
-        "source": "CNBC",
-        "title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
-        "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
-        "publishedAt": "2026-12-21",
-        "status": "ok"
-      },
-      {
-        "id": "news-Investing-Fate of Fed’s rate-projection chart uncertain as Warsh retools pu",
-        "category": "news",
-        "source": "Investing",
-        "title": "Fate of Fed’s rate-projection chart uncertain as Warsh retools public communications",
-        "url": "https://www.investing.com/news/economy-news/fate-of-feds-rateprojection-chart-uncertain-as-warsh-retools-public-communications-5097795",
-        "publishedAt": "2026-12-21",
-        "status": "ok"
-      },
-      {
-        "id": "news-Investing-Dollar dips as improving risk appetite lifts stocks",
-        "category": "news",
-        "source": "Investing",
-        "title": "Dollar dips as improving risk appetite lifts stocks",
-        "url": "https://www.investing.com/news/economy-news/dollar-off-highs-but-supported-as-traders-prepare-to-stand-down-for-holidays-5097373",
-        "publishedAt": "2026-12-21",
+        "title": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
+        "url": "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html",
+        "publishedAt": "2026-12-22",
         "status": "ok"
       }
     ],
     "clusters": [],
-    "summary": "알파벳과 메타를 중심으로 한 빅테크의 산타랠리 기대감이 전해지며 시장의 주목을 받고 있습니다.",
+    "summary": "중동 무력 충돌에 따른 국제유가 상승과 미국의 반도체 수출 통제 법안 우려가 시장의 주요 변수로 주목받는 모습입니다.",
     "status": "ok"
   },
   "latestBriefing": null,
@@ -268,82 +283,14 @@
     {
       "id": "kospi",
       "name": "코스피",
-      "value": 5290.34,
-      "displayValue": "5,290.34",
-      "change": 2.7155,
+      "value": 5173.41,
+      "displayValue": "5,173.41",
+      "change": -2.2103,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-21",
-      "source": "KRX",
-      "sourceUrl": "",
-      "frequency": "daily",
-      "isDelayed": true,
-      "status": "ok",
-      "insight": "전일 대비 큰 폭 상승"
-    },
-    {
-      "id": "kosdaq",
-      "name": "코스닥",
-      "value": 759.19,
-      "displayValue": "759.19",
-      "change": 1.6427,
-      "changeUnit": "%",
-      "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-21",
-      "source": "KRX",
-      "sourceUrl": "",
-      "frequency": "daily",
-      "isDelayed": true,
-      "status": "ok",
-      "insight": "전일 대비 큰 폭 상승"
-    },
-    {
-      "id": "nasdaq",
-      "name": "나스닥",
-      "value": 25017.28,
-      "displayValue": "25,017.28",
-      "change": 0.5187,
-      "changeUnit": "%",
-      "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-21",
-      "source": "FinanceDataReader",
-      "sourceUrl": "",
-      "frequency": "daily",
-      "isDelayed": true,
-      "status": "ok",
-      "insight": "전일 대비 상승"
-    },
-    {
-      "id": "sp500",
-      "name": "S&P500",
-      "value": 7349.16,
-      "displayValue": "7,349.16",
-      "change": 0.6551,
-      "changeUnit": "%",
-      "displayMode": "pct",
-      "direction": "up",
-      "asOf": "2026-12-21",
-      "source": "FinanceDataReader",
-      "sourceUrl": "",
-      "frequency": "daily",
-      "isDelayed": true,
-      "status": "ok",
-      "insight": "전일 대비 상승"
-    },
-    {
-      "id": "usdkrw",
-      "name": "원/달러",
-      "value": 1333.6,
-      "displayValue": "1,333.6",
-      "change": -8.98,
-      "changeUnit": "원",
-      "displayMode": "delta",
       "direction": "down",
-      "asOf": "2026-12-21",
-      "source": "FinanceDataReader",
+      "asOf": "2026-12-22",
+      "source": "KRX",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
@@ -351,15 +298,83 @@
       "insight": "전일 대비 큰 폭 하락"
     },
     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "value": 744.27,
+      "displayValue": "744.27",
+      "change": -1.9653,
+      "changeUnit": "%",
+      "displayMode": "pct",
+      "direction": "down",
+      "asOf": "2026-12-22",
+      "source": "KRX",
+      "sourceUrl": "",
+      "frequency": "daily",
+      "isDelayed": true,
+      "status": "ok",
+      "insight": "전일 대비 큰 폭 하락"
+    },
+    {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "value": 24745.98,
+      "displayValue": "24,745.98",
+      "change": -1.0845,
+      "changeUnit": "%",
+      "displayMode": "pct",
+      "direction": "down",
+      "asOf": "2026-12-22",
+      "source": "FinanceDataReader",
+      "sourceUrl": "",
+      "frequency": "daily",
+      "isDelayed": true,
+      "status": "ok",
+      "insight": "전일 대비 하락"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P500",
+      "value": 7318.07,
+      "displayValue": "7,318.07",
+      "change": -0.423,
+      "changeUnit": "%",
+      "displayMode": "pct",
+      "direction": "down",
+      "asOf": "2026-12-22",
+      "source": "FinanceDataReader",
+      "sourceUrl": "",
+      "frequency": "daily",
+      "isDelayed": true,
+      "status": "ok",
+      "insight": "전일 대비 하락"
+    },
+    {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "value": 1337.0,
+      "displayValue": "1,337.0",
+      "change": 3.4,
+      "changeUnit": "원",
+      "displayMode": "delta",
+      "direction": "up",
+      "asOf": "2026-12-22",
+      "source": "FinanceDataReader",
+      "sourceUrl": "",
+      "frequency": "daily",
+      "isDelayed": true,
+      "status": "ok",
+      "insight": "전일 대비 큰 폭 상승"
+    },
+    {
       "id": "us10y",
       "name": "미국채10년",
       "value": 5.01,
       "displayValue": "5.01%",
-      "change": 0.03,
+      "change": 0.0,
       "changeUnit": "%p",
       "displayMode": "delta",
-      "direction": "up",
-      "asOf": "2026-12-21",
+      "direction": "flat",
+      "asOf": "2026-12-22",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
@@ -370,36 +385,36 @@
     {
       "id": "wti",
       "name": "WTI",
-      "value": 81.8,
-      "displayValue": "$81.80",
-      "change": 0.68,
+      "value": 84.51,
+      "displayValue": "$84.51",
+      "change": 3.313,
       "changeUnit": "%",
       "displayMode": "pct",
       "direction": "up",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 상승"
+      "insight": "전일 대비 큰 폭 상승"
     },
     {
       "id": "vix",
       "name": "VIX",
-      "value": 17.0,
-      "displayValue": "17.00",
-      "change": -2.2427,
+      "value": 17.35,
+      "displayValue": "17.35",
+      "change": 2.0588,
       "changeUnit": "%",
       "displayMode": "pct",
-      "direction": "down",
-      "asOf": "2026-12-21",
+      "direction": "up",
+      "asOf": "2026-12-22",
       "source": "FinanceDataReader",
       "sourceUrl": "",
       "frequency": "daily",
       "isDelayed": true,
       "status": "ok",
-      "insight": "전일 대비 큰 폭 하락"
+      "insight": "전일 대비 큰 폭 상승"
     }
   ],
   "signals": [
@@ -407,11 +422,11 @@
       "id": "recession",
       "name": "경기침체 경보등",
       "color": "green",
-      "value": 0.17,
-      "valueLabel": "+0.17%p",
+      "value": 0.16,
+      "valueLabel": "+0.16%p",
       "insight": "장단기 금리차가 정상 범위에 있어 침체 신호는 뚜렷하지 않습니다.",
       "sourceLabel": "장단기 금리차 (미국채 10Y-2Y)",
-      "asOf": "2026-12-22"
+      "asOf": "2026-12-23"
     },
     {
       "id": "rate-gap",
@@ -421,17 +436,17 @@
       "valueLabel": "+1.00%p",
       "insight": "한미 금리차가 관리 가능한 수준이라 자본유출 압력은 크지 않습니다.",
       "sourceLabel": "한미 기준금리차 (Fed-한은)",
-      "asOf": "2026-12-22"
+      "asOf": "2026-12-23"
     },
     {
       "id": "liquidity-stress",
       "name": "유동성 스트레스",
       "color": "green",
-      "value": 3.65,
-      "valueLabel": "3.65%p",
+      "value": 3.57,
+      "valueLabel": "3.57%p",
       "insight": "신용시장 스프레드가 평상 수준이라 유동성 경색 신호는 없습니다.",
       "sourceLabel": "하이일드 스프레드 (BAMLH0A0HYM2)",
-      "asOf": "2026-12-22"
+      "asOf": "2026-12-23"
     }
   ],
   "claims": {
