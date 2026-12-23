@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T06:43:47+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5223.44,
+      "change": 0.9671,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 740.53,
+      "change": -0.5025,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 25028.96,
+      "change": null,
+      "displayMode": "pct",
+      "direction": null,
+      "status": "stale"
+    },
+    {
+      "id": "sp500",
+      "value": 7378.44,
+      "change": null,
+      "displayMode": "pct",
+      "direction": null,
+      "status": "stale"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1337.4,
+      "change": 0.4,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 5.03,
+      "change": 0.02,
+      "displayMode": "delta",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 81.22,
+      "change": -3.893,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 15.68,
+      "change": null,
+      "displayMode": "pct",
+      "direction": null,
+      "status": "stale"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5223.44,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 740.53,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 25028.96,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7378.44,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1337.4,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 5.03,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 81.22,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 15.68,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3638.5,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 106.33,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 88.27,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 50106.46,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 61438.76,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3624.26,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.17
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 1.0
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.58
+    }
+  ],
+  "calendarSnapshot": [],
+  "marketTemperature": {
+    "label": "risk_on",
+    "displayLabel": "위험선호",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "미·중 무역협정 6개월 연합 합의 발표",
+    "스페이스X의 대규모 엔비디아 칩 구매 등 AI 수요 확인"
+  ],
+  "krMarketClosed": false,
+  "weeklyEvents": {
+    "weekStart": "2026-12-21",
+    "source": "calendar_events.json",
+    "createdAt": "2026-12-24T06:43:40.338970+09:00",
+    "events": [
+      {
+        "id": "fred-personal-income-and-outlays-2026-12-23-0373125334e6",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "개인소득 및 소비지출",
+        "ord": null
+      },
+      {
+        "id": "fred-gross-domestic-product-2026-12-23-644f87b1b33a",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 국내총생산(GDP)",
+        "ord": null
+      },
+      {
+        "id": "bok-2026-12-2026-12-24-197896e87142",
+        "date": "2026-12-24",
+        "us_date": null,
+        "at": null,
+        "country": "KR",
+        "importance": "low",
+        "category": "macro",
+        "title": "2026년 12월 소비자동향조사 결과",
+        "ord": null
+      }
+    ],
+    "sourceGeneratedAt": "2026-12-23T20:31:01.060647+00:00"
+  }
+}
