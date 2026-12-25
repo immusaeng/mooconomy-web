@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T06:43:52+09:00",
+  "indicators": [
+    {
+      "id": "kospi",
+      "value": 5246.43,
+      "change": 0.44,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "kosdaq",
+      "value": 737.23,
+      "change": -0.45,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "nasdaq",
+      "value": 25187.15,
+      "change": 0.63,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "sp500",
+      "value": 7430.93,
+      "change": 0.71,
+      "displayMode": "pct",
+      "direction": "up",
+      "status": "ok"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1332.79,
+      "change": -0.08,
+      "displayMode": "delta",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "us10y",
+      "value": 5.03,
+      "change": 0.0,
+      "displayMode": "delta",
+      "direction": "flat",
+      "status": "ok"
+    },
+    {
+      "id": "wti",
+      "value": 80.93,
+      "change": -0.44,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    },
+    {
+      "id": "vix",
+      "value": 14.82,
+      "change": -5.48,
+      "displayMode": "pct",
+      "direction": "down",
+      "status": "ok"
+    }
+  ],
+  "auditIndicators": [
+    {
+      "id": "kospi",
+      "value": 5246.43,
+      "displayMode": "pct"
+    },
+    {
+      "id": "kosdaq",
+      "value": 737.23,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nasdaq",
+      "value": 25187.15,
+      "displayMode": "pct"
+    },
+    {
+      "id": "sp500",
+      "value": 7430.93,
+      "displayMode": "pct"
+    },
+    {
+      "id": "usdkrw",
+      "value": 1332.79,
+      "displayMode": "dual"
+    },
+    {
+      "id": "us10y",
+      "value": 5.03,
+      "displayMode": "delta"
+    },
+    {
+      "id": "wti",
+      "value": 80.93,
+      "displayMode": "pct"
+    },
+    {
+      "id": "vix",
+      "value": 14.82,
+      "displayMode": "pct"
+    },
+    {
+      "id": "gold",
+      "value": 3646.7,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dollarindex",
+      "value": 106.06,
+      "displayMode": "pct"
+    },
+    {
+      "id": "brent",
+      "value": 90.8,
+      "displayMode": "pct"
+    },
+    {
+      "id": "dow",
+      "value": 50539.15,
+      "displayMode": "pct"
+    },
+    {
+      "id": "nikkei",
+      "value": 60615.39,
+      "displayMode": "pct"
+    },
+    {
+      "id": "shanghai",
+      "value": 3583.72,
+      "displayMode": "pct"
+    }
+  ],
+  "signals": [
+    {
+      "id": "recession",
+      "color": "green",
+      "value": 0.17
+    },
+    {
+      "id": "rate-gap",
+      "color": "green",
+      "value": 1.0
+    },
+    {
+      "id": "liquidity-stress",
+      "color": "green",
+      "value": 3.55
+    }
+  ],
+  "calendarSnapshot": [],
+  "marketTemperature": {
+    "label": "neutral",
+    "displayLabel": "중립",
+    "status": "ok"
+  },
+  "connectionTopology": "DELTA_MODEL_V1",
+  "driverClaims": [
+    "미 증시 상승과 변동성 지수 하락",
+    "AI 투자 전망을 둘러싼 월가의 시각 차이"
+  ],
+  "krMarketClosed": true,
+  "weeklyEvents": {
+    "weekStart": "2026-12-21",
+    "source": "calendar_events.json",
+    "createdAt": "2026-12-26T06:43:44.878729+09:00",
+    "events": [
+      {
+        "id": "fred-personal-income-and-outlays-2026-12-23-0373125334e6",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "개인소득 및 소비지출",
+        "ord": null
+      },
+      {
+        "id": "fred-gross-domestic-product-2026-12-23-644f87b1b33a",
+        "date": "2026-12-23",
+        "us_date": null,
+        "at": "2026-12-23T22:30:00+09:00",
+        "country": "US",
+        "importance": "high",
+        "category": "macro",
+        "title": "미국 국내총생산(GDP)",
+        "ord": null
+      }
+    ],
+    "sourceGeneratedAt": "2026-12-25T20:30:58.580096+00:00"
+  }
+}
