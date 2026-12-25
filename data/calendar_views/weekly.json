@@ -1,20 +1,18 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-25T00:26:52.956962+00:00",
+  "generatedAt": "2026-12-25T20:30:58.580096+00:00",
   "timezone": "Asia/Seoul",
   "range": {
     "from": "2026-12-25",
     "to": "2027-01-01"
   },
   "freshness": {
-    "status": "partial",
-    "lastSuccessfulAt": "2026-12-25T00:26:52.956966+00:00",
-    "failedSources": [
-      "bok"
-    ],
+    "status": "fresh",
+    "lastSuccessfulAt": "2026-12-25T20:30:58.580101+00:00",
+    "failedSources": [],
     "sources": {
       "fred": "ok",
-      "bok": "failed",
+      "bok": "ok",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
       "eia": "ok",
@@ -47,12 +45,74 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-25T00:26:52.956386+00:00",
+      "updatedAt": "2026-12-25T20:30:58.579517+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
           "sourceName": "KRX",
           "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
+          "sourceTier": "official"
+        }
+      ]
+    },
+    {
+      "id": "bok-2026-11-2026-12-29-d28edb1a42a6",
+      "title": "2026년 11월 금융기관 가중평균금리",
+      "originalTitle": "2026년 11월 금융기관 가중평균금리",
+      "titleKo": "2026년 11월 금융기관 가중평균금리",
+      "country": "KR",
+      "category": "macro",
+      "importance": "low",
+      "scheduledDate": "2026-12-29",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "BOK",
+      "sourceTier": "official",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
+      "sourceEventId": null,
+      "updatedAt": "2026-12-25T20:30:58.579322+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "BOK",
+          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
+          "sourceTier": "official"
+        }
+      ]
+    },
+    {
+      "id": "bok-2026-12-esi-2026-12-29-53d50ca49628",
+      "title": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+      "originalTitle": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+      "titleKo": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+      "country": "KR",
+      "category": "macro",
+      "importance": "low",
+      "scheduledDate": "2026-12-29",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "scheduled",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "BOK",
+      "sourceTier": "official",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
+      "sourceEventId": null,
+      "updatedAt": "2026-12-25T20:30:58.579330+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "BOK",
+          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
           "sourceTier": "official"
         }
       ]
@@ -78,7 +138,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-25T00:26:52.956393+00:00",
+      "updatedAt": "2026-12-25T20:30:58.579522+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -112,12 +172,76 @@
         "sourceTier": "official",
         "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
         "sourceEventId": null,
-        "updatedAt": "2026-12-25T00:26:52.956386+00:00",
+        "updatedAt": "2026-12-25T20:30:58.579517+00:00",
         "confidence": "confirmed",
         "sourceRefs": [
           {
             "sourceName": "KRX",
             "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
+            "sourceTier": "official"
+          }
+        ]
+      }
+    ],
+    "2026-12-29": [
+      {
+        "id": "bok-2026-11-2026-12-29-d28edb1a42a6",
+        "title": "2026년 11월 금융기관 가중평균금리",
+        "originalTitle": "2026년 11월 금융기관 가중평균금리",
+        "titleKo": "2026년 11월 금융기관 가중평균금리",
+        "country": "KR",
+        "category": "macro",
+        "importance": "low",
+        "scheduledDate": "2026-12-29",
+        "scheduledAt": null,
+        "timezone": null,
+        "timePrecision": "date",
+        "status": "scheduled",
+        "previous": null,
+        "consensus": null,
+        "actual": null,
+        "unit": null,
+        "sourceName": "BOK",
+        "sourceTier": "official",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
+        "sourceEventId": null,
+        "updatedAt": "2026-12-25T20:30:58.579322+00:00",
+        "confidence": "single_source",
+        "sourceRefs": [
+          {
+            "sourceName": "BOK",
+            "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
+            "sourceTier": "official"
+          }
+        ]
+      },
+      {
+        "id": "bok-2026-12-esi-2026-12-29-53d50ca49628",
+        "title": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+        "originalTitle": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+        "titleKo": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+        "country": "KR",
+        "category": "macro",
+        "importance": "low",
+        "scheduledDate": "2026-12-29",
+        "scheduledAt": null,
+        "timezone": null,
+        "timePrecision": "date",
+        "status": "scheduled",
+        "previous": null,
+        "consensus": null,
+        "actual": null,
+        "unit": null,
+        "sourceName": "BOK",
+        "sourceTier": "official",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
+        "sourceEventId": null,
+        "updatedAt": "2026-12-25T20:30:58.579330+00:00",
+        "confidence": "single_source",
+        "sourceRefs": [
+          {
+            "sourceName": "BOK",
+            "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
             "sourceTier": "official"
           }
         ]
@@ -145,7 +269,7 @@
         "sourceTier": "official",
         "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
         "sourceEventId": null,
-        "updatedAt": "2026-12-25T00:26:52.956393+00:00",
+        "updatedAt": "2026-12-25T20:30:58.579522+00:00",
         "confidence": "confirmed",
         "sourceRefs": [
           {
