@@ -1,18 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-24T20:31:01.363138+00:00",
+  "generatedAt": "2026-12-25T00:26:52.956962+00:00",
   "timezone": "Asia/Seoul",
   "range": {
-    "from": "2026-12-17",
-    "to": "2027-02-07"
+    "from": "2026-12-18",
+    "to": "2027-02-08"
   },
   "freshness": {
-    "status": "fresh",
-    "lastSuccessfulAt": "2026-12-24T20:31:01.363145+00:00",
-    "failedSources": [],
+    "status": "partial",
+    "lastSuccessfulAt": "2026-12-25T00:26:52.956966+00:00",
+    "failedSources": [
+      "bok"
+    ],
     "sources": {
       "fred": "ok",
-      "bok": "ok",
+      "bok": "failed",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
       "eia": "ok",
@@ -27,14 +29,15 @@
     {
       "name": "fred",
       "ok": true,
-      "count": 3,
+      "count": 2,
       "mode": "live",
       "had_key": true
     },
     {
       "name": "bok",
-      "ok": true,
-      "count": 2,
+      "ok": false,
+      "count": 0,
+      "error": "HTTPSConnectionPool(host='www.bok.or.kr', port=443): Read timed out. (read timeout=15)",
       "mode": "live",
       "had_key": true
     },
@@ -91,68 +94,6 @@
   ],
   "events": [
     {
-      "id": "bok-2026-11-2026-12-29-d28edb1a42a6",
-      "title": "2026년 11월 금융기관 가중평균금리",
-      "originalTitle": "2026년 11월 금융기관 가중평균금리",
-      "titleKo": "2026년 11월 금융기관 가중평균금리",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-29",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-24T20:31:01.362163+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "bok-2026-12-esi-2026-12-29-53d50ca49628",
-      "title": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
-      "originalTitle": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
-      "titleKo": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-29",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-24T20:31:01.362172+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
-        }
-      ]
-    },
-    {
       "id": "eia-us-commercial-crude-oil-stocks-2026-12-18-be92dd5441c0",
       "title": "미국 상업 원유재고",
       "originalTitle": "미국 상업 원유재고",
@@ -173,44 +114,13 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.eia.gov/petroleum/weekly/",
       "sourceEventId": "2026-12-18",
-      "updatedAt": "2026-12-24T20:31:01.362181+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956181+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "EIA",
           "sourceUrl": "https://www.eia.gov/petroleum/weekly/",
           "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "fred-u-s-import-and-export-price-indexes-2026-12-17-7bcd2c3bd089",
-      "title": "U.S. Import and Export Price Indexes",
-      "originalTitle": "U.S. Import and Export Price Indexes",
-      "titleKo": "미국 수출입 물가지수",
-      "country": "US",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-17",
-      "scheduledAt": "2026-12-17T22:30:00+09:00",
-      "timezone": "Asia/Seoul",
-      "timePrecision": "datetime",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "FRED",
-      "sourceTier": "official_aggregator",
-      "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
-      "sourceEventId": "188",
-      "updatedAt": "2026-12-24T20:31:01.362127+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "FRED",
-          "sourceUrl": "https://fred.stlouisfed.org/release?rid=188",
-          "sourceTier": "official_aggregator"
         }
       ]
     },
@@ -235,7 +145,7 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=53",
       "sourceEventId": "53",
-      "updatedAt": "2026-12-24T20:31:01.362144+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956149+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -266,7 +176,7 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=54",
       "sourceEventId": "54",
-      "updatedAt": "2026-12-24T20:31:01.362152+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956167+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -297,7 +207,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900951",
       "sourceEventId": "20261224900951",
-      "updatedAt": "2026-12-24T20:31:01.362184+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956185+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
@@ -698,7 +608,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800949",
       "sourceEventId": "20261224800949",
-      "updatedAt": "2026-12-24T20:31:01.362189+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956190+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
@@ -739,7 +649,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800943",
       "sourceEventId": "20261224800943",
-      "updatedAt": "2026-12-24T20:31:01.362193+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956194+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
@@ -780,7 +690,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900927",
       "sourceEventId": "20261224900927",
-      "updatedAt": "2026-12-24T20:31:01.362198+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956198+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -811,7 +721,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800938",
       "sourceEventId": "20261224800938",
-      "updatedAt": "2026-12-24T20:31:01.362211+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956211+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -842,7 +752,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000646",
       "sourceEventId": "20261224000646",
-      "updatedAt": "2026-12-24T20:31:01.362228+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956225+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -873,7 +783,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900905",
       "sourceEventId": "20261224900905",
-      "updatedAt": "2026-12-24T20:31:01.362235+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956230+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -904,7 +814,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900918",
       "sourceEventId": "20261224900918",
-      "updatedAt": "2026-12-24T20:31:01.362239+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956234+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -935,7 +845,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000655",
       "sourceEventId": "20261224000655",
-      "updatedAt": "2026-12-24T20:31:01.362245+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956239+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
@@ -981,7 +891,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900860",
       "sourceEventId": "20261224900860",
-      "updatedAt": "2026-12-24T20:31:01.362258+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956249+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1012,7 +922,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000649",
       "sourceEventId": "20261224000649",
-      "updatedAt": "2026-12-24T20:31:01.362267+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956256+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1043,7 +953,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000647",
       "sourceEventId": "20261224000647",
-      "updatedAt": "2026-12-24T20:31:01.362273+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956261+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1074,7 +984,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900888",
       "sourceEventId": "20261224900888",
-      "updatedAt": "2026-12-24T20:31:01.362279+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956266+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1105,7 +1015,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800838",
       "sourceEventId": "20261224800838",
-      "updatedAt": "2026-12-24T20:31:01.362336+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956313+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1136,7 +1046,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000622",
       "sourceEventId": "20261224000622",
-      "updatedAt": "2026-12-24T20:31:01.362346+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956322+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1167,7 +1077,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000618",
       "sourceEventId": "20261224000618",
-      "updatedAt": "2026-12-24T20:31:01.362358+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956332+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1198,7 +1108,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000616",
       "sourceEventId": "20261224000616",
-      "updatedAt": "2026-12-24T20:31:01.362363+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956335+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1229,7 +1139,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900824",
       "sourceEventId": "20261224900824",
-      "updatedAt": "2026-12-24T20:31:01.362369+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956341+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1260,7 +1170,7 @@
       "sourceTier": "official_disclosure",
       "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000614",
       "sourceEventId": "20261224000614",
-      "updatedAt": "2026-12-24T20:31:01.362397+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956349+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -1291,7 +1201,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-24T20:31:01.362422+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956386+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -1322,7 +1232,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-24T20:31:01.362429+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956393+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -1353,7 +1263,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172254/view",
       "sourceEventId": null,
-      "updatedAt": "2026-12-24T20:31:01.362434+00:00",
+      "updatedAt": "2026-12-25T00:26:52.956397+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
