@@ -111,6 +111,13 @@ class SiteFix61Tests(unittest.TestCase):
             self.assertIn('name="twitter:image"', html, path)
             self.assertIn('name="description"', html, path)
 
+    def test_m5_option_b_markets_noindex_kept_and_excluded_from_sitemap(self):
+        import build_sitemap as bsm
+        html = _read("markets.html")
+        self.assertIn('name="robots" content="noindex,nofollow"', html)
+        self.assertNotIn("https://mooconomy.co.kr/markets.html", [loc for loc, _, _ in bsm.STATIC_PAGES])
+        self.assertNotIn("markets.html", bsm.build_sitemap([]))
+
 
 if __name__ == "__main__":
     unittest.main()
