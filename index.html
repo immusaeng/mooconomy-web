@@ -434,7 +434,8 @@
       <p class="sub-lead">이메일 하나로 무료 구독. 월 Weekly · 화–토 Daily · 오전 7시, 오늘의 판단에 필요한 맥락만 골라 배달합니다.</p>
       <form class="sub-form" data-form="home" novalidate>
         <div class="field">
-          <input type="email" name="email" placeholder="이메일 주소를 입력하세요" autocomplete="email" required>
+          <label for="subEmail" class="sr-only">이메일 주소</label>
+          <input id="subEmail" type="email" name="email" placeholder="이메일 주소를 입력하세요" autocomplete="email" required>
         </div>
         <input type="text" name="company" class="input-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">무료로 구독하기 →</button>
