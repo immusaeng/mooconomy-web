@@ -71,8 +71,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,700;1,9..144,800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8546a24">
-<link rel="stylesheet" href="shared-shell.css?v=84c1060">
+<link rel="stylesheet" href="styles.css?v=46a878f">
+<link rel="stylesheet" href="shared-shell.css?v=46a878f">
 </head>
 <body data-root="">
 
@@ -434,7 +434,8 @@
       <p class="sub-lead">이메일 하나로 무료 구독. 월 Weekly · 화–토 Daily · 오전 7시, 오늘의 판단에 필요한 맥락만 골라 배달합니다.</p>
       <form class="sub-form" data-form="home" novalidate>
         <div class="field">
-          <input type="email" name="email" placeholder="이메일 주소를 입력하세요" autocomplete="email" required>
+          <label for="subEmail" class="sr-only">이메일 주소</label>
+          <input id="subEmail" type="email" name="email" placeholder="이메일 주소를 입력하세요" autocomplete="email" required>
         </div>
         <input type="text" name="company" class="input-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">무료로 구독하기 →</button>
@@ -522,7 +523,7 @@
   </div>
 </nav>
 
-<script src="app.js?v=8546a24"></script>
-<script src="home-data.js?v=8546a24"></script>
+<script src="app.js?v=46a878f"></script>
+<script src="home-data.js?v=46a878f"></script>
 </body>
 </html>

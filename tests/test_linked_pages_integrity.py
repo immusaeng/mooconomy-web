@@ -40,6 +40,18 @@ class MarketsWeeklyExposureTests(unittest.TestCase):
         self.assertNotIn("demoBanner", html)
         self.assertNotIn("투자 방향성", html)
 
+    def test_markets_page_is_excluded_from_sitemap_generator(self):
+        # 2026-12-26(T-SITE-FIX M5 옵션 B): markets.html은 noindex,nofollow를 유지하고
+        # build_sitemap.py 사이트맵 생성 대상에서는 제외해 모순을 제거한다.
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "scripts", "archive_export"))
+        import build_sitemap as bsm
+        static_locs = [loc for loc, _, _ in bsm.STATIC_PAGES]
+        self.assertNotIn("https://mooconomy.co.kr/markets.html", static_locs)
+        xml = bsm.build_sitemap([])
+        self.assertEqual(bsm.validate_sitemap_xml(xml), [])
+        self.assertNotIn("markets.html", xml)
+
     def test_weekly_page_is_public_and_leaks_no_internal_fields(self):
         # (2026-09-21 정책 변경) PR#14의 noindex 정책은 폐기됐다 — MOO:WEEKLY는
         # 이제 정식 공개 발행물이다. noindex 메타가 다시 생기지 않는지, 내부
