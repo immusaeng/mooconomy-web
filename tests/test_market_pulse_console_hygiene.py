@@ -77,7 +77,13 @@ def _reference_nearest_on_or_before(history_dir, date_str, max_lookback=7):
 def _reference_pulse_values(tmp_root, ind_ids):
     history_dir = os.path.join(tmp_root, "data", "history")
     with open(os.path.join(tmp_root, "data", "home.json"), encoding="utf-8") as f:
-        publish_date = json.load(f)["publishDate"]
+        home = json.load(f)
+    publish_date = home["publishDate"]
+    as_of_by_id = {
+        ind["id"]: ind["asOf"]
+        for ind in home.get("indicators", [])
+        if ind.get("id") and ind.get("asOf")
+    }
     end_obs = _reference_nearest_on_or_before(history_dir, publish_date)
     start_obs = _reference_nearest_on_or_before(history_dir, _ymd_minus(publish_date, 14))
     if not end_obs or not start_obs:
@@ -91,8 +97,12 @@ def _reference_pulse_values(tmp_root, ind_ids):
                 return ind.get("value")
         return None
 
+    end_dates = {
+        i: (as_of_by_id[i] if end_obs == publish_date and i in as_of_by_id else end_obs)
+        for i in ind_ids
+    }
     return {
-        "start_date": start_obs, "end_date": end_obs,
+        "start_date": start_obs, "end_date": end_obs, "end_dates": end_dates,
         "values": {i: (load_val(start_obs, i), load_val(end_obs, i)) for i in ind_ids},
     }
 
@@ -146,13 +156,17 @@ class MarketPulseConsoleHygieneTests(unittest.TestCase):
     def test_baseline_real_data_zero_404_and_values_match_reference(self):
         with _served_site_copy() as (base_url, tmp_root):
             result = self._load(base_url)
-            ref = _reference_pulse_values(tmp_root, ["kospi", "kosdaq", "usdkrw"])
+            ref = _reference_pulse_values(tmp_root, ["kospi", "kosdaq", "nasdaq", "usdkrw", "wti", "vix"])
             self.assertEqual(result["history_404s"], [])
             self.assertGreater(len(result["cards"]), 0)
             self.assertIsNotNone(ref)
-            card_dates = {(c["startDate"], c["endDate"]) for c in result["cards"]}
-            expected_dates = (ref["start_date"][5:].replace("-", "."), ref["end_date"][5:].replace("-", "."))
-            self.assertEqual(card_dates, {expected_dates})
+            expected_start = ref["start_date"][5:].replace("-", ".")
+            name_to_id = {"코스피": "kospi", "코스닥": "kosdaq", "나스닥": "nasdaq", "원/달러": "usdkrw", "WTI": "wti", "VIX": "vix"}
+            for c in result["cards"]:
+                ind_id = name_to_id[c["name"]]
+                expected_end = ref["end_dates"][ind_id][5:].replace("-", ".")
+                self.assertEqual(c["startDate"], expected_start, c)
+                self.assertEqual(c["endDate"], expected_end, c)
             kospi_card = next(c for c in result["cards"] if c["name"] == "코스피")
             self.assertEqual(kospi_card["start"], f"{ref['values']['kospi'][0]:,.2f}")
             self.assertEqual(kospi_card["current"], f"{ref['values']['kospi'][1]:,.2f}")

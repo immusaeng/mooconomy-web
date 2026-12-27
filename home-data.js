@@ -526,15 +526,19 @@
      percentChange = ((current/start)-1)*100 — 바뀌는 건 어떤 숫자를
      크고 굵게 보여주느냐일 뿐, 계산 로직은 위 renderPulse()가 이미
      검증한 그대로 재사용한다. */
-  function renderPulseCard(id, rows) {
+  function renderPulseCard(id, rows, endAsOf, publishDate) {
     var meta = IND_META[id];
     var series = rows.map(function (r) {
       var ind = (r.data.indicators || []).find(function (x) { return x.id === id; });
-      return ind && typeof ind.value === 'number' ? { date: r.date, value: ind.value } : null;
+      return ind && typeof ind.value === 'number'
+        ? { date: r.date, asOf: ind.asOf || null, value: ind.value }
+        : null;
     }).filter(Boolean);
     if (series.length < 2) return null;
 
     var start = series[0], end = series[series.length - 1];
+    var startDate = start.asOf || start.date;
+    var endDate = end.asOf || (endAsOf && end.date === publishDate ? endAsOf : end.date);
     var values = series.map(function (s) { return s.value; });
     var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
     var pts = sparkPoints(values);
@@ -576,12 +580,12 @@
       '<header class="pc-head pulse-card-head"><h3 class="pc-name">' + esc(meta.name) + '</h3><span class="pc-change-header ' + dir + '">' + changeText + '</span></header>' +
       '<div class="pulse-flow">' +
         '<div class="pulse-point pulse-start">' +
-          '<span class="pulse-date">' + fmtMD(start.date) + '</span>' +
+          '<span class="pulse-date">' + fmtMD(startDate) + '</span>' +
           '<div class="pulse-value-line"><span class="pulse-label">시작</span><strong class="pulse-value">' + esc(fmtIndicatorValue(start.value, meta)) + '</strong></div>' +
         '</div>' +
         '<div class="pulse-arrow" aria-hidden="true">→</div>' +
         '<div class="pulse-point pulse-current">' +
-          '<span class="pulse-date">' + fmtMD(end.date) + '</span>' +
+          '<span class="pulse-date">' + fmtMD(endDate) + '</span>' +
           '<div class="pulse-value-line"><span class="pulse-label">현재</span><strong class="pulse-value">' + esc(fmtIndicatorValue(end.value, meta)) + '</strong></div>' +
         '</div>' +
       '</div>' +
@@ -623,7 +627,14 @@
       return;
     }
 
-    var cards = PULSE_IDS.map(function (id) { return renderPulseCard(id, rows); }).filter(Boolean);
+    var asOfById = {};
+    if (home && Array.isArray(home.indicators)) {
+      home.indicators.forEach(function (ind) {
+        if (ind && ind.id && ind.asOf) asOfById[ind.id] = ind.asOf;
+      });
+    }
+
+    var cards = PULSE_IDS.map(function (id) { return renderPulseCard(id, rows, asOfById[id], endTarget); }).filter(Boolean);
     if (!cards.length) {
       $('pulseEmpty').hidden = false;
       $('pulseEmpty').textContent = '최근 14일 구간의 시장 기록이 부족해 Market Pulse를 표시할 수 없습니다.';

@@ -5,7 +5,7 @@ sitemap에서 뺀다(latest-email.html은 별도로 noindex도 적용). 대신 �
 운영 중인 /calendar/, /weekly.html을 추가. STATIC_PAGES의 lastmod는
 로컬 파일의 실제 mtime에서만 가져온다(파일이 없으면 생략, 지어내지 않음).
 
-정적 페이지(홈/about/methodology/questions/markets/calendar/weekly) +
+정적 페이지(홈/about/methodology/questions/calendar/weekly) +
 아카이브 매니페스트 기반 동적 페이지(archive/, archive/{YYYY-MM}/,
 issues/{date}.html)를 하나의 sitemap.xml로 합친다. lastmod는 실제로
 아는 날짜(발행일 또는 파일 mtime)만 채운다 -- 모르는 값은 생략하지 지어내지 않는다.
@@ -24,7 +24,7 @@ STATIC_PAGES = [
     ("https://mooconomy.co.kr/about/", "monthly", "about/index.html"),
     ("https://mooconomy.co.kr/methodology/", "monthly", "methodology/index.html"),
     ("https://mooconomy.co.kr/questions/", "daily", "questions/index.html"),
-    ("https://mooconomy.co.kr/markets.html", "daily", "markets.html"),
+    # 2026-12-26(T-SITE-FIX M5 옵션 B): markets.html은 noindex,nofollow 유지 대상이므로 사이트맵에서 제외.
     ("https://mooconomy.co.kr/calendar/", "daily", "calendar/index.html"),
     ("https://mooconomy.co.kr/weekly.html", "daily", "weekly.html"),
 ]

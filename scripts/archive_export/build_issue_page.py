@@ -46,6 +46,7 @@ metadata layer only.
 
 두 경로 모두 새 LLM 호출 없음, 외부 네트워크 호출 없음.
 """
+import html as _html
 import json
 import re
 
@@ -67,9 +68,8 @@ _METRIC_LABELS = {
 _OG_ISSUE_IMAGE = "https://mooconomy.co.kr/assets/og/og-issue-v3.png"
 _PUBLISHER_LOGO = "https://mooconomy.co.kr/android-chrome-512x512.png"
 
-# 실제 발행 이메일 footer-pill-link가 쓰는 것과 동일한, 현재 운영 중인
-# 구독 경로(추정/신규 발명 금지 — issues/2026-09-03.html 실측값).
-_SUBSCRIBE_URL = "/#home/subscribe"
+# 홈 구독 섹션 앵커(index.html <section class="subscribe" id="subscribe">).
+_SUBSCRIBE_URL = "/#subscribe"
 
 # ── Action Bar(구독하기/공유하기/링크 복사) — 헤드라인 바로 아래 단일
 # 위젯 하나로 통합한다(중복 상단+하단 공유 위젯 금지, 스펙 "DUPLICATE_
@@ -211,6 +211,9 @@ _WEB_RESPONSIVE_OVERRIDE_CSS = """
 @media (max-width:700px) {
   table.sheet, .sheet { width:100% !important; max-width:100% !important; min-width:0 !important; table-layout:fixed !important; }
   table.sheet > tbody > tr > td, .sheet > tbody > tr > td { width:100% !important; word-break:break-word; }
+  table.sheet table { max-width:100% !important; }
+  table.sheet td[style*="padding:0 48px"] { padding-left:16px !important; padding-right:16px !important; }
+  table.sheet td[width="289"] { width:auto !important; box-sizing:border-box !important; padding:12px 10px !important; white-space:normal !important; }
 }
 """
 
@@ -296,14 +299,90 @@ def _insert_calendar_cta(html):
     return html.replace(_CALENDAR_CTA_ANCHOR, _CALENDAR_CTA_HTML + _CALENDAR_CTA_ANCHOR, 1)
 
 
-def _clean_description(meta):
-    """morning_thesis가 title과 사실상 같으면(현재 manifest 다수가 그렇다)
-    "설명"으로서 정보가 없다 — 태그를 생략하고 제목을 복제하지 않는다."""
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_WS_RE = re.compile(r"\s+")
+
+
+def _strip_html_text(fragment):
+    text = _HTML_TAG_RE.sub(" ", fragment or "")
+    text = _html.unescape(text)
+    return _WS_RE.sub(" ", text).strip()
+
+
+def _extract_html_summary(html_text):
+    """발송 이메일 HTML에서 결정론적으로 요약을 추출한다(LLM 호출 0).
+    우선순위: deck-line(부제) + Today's 3 Signals → MOO:VIEW 첫 문단."""
+    if not html_text:
+        return ""
+    parts = []
+    deck_m = re.search(r'<div[^>]*class="[^"]*deck-line[^"]*"[^>]*>(.*?)</div>', html_text, re.S)
+    if deck_m:
+        deck = _strip_html_text(deck_m.group(1)).lstrip("—–- ").strip()
+        if deck:
+            parts.append(deck)
+    signals = [
+        _strip_html_text(m.group(1))
+        for m in re.finditer(r'<td[^>]*class="[^"]*\bt\b[^"]*"[^>]*>(.*?)</td>', html_text, re.S)
+    ]
+    signals = [s for s in signals if s]
+    if signals:
+        parts.extend(signals[:2])
+    if not parts:
+        view_m = re.search(r'<p[^>]*class="[^"]*view-p[^"]*"[^>]*>(.*?)</p>', html_text, re.S)
+        if view_m:
+            vp = _strip_html_text(view_m.group(1))
+            if vp:
+                parts.append(vp)
+    return " ".join(parts).strip()
+
+
+def _extract_record_summary(record):
+    """daily_archive JSON 레코드에서 결정론적으로 요약을 추출한다."""
+    if not isinstance(record, dict):
+        return ""
+    parts = []
+    preheader = (record.get("preheader") or "").strip()
+    if preheader:
+        parts.append(preheader)
+    signals = [
+        (s or "").strip()
+        for s in ((record.get("thesis") or {}).get("three_signals") or [])
+        if isinstance(s, str) and s.strip()
+    ]
+    if signals:
+        parts.extend(signals[:2])
+    if not parts:
+        fact = ((record.get("main_story") or {}).get("verified_fact") or "").strip()
+        if fact:
+            parts.append(fact)
+    if not parts:
+        view = ((record.get("narratives") or {}).get("moo_view") or "").strip()
+        if view:
+            parts.append(_WS_RE.sub(" ", view))
+    return " ".join(parts).strip()
+
+
+def _clean_description(meta, fallback_text=None):
+    """morning_thesis가 title과 다르면 그대로 사용한다.
+    morning_thesis가 비어 있거나 title과 같으면 description 누락을 막기 위해
+    본문 요약(deck/3 Signals/MOO:VIEW) → 발행일+제목 기반 결정론 문구 순으로 대체한다."""
     desc = (meta.get("morning_thesis") or "").strip()
     title = (meta.get("title") or "").strip()
-    if not desc or desc == title:
-        return None
-    return desc[:150]
+    if desc and desc != title:
+        return desc[:150]
+    fb = _WS_RE.sub(" ", (fallback_text or "")).strip()
+    if fb and fb != title:
+        return fb[:150]
+    issue_date = (meta.get("issue_date") or "").strip()
+    if not issue_date:
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", meta.get("public_path") or "")
+        if m:
+            issue_date = m.group(1)
+    if issue_date and title:
+        return f"Daily MOO:conomy {issue_date} 발행판 — {title}"[:150]
+    if title:
+        return f"Daily MOO:conomy 발행판 — {title}"[:150]
+    return "Daily MOO:conomy — 잠든 사이 움직인 시장과 뉴스를 오늘 아침의 맥락으로 전하는 무료 경제 뉴스레터입니다."
 
 
 def _news_article_jsonld(meta, description, canonical):
@@ -371,9 +450,10 @@ def _head_meta_block(meta, description):
         f'<meta name="twitter:image" content="{_OG_ISSUE_IMAGE}">',
     ]
     if description:
-        lines.insert(1, f'<meta name="description" content="{description}">')
-        lines.append(f'<meta property="og:description" content="{description}">')
-        lines.append(f'<meta name="twitter:description" content="{description}">')
+        desc_attr = _html.escape(description, quote=True)
+        lines.insert(1, f'<meta name="description" content="{desc_attr}">')
+        lines.append(f'<meta property="og:description" content="{desc_attr}">')
+        lines.append(f'<meta name="twitter:description" content="{desc_attr}">')
     if meta.get("published_at") and not meta.get("published_at_is_approximate"):
         lines.append(f'<meta property="article:published_time" content="{meta["published_at"]}">')
     # article:modified_time / article:section: 실제 데이터에 없어 생략(추정 금지).
@@ -426,7 +506,7 @@ def render_from_public_safe_email(public_safe_html, meta):
     바꾸는 게 아니라 새 줄 하나를 끼워 넣는 것뿐이라 원칙은 유지된다."""
     html = public_safe_html
     html = _force_index_follow_robots(html)
-    description = _clean_description(meta)
+    description = _clean_description(meta, fallback_text=_extract_html_summary(public_safe_html))
     title_tag = f'<title>{meta["title"] or "발행 기록"} | MOO:conomy</title>'
     html = re.sub(r"<title>.*?</title>", title_tag, html, count=1, flags=re.S)
     meta_block = _head_meta_block(meta, description)
@@ -623,7 +703,7 @@ def render_from_json_record(record, meta):
         for s in sources if s.get("source_url", "").startswith(("http://", "https://"))
     )
 
-    description = _clean_description(meta)
+    description = _clean_description(meta, fallback_text=_extract_record_summary(record))
     title = meta["title"] or "발행 기록"
     story_headline = main_story.get("headline") or ""
     story_fact = main_story.get("verified_fact") or ""
@@ -737,7 +817,7 @@ def render_from_rich_extracted(payload, meta):
     본문 태그·텍스트·링크·표는 그대로, 색상만 원본 <style> 블록에서
     라이트 토큰으로 치환해 재사용한다(원본 클래스명도 그대로 유지 —
     별도 재매핑이 필요 없다)."""
-    description = _clean_description(meta)
+    description = _clean_description(meta, fallback_text=_extract_html_summary(payload.get("body_html")))
     title = meta["title"] or payload["hero_title_html"]
     masthead = payload["masthead"]
     mast_meta_bits = [b for b in (masthead.get("pubdate"), masthead.get("sub")) if b]
