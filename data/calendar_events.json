@@ -1,18 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-28T00:05:04.772296+00:00",
+  "generatedAt": "2026-12-28T20:31:00.377968+00:00",
   "timezone": "Asia/Seoul",
   "range": {
     "from": "2026-12-21",
     "to": "2027-02-11"
   },
   "freshness": {
-    "status": "fresh",
-    "lastSuccessfulAt": "2026-12-28T00:05:04.772302+00:00",
-    "failedSources": [],
+    "status": "partial",
+    "lastSuccessfulAt": "2026-12-28T20:31:00.377975+00:00",
+    "failedSources": [
+      "bok"
+    ],
     "sources": {
       "fred": "ok",
-      "bok": "ok",
+      "bok": "failed",
       "ecos": "not_implemented",
       "kosis": "not_implemented",
       "eia": "ok",
@@ -33,8 +35,9 @@
     },
     {
       "name": "bok",
-      "ok": true,
-      "count": 2,
+      "ok": false,
+      "count": 0,
+      "error": "parsed only 0 events across 3 month(s), below MIN_EXPECTED_COUNT=1 - page structure may have changed, needs re-verification",
       "mode": "live",
       "had_key": true
     },
@@ -91,68 +94,6 @@
   ],
   "events": [
     {
-      "id": "bok-2026-11-2026-12-29-d28edb1a42a6",
-      "title": "2026년 11월 금융기관 가중평균금리",
-      "originalTitle": "2026년 11월 금융기관 가중평균금리",
-      "titleKo": "2026년 11월 금융기관 가중평균금리",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-29",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-28T00:05:04.771470+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
-        }
-      ]
-    },
-    {
-      "id": "bok-2026-12-esi-2026-12-29-53d50ca49628",
-      "title": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
-      "originalTitle": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
-      "titleKo": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
-      "country": "KR",
-      "category": "macro",
-      "importance": "low",
-      "scheduledDate": "2026-12-29",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "scheduled",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "BOK",
-      "sourceTier": "official",
-      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-      "sourceEventId": null,
-      "updatedAt": "2026-12-28T00:05:04.771478+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "BOK",
-          "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&date=2026-12",
-          "sourceTier": "official"
-        }
-      ]
-    },
-    {
       "id": "fred-gross-domestic-product-2026-12-23-644f87b1b33a",
       "title": "Gross Domestic Product",
       "originalTitle": "Gross Domestic Product",
@@ -173,7 +114,7 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=53",
       "sourceEventId": "53",
-      "updatedAt": "2026-12-28T00:05:04.771441+00:00",
+      "updatedAt": "2026-12-28T20:31:00.377014+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -204,7 +145,7 @@
       "sourceTier": "official_aggregator",
       "sourceUrl": "https://fred.stlouisfed.org/release?rid=54",
       "sourceEventId": "54",
-      "updatedAt": "2026-12-28T00:05:04.771458+00:00",
+      "updatedAt": "2026-12-28T20:31:00.377031+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
@@ -215,10 +156,10 @@
       ]
     },
     {
-      "id": "dart-20261228000015-2026-12-28-f86932e112ee",
-      "title": "브레인시티프로젝트금융투자 - 동일인등출자계열회사와의상품ㆍ용역거래변경",
-      "originalTitle": "브레인시티프로젝트금융투자 - 동일인등출자계열회사와의상품ㆍ용역거래변경",
-      "titleKo": "브레인시티프로젝트금융투자 - 동일인등출자계열회사와의상품ㆍ용역거래변경",
+      "id": "dart-20261228801224-2026-12-28-04719e22e378",
+      "title": "대동 - 부도발생(종속회사의주요경영사항)",
+      "originalTitle": "대동 - 부도발생(종속회사의주요경영사항)",
+      "titleKo": "대동 - 부도발생(종속회사의주요경영사항)",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
@@ -233,68 +174,388 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000015",
-      "sourceEventId": "20261228000015",
-      "updatedAt": "2026-12-28T00:05:04.771482+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228801224",
+      "sourceEventId": "20261228801224",
+      "updatedAt": "2026-12-28T20:31:00.377037+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000015",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228801224",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000013",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228801156",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000010",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900874",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000008",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900858",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000006",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000574",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000005",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800774",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000004",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900810",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800027",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900800",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800002",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900790",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800001",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900791",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900792",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900793",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900794",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900795",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800779",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000573",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000571",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000559",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000566",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900783",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000565",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000564",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000563",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000562",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000561",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800763",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900766",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800759",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000544",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900761",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000557",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800750",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900741",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000541",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800735",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000552",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000528",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000535",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000551",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000525",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900736",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000536",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000549",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800743",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000548",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900739",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000545",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000517",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000543",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000542",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000540",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000539",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900730",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900746",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800742",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000537",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900715",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000522",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000533",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228600725",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000532",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000498",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900647",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000531",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800686",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000527",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800689",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800719",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000520",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800670",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900714",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800684",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000523",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000519",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261228000014-2026-12-28-b9aa3fb8de00",
-      "title": "NH무역 - 특수관계인으로부터자금차입",
-      "originalTitle": "NH무역 - 특수관계인으로부터자금차입",
-      "titleKo": "NH무역 - 특수관계인으로부터자금차입",
+      "id": "dart-20261228800841-2026-12-28-24d4b224759f",
+      "title": "STX - [기재정정]타법인주식및출자증권처분결정",
+      "originalTitle": "STX - [기재정정]타법인주식및출자증권처분결정",
+      "titleKo": "STX - [기재정정]타법인주식및출자증권처분결정",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
@@ -309,33 +570,28 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000014",
-      "sourceEventId": "20261228000014",
-      "updatedAt": "2026-12-28T00:05:04.771484+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800841",
+      "sourceEventId": "20261228800841",
+      "updatedAt": "2026-12-28T20:31:00.377046+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000014",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800841",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000011",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000009",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000524",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261228900043-2026-12-28-4e5b1de8ee5e",
-      "title": "ISC - [기재정정]연결재무제표기준영업실적등에대한전망(공정공시)",
-      "originalTitle": "ISC - [기재정정]연결재무제표기준영업실적등에대한전망(공정공시)",
-      "titleKo": "ISC - [기재정정]연결재무제표기준영업실적등에대한전망(공정공시)",
+      "id": "dart-20261228900776-2026-12-28-e655019399d1",
+      "title": "지아이이노베이션 - 투자판단관련주요경영사항              (전임상 알레르기 파이프라인 GI-305, GI-307 및 GI-308의 전 세계(일본 제외) 개발 및 상업화 권리에 대한 기술이전 계약 체결)",
+      "originalTitle": "지아이이노베이션 - 투자판단관련주요경영사항              (전임상 알레르기 파이프라인 GI-305, GI-307 및 GI-308의 전 세계(일본 제외) 개발 및 상업화 권리에 대한 기술이전 계약 체결)",
+      "titleKo": "지아이이노베이션 - 투자판단관련주요경영사항              (전임상 알레르기 파이프라인 GI-305, GI-307 및 GI-308의 전 세계(일본 제외) 개발 및 상업화 권리에 대한 기술이전 계약 체결)",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
@@ -350,23 +606,23 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900043",
-      "sourceEventId": "20261228900043",
-      "updatedAt": "2026-12-28T00:05:04.771493+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900776",
+      "sourceEventId": "20261228900776",
+      "updatedAt": "2026-12-28T20:31:00.377074+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900043",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900776",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261228800041-2026-12-28-e85841b54ffa",
-      "title": "SNT홀딩스 - 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "originalTitle": "SNT홀딩스 - 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "titleKo": "SNT홀딩스 - 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+      "id": "dart-20261228000251-2026-12-28-a268bd3f7fb7",
+      "title": "씨에스씨2609유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
+      "originalTitle": "씨에스씨2609유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
+      "titleKo": "씨에스씨2609유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
@@ -381,32 +637,37 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800041",
-      "sourceEventId": "20261228800041",
-      "updatedAt": "2026-12-28T00:05:04.771499+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000251",
+      "sourceEventId": "20261228000251",
+      "updatedAt": "2026-12-28T20:31:00.377081+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800041",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000251",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800037",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000214",
+          "sourceTier": "official_disclosure"
+        },
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000175",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224000666-2026-12-24-b9edd6cd2a90",
-      "title": "스피어 - 임원ㆍ주요주주특정증권등소유상황보고서",
-      "originalTitle": "스피어 - 임원ㆍ주요주주특정증권등소유상황보고서",
-      "titleKo": "스피어 - 임원ㆍ주요주주특정증권등소유상황보고서",
+      "id": "dart-20261228000126-2026-12-28-307d7ad7d0be",
+      "title": "씨에스씨2610유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
+      "originalTitle": "씨에스씨2610유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
+      "titleKo": "씨에스씨2610유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -417,332 +678,32 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000666",
-      "sourceEventId": "20261224000666",
-      "updatedAt": "2026-12-28T00:05:04.771515+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000126",
+      "sourceEventId": "20261228000126",
+      "updatedAt": "2026-12-28T20:31:00.377088+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000666",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000126",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000665",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900951",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224600950",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800941",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800929",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000664",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800932",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800912",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000663",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000662",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800924",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000661",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000660",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000659",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000658",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000657",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000656",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000653",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900876",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900870",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900867",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000650",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900880",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000648",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800881",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000645",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000644",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000643",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000642",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900897",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000641",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900858",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000640",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000639",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000638",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900890",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000637",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000636",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900889",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000635",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000634",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900834",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000633",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900849",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000632",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800871",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800864",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900819",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000631",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000630",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800851",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800863",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000625",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900859",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000624",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000623",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000561",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000621",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800800",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000620",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000619",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000088",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224800949-2026-12-24-15fedc675b44",
-      "title": "HDC - 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "originalTitle": "HDC - 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-      "titleKo": "HDC - 단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+      "id": "dart-20261228000120-2026-12-28-06b1c3a72a8d",
+      "title": "카르페디엠2512유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
+      "originalTitle": "카르페디엠2512유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
+      "titleKo": "카르페디엠2512유동화전문유한회사 - [기재정정]자산양도등의등록신청서",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -753,37 +714,130 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800949",
-      "sourceEventId": "20261224800949",
-      "updatedAt": "2026-12-28T00:05:04.771522+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000120",
+      "sourceEventId": "20261228000120",
+      "updatedAt": "2026-12-28T20:31:00.377090+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000120",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228000572-2026-12-28-7d59585d1160",
+      "title": "HLB이노베이션 - 임원ㆍ주요주주특정증권등소유상황보고서",
+      "originalTitle": "HLB이노베이션 - 임원ㆍ주요주주특정증권등소유상황보고서",
+      "titleKo": "HLB이노베이션 - 임원ㆍ주요주주특정증권등소유상황보고서",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000572",
+      "sourceEventId": "20261228000572",
+      "updatedAt": "2026-12-28T20:31:00.377095+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000572",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228000570-2026-12-28-d87b36173810",
+      "title": "GMI벤처 - 주식등의대량보유상황보고서(일반)",
+      "originalTitle": "GMI벤처 - 주식등의대량보유상황보고서(일반)",
+      "titleKo": "GMI벤처 - 주식등의대량보유상황보고서(일반)",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000570",
+      "sourceEventId": "20261228000570",
+      "updatedAt": "2026-12-28T20:31:00.377099+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000570",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228000568-2026-12-28-a15a40219cba",
+      "title": "복마마에프앤비 - 감사보고서 (2025.12)",
+      "originalTitle": "복마마에프앤비 - 감사보고서 (2025.12)",
+      "titleKo": "복마마에프앤비 - 감사보고서 (2025.12)",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000568",
+      "sourceEventId": "20261228000568",
+      "updatedAt": "2026-12-28T20:31:00.377101+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800949",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000568",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800947",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000530",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800940",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000529",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224800943-2026-12-24-86e97467892e",
-      "title": "IPARK현대산업개발 - 단일판매ㆍ공급계약체결",
-      "originalTitle": "IPARK현대산업개발 - 단일판매ㆍ공급계약체결",
-      "titleKo": "IPARK현대산업개발 - 단일판매ㆍ공급계약체결",
+      "id": "dart-20261228900754-2026-12-28-8094081c685a",
+      "title": "DH오토리드 - [기재정정]현금ㆍ현물배당결정",
+      "originalTitle": "DH오토리드 - [기재정정]현금ㆍ현물배당결정",
+      "titleKo": "DH오토리드 - [기재정정]현금ㆍ현물배당결정",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -794,37 +848,156 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800943",
-      "sourceEventId": "20261224800943",
-      "updatedAt": "2026-12-28T00:05:04.771526+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900754",
+      "sourceEventId": "20261228900754",
+      "updatedAt": "2026-12-28T20:31:00.377131+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900754",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228900731-2026-12-28-ece34e17d077",
+      "title": "에이전트AI - 증권발행결과(자율공시)              (제37회차 CB)",
+      "originalTitle": "에이전트AI - 증권발행결과(자율공시)              (제37회차 CB)",
+      "titleKo": "에이전트AI - 증권발행결과(자율공시)              (제37회차 CB)",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900731",
+      "sourceEventId": "20261228900731",
+      "updatedAt": "2026-12-28T20:31:00.377137+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900731",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228000554-2026-12-28-08cc62b152ad",
+      "title": "원익IPS - 주식등의대량보유상황보고서(일반)",
+      "originalTitle": "원익IPS - 주식등의대량보유상황보고서(일반)",
+      "titleKo": "원익IPS - 주식등의대량보유상황보고서(일반)",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000554",
+      "sourceEventId": "20261228000554",
+      "updatedAt": "2026-12-28T20:31:00.377139+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000554",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228900734-2026-12-28-26d954e9e0be",
+      "title": "컨텍 - 전환사채(해외전환사채포함)발행후만기전사채취득              (제1회차)",
+      "originalTitle": "컨텍 - 전환사채(해외전환사채포함)발행후만기전사채취득              (제1회차)",
+      "titleKo": "컨텍 - 전환사채(해외전환사채포함)발행후만기전사채취득              (제1회차)",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900734",
+      "sourceEventId": "20261228900734",
+      "updatedAt": "2026-12-28T20:31:00.377165+00:00",
+      "confidence": "single_source",
+      "sourceRefs": [
+        {
+          "sourceName": "OpenDART",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900734",
+          "sourceTier": "official_disclosure"
+        }
+      ]
+    },
+    {
+      "id": "dart-20261228000550-2026-12-28-5fae05002850",
+      "title": "시선AI - [기재정정]주식매수선택권부여에관한신고",
+      "originalTitle": "시선AI - [기재정정]주식매수선택권부여에관한신고",
+      "titleKo": "시선AI - [기재정정]주식매수선택권부여에관한신고",
+      "country": "KR",
+      "category": "disclosure",
+      "importance": "low",
+      "scheduledDate": "2026-12-28",
+      "scheduledAt": null,
+      "timezone": null,
+      "timePrecision": "date",
+      "status": "published",
+      "previous": null,
+      "consensus": null,
+      "actual": null,
+      "unit": null,
+      "sourceName": "OpenDART",
+      "sourceTier": "official_disclosure",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000550",
+      "sourceEventId": "20261228000550",
+      "updatedAt": "2026-12-28T20:31:00.377167+00:00",
       "confidence": "cross_checked",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800943",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000550",
           "sourceTier": "official_disclosure"
         },
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800942",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800922",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000521",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224900927-2026-12-24-9f1655383b2e",
-      "title": "미래에셋비전스팩4호 - 기타경영사항(자율공시)              (청산 관련 주요사항 안내)",
-      "originalTitle": "미래에셋비전스팩4호 - 기타경영사항(자율공시)              (청산 관련 주요사항 안내)",
-      "titleKo": "미래에셋비전스팩4호 - 기타경영사항(자율공시)              (청산 관련 주요사항 안내)",
+      "id": "dart-20261228900726-2026-12-28-aabd05812a10",
+      "title": "디비금융스팩12호 - [기재정정]기업인수목적회사의예치ㆍ신탁계약내용변경",
+      "originalTitle": "디비금융스팩12호 - [기재정정]기업인수목적회사의예치ㆍ신탁계약내용변경",
+      "titleKo": "디비금융스팩12호 - [기재정정]기업인수목적회사의예치ㆍ신탁계약내용변경",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -835,27 +1008,27 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900927",
-      "sourceEventId": "20261224900927",
-      "updatedAt": "2026-12-28T00:05:04.771530+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900726",
+      "sourceEventId": "20261228900726",
+      "updatedAt": "2026-12-28T20:31:00.377176+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900927",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900726",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224800938-2026-12-24-7845df0f98e8",
-      "title": "GS건설 - 중대재해발생",
-      "originalTitle": "GS건설 - 중대재해발생",
-      "titleKo": "GS건설 - 중대재해발생",
+      "id": "dart-20261228800721-2026-12-28-e2b45bb38a28",
+      "title": "효성 ITX - [기재정정]정보보호현황(자율공시)",
+      "originalTitle": "효성 ITX - [기재정정]정보보호현황(자율공시)",
+      "titleKo": "효성 ITX - [기재정정]정보보호현황(자율공시)",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -866,27 +1039,27 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800938",
-      "sourceEventId": "20261224800938",
-      "updatedAt": "2026-12-28T00:05:04.771541+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800721",
+      "sourceEventId": "20261228800721",
+      "updatedAt": "2026-12-28T20:31:00.377203+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800938",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800721",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224000646-2026-12-24-5d964325a0f4",
-      "title": "MSDI - [기재정정]주요사항보고서(전환사채권발행결정)",
-      "originalTitle": "MSDI - [기재정정]주요사항보고서(전환사채권발행결정)",
-      "titleKo": "MSDI - [기재정정]주요사항보고서(전환사채권발행결정)",
+      "id": "dart-20261228800724-2026-12-28-f9b1dba9cad3",
+      "title": "HJ중공업 - [기재정정]단일판매ㆍ공급계약체결",
+      "originalTitle": "HJ중공업 - [기재정정]단일판매ㆍ공급계약체결",
+      "titleKo": "HJ중공업 - [기재정정]단일판매ㆍ공급계약체결",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -897,27 +1070,27 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000646",
-      "sourceEventId": "20261224000646",
-      "updatedAt": "2026-12-28T00:05:04.771553+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800724",
+      "sourceEventId": "20261228800724",
+      "updatedAt": "2026-12-28T20:31:00.377205+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000646",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800724",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224900905-2026-12-24-9c49ab0ab04a",
-      "title": "CSA 코스믹 - [기재정정]주식병합결정",
-      "originalTitle": "CSA 코스믹 - [기재정정]주식병합결정",
-      "titleKo": "CSA 코스믹 - [기재정정]주식병합결정",
+      "id": "dart-20261228900711-2026-12-28-503b413c3f77",
+      "title": "이엠앤아이 - 유상증자최종발행가액확정              (제3자배정-소액공모)",
+      "originalTitle": "이엠앤아이 - 유상증자최종발행가액확정              (제3자배정-소액공모)",
+      "titleKo": "이엠앤아이 - 유상증자최종발행가액확정              (제3자배정-소액공모)",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -928,27 +1101,27 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900905",
-      "sourceEventId": "20261224900905",
-      "updatedAt": "2026-12-28T00:05:04.771558+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900711",
+      "sourceEventId": "20261228900711",
+      "updatedAt": "2026-12-28T20:31:00.377208+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900905",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900711",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224900918-2026-12-24-82358700691b",
-      "title": "CNT85 - [기재정정]단일판매ㆍ공급계약체결",
-      "originalTitle": "CNT85 - [기재정정]단일판매ㆍ공급계약체결",
-      "titleKo": "CNT85 - [기재정정]단일판매ㆍ공급계약체결",
+      "id": "dart-20261228800718-2026-12-28-ca97b81f037e",
+      "title": "NH투자증권 - 최대주주등소유주식변동신고서",
+      "originalTitle": "NH투자증권 - 최대주주등소유주식변동신고서",
+      "titleKo": "NH투자증권 - 최대주주등소유주식변동신고서",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -959,27 +1132,27 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900918",
-      "sourceEventId": "20261224900918",
-      "updatedAt": "2026-12-28T00:05:04.771562+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800718",
+      "sourceEventId": "20261228800718",
+      "updatedAt": "2026-12-28T20:31:00.377242+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900918",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800718",
           "sourceTier": "official_disclosure"
         }
       ]
     },
     {
-      "id": "dart-20261224000655-2026-12-24-fa407369ac0b",
-      "title": "DL이앤씨 - 특수관계인과의내부거래",
-      "originalTitle": "DL이앤씨 - 특수관계인과의내부거래",
-      "titleKo": "DL이앤씨 - 특수관계인과의내부거래",
+      "id": "dart-20261228900687-2026-12-28-5197858fd2d2",
+      "title": "앱토크롬 - [기재정정]투자판단관련주요경영사항              ((주)에이프로젠의 AP096, Adalimumab Biosimilar 개발을 위한 투자금 분담 계약 체결)",
+      "originalTitle": "앱토크롬 - [기재정정]투자판단관련주요경영사항              ((주)에이프로젠의 AP096, Adalimumab Biosimilar 개발을 위한 투자금 분담 계약 체결)",
+      "titleKo": "앱토크롬 - [기재정정]투자판단관련주요경영사항              ((주)에이프로젠의 AP096, Adalimumab Biosimilar 개발을 위한 투자금 분담 계약 체결)",
       "country": "KR",
       "category": "disclosure",
       "importance": "low",
-      "scheduledDate": "2026-12-24",
+      "scheduledDate": "2026-12-28",
       "scheduledAt": null,
       "timezone": null,
       "timePrecision": "date",
@@ -990,246 +1163,14 @@
       "unit": null,
       "sourceName": "OpenDART",
       "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000655",
-      "sourceEventId": "20261224000655",
-      "updatedAt": "2026-12-28T00:05:04.771566+00:00",
-      "confidence": "cross_checked",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000655",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000654",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000652",
-          "sourceTier": "official_disclosure"
-        },
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000651",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224900860-2026-12-24-9e17c634f3a5",
-      "title": "리가켐바이오 - [기재정정]투자판단관련주요경영사항(임상시험계획승인신청)              (BCMA 항체약물 접합체(ADC) LCB43의 제 1a/1b상 임상시험 계획 승인 신청)",
-      "originalTitle": "리가켐바이오 - [기재정정]투자판단관련주요경영사항(임상시험계획승인신청)              (BCMA 항체약물 접합체(ADC) LCB43의 제 1a/1b상 임상시험 계획 승인 신청)",
-      "titleKo": "리가켐바이오 - [기재정정]투자판단관련주요경영사항(임상시험계획승인신청)              (BCMA 항체약물 접합체(ADC) LCB43의 제 1a/1b상 임상시험 계획 승인 신청)",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900860",
-      "sourceEventId": "20261224900860",
-      "updatedAt": "2026-12-28T00:05:04.771577+00:00",
+      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900687",
+      "sourceEventId": "20261228900687",
+      "updatedAt": "2026-12-28T20:31:00.377245+00:00",
       "confidence": "single_source",
       "sourceRefs": [
         {
           "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900860",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224000649-2026-12-24-a4099402ee52",
-      "title": "신보2024제5차유동화전문유한회사 - 자산유동화관련중요사항발생등보고서(기타)",
-      "originalTitle": "신보2024제5차유동화전문유한회사 - 자산유동화관련중요사항발생등보고서(기타)",
-      "titleKo": "신보2024제5차유동화전문유한회사 - 자산유동화관련중요사항발생등보고서(기타)",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000649",
-      "sourceEventId": "20261224000649",
-      "updatedAt": "2026-12-28T00:05:04.771584+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000649",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224000647-2026-12-24-f7fdae6dfb43",
-      "title": "중진공2026제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "originalTitle": "중진공2026제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "titleKo": "중진공2026제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000647",
-      "sourceEventId": "20261224000647",
-      "updatedAt": "2026-12-28T00:05:04.771589+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000647",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224900888-2026-12-24-84cdb260d3a3",
-      "title": "싸이토젠 - 전환가액의조정              (제7회차)",
-      "originalTitle": "싸이토젠 - 전환가액의조정              (제7회차)",
-      "titleKo": "싸이토젠 - 전환가액의조정              (제7회차)",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900888",
-      "sourceEventId": "20261224900888",
-      "updatedAt": "2026-12-28T00:05:04.771595+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900888",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224800838-2026-12-24-9f01227c0879",
-      "title": "SK디스커버리 - [기재정정]타법인주식및출자증권취득결정",
-      "originalTitle": "SK디스커버리 - [기재정정]타법인주식및출자증권취득결정",
-      "titleKo": "SK디스커버리 - [기재정정]타법인주식및출자증권취득결정",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800838",
-      "sourceEventId": "20261224800838",
-      "updatedAt": "2026-12-28T00:05:04.771643+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800838",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224000622-2026-12-24-105e1416b18b",
-      "title": "중진공2025제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "originalTitle": "중진공2025제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "titleKo": "중진공2025제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000622",
-      "sourceEventId": "20261224000622",
-      "updatedAt": "2026-12-28T00:05:04.771652+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000622",
-          "sourceTier": "official_disclosure"
-        }
-      ]
-    },
-    {
-      "id": "dart-20261224000618-2026-12-24-0a94e9618f05",
-      "title": "중진공2024제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "originalTitle": "중진공2024제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "titleKo": "중진공2024제1차스케일업유동화전문유한회사 - 사업보고서(유동화전문회사) (2026.09)",
-      "country": "KR",
-      "category": "disclosure",
-      "importance": "low",
-      "scheduledDate": "2026-12-24",
-      "scheduledAt": null,
-      "timezone": null,
-      "timePrecision": "date",
-      "status": "published",
-      "previous": null,
-      "consensus": null,
-      "actual": null,
-      "unit": null,
-      "sourceName": "OpenDART",
-      "sourceTier": "official_disclosure",
-      "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000618",
-      "sourceEventId": "20261224000618",
-      "updatedAt": "2026-12-28T00:05:04.771662+00:00",
-      "confidence": "single_source",
-      "sourceRefs": [
-        {
-          "sourceName": "OpenDART",
-          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000618",
+          "sourceUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900687",
           "sourceTier": "official_disclosure"
         }
       ]
@@ -1255,7 +1196,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-28T00:05:04.771669+00:00",
+      "updatedAt": "2026-12-28T20:31:00.377267+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -1286,7 +1227,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://open.krx.co.kr/contents/MKD/01/0110/01100305/MKD01100305.jsp",
       "sourceEventId": null,
-      "updatedAt": "2026-12-28T00:05:04.771675+00:00",
+      "updatedAt": "2026-12-28T20:31:00.377274+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
@@ -1317,7 +1258,7 @@
       "sourceTier": "official",
       "sourceUrl": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172254/view",
       "sourceEventId": null,
-      "updatedAt": "2026-12-28T00:05:04.771682+00:00",
+      "updatedAt": "2026-12-28T20:31:00.377281+00:00",
       "confidence": "confirmed",
       "sourceRefs": [
         {
