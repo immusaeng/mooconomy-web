@@ -15,6 +15,7 @@ canonical dataset(data/calendar_events.json)과 소비자별 view
 "missing_api_key"로 남는다).
 """
 import argparse
+import importlib.util
 import json
 import os
 import sys
@@ -36,7 +37,17 @@ from normalize import now_utc_iso  # noqa: E402
 from merge import merge_events  # noqa: E402
 from importance import classify_importance  # noqa: E402
 from validate import validate_canonical, check_future_events_not_suspiciously_empty  # noqa: E402
-from selectors import build_home_view, build_daily_view, build_weekly_view  # noqa: E402
+# 표준 라이브러리 `selectors`가 이미 sys.modules에 로드된 환경(pytest 등)에서
+# 이름 충돌을 피하기 위해 같은 디렉터리의 selectors.py를 파일 경로로 직접 로드한다.
+_selectors_spec = importlib.util.spec_from_file_location(
+    "calendar_events_selectors",
+    os.path.join(os.path.dirname(__file__), "selectors.py"),
+)
+_selectors_mod = importlib.util.module_from_spec(_selectors_spec)
+_selectors_spec.loader.exec_module(_selectors_mod)
+build_home_view = _selectors_mod.build_home_view
+build_daily_view = _selectors_mod.build_daily_view
+build_weekly_view = _selectors_mod.build_weekly_view
 from security import mask_secret  # noqa: E402
 from sources.base import fetch_safe  # noqa: E402
 from sources import fred, fmp, finnhub, bok, ecos, kosis, eia, dart  # noqa: E402
