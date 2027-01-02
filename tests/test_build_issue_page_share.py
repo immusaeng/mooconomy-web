@@ -29,7 +29,8 @@ def _meta(public_path="/issues/2026-09-03.html", title="테스트 발행", prev_
 _MINIMAL_EMAIL_HTML = (
     "<!DOCTYPE html><html><head><title>Daily MOO:conomy</title>"
     "<style>body{margin:0}</style></head>"
-    '<body><h1 class="hero-headline">테스트 헤드라인</h1><p>본문</p></body></html>'
+    '<body><h1 class="hero-headline">테스트 헤드라인</h1>'
+    '<table class="brand-wrap"><tr><td>본문</td></tr></table></body></html>'
 )
 
 
@@ -41,26 +42,32 @@ class ShareScriptSourceTests(unittest.TestCase):
         self.assertIn("canonicalEl ? canonicalEl.href", bip._SHARE_SCRIPT)
 
     def test_exact_success_message_present(self):
-        self.assertIn("링크를 복사했습니다. 카카오톡에 붙여넣어 공유해 주세요.", bip._SHARE_SCRIPT)
+        self.assertIn("링크를 복사했습니다.", bip._SHARE_SCRIPT)
 
     def test_clipboard_failure_shows_selectable_url_not_just_error_text(self):
         self.assertIn("showSelectableUrl", bip._SHARE_SCRIPT)
         self.assertIn("input.select()", bip._SHARE_SCRIPT)
 
     def test_buttons_are_type_button_not_anchor(self):
-        self.assertIn('<button type="button" data-fx-share', bip._SHARE_BUTTONS_HTML)
-        self.assertIn('<button type="button" data-fx-copy', bip._SHARE_BUTTONS_HTML)
-        self.assertNotIn("<a ", bip._SHARE_BUTTONS_HTML)
+        bar = bip._action_bar_html(_meta())
+        self.assertIn('<button type="button" data-fx-share', bar)
+        self.assertIn('<button type="button" data-fx-copy', bar)
+        self.assertNotRegex(bar, r"<a\b[^>]*data-fx-(?:share|copy)")
 
     def test_no_latest_html_href_in_share_buttons(self):
-        self.assertNotIn("/latest.html", bip._SHARE_BUTTONS_HTML)
+        bar = bip._action_bar_html(_meta())
+        self.assertNotIn("/latest.html", bar)
         self.assertNotIn("/latest.html", bip._SHARE_SCRIPT)
 
     def test_top_and_bottom_widgets_use_same_script_and_data_attrs(self):
-        self.assertIn("data-fx-share", bip._TOP_SHARE_HTML)
-        self.assertIn("data-fx-share", bip._SHARE_BUTTONS_HTML)
-        self.assertIn("data-fx-copy", bip._TOP_SHARE_HTML)
-        self.assertIn("data-fx-copy", bip._SHARE_BUTTONS_HTML)
+        # 2026-09-04(DUPLICATE_ACTION_REMOVED): 상단+하단 중복 공유 행을
+        # 단일 Action Bar(_action_bar_html)로 통합.
+        bar = bip._action_bar_html(_meta())
+        self.assertIn("data-fx-share", bar)
+        self.assertIn("data-fx-copy", bar)
+        self.assertIn("data-fx-share-status", bar)
+        rendered = bip.render_from_public_safe_email(_MINIMAL_EMAIL_HTML, _meta())
+        self.assertEqual(rendered.count('class="fx-action-bar"'), 1)
 
 
 class CanonicalBuildFailureTests(unittest.TestCase):

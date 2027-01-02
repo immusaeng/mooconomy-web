@@ -1,3 +1,4 @@
+import importlib.util
 import os
 import sys
 import unittest
@@ -7,7 +8,16 @@ _CAL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "scri
 sys.path.insert(0, _CAL)
 
 from models import make_event, make_canonical_dataset  # noqa: E402
-from selectors import build_home_view, build_daily_view, build_weekly_view  # noqa: E402
+
+_selectors_spec = importlib.util.spec_from_file_location(
+    "calendar_events_selectors",
+    os.path.join(_CAL, "selectors.py"),
+)
+_selectors_mod = importlib.util.module_from_spec(_selectors_spec)
+_selectors_spec.loader.exec_module(_selectors_mod)
+build_home_view = _selectors_mod.build_home_view
+build_daily_view = _selectors_mod.build_daily_view
+build_weekly_view = _selectors_mod.build_weekly_view
 
 
 def _ev(title, days_from_today, importance="high", scheduled_at=None):

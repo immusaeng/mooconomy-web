@@ -74,7 +74,14 @@ class OrchestratorDryRunIncludesWeeklyTests(unittest.TestCase):
         self.assertIn("/weekly/2026-W38.html", sitemap)
         self.assertNotIn("2026-W31", sitemap)
         self.assertNotIn("2026-W32", sitemap)
-        self.assertIn("/weekly/2026-W38.html", rss)
+        # RSS는 최신 MAX_ITEMS(30)건만 유지하므로 과거 W38은 자연 탈락한다.
+        # 대신 최신 canonical 위클리가 RSS에 포함되고 비canonical(W31/W32)은 제외되는지 검증한다.
+        weekly_entries = pia._load_weekly_web_entries()
+        latest_weekly_path = max(weekly_entries, key=lambda e: e["issue_date"])["public_path"]
+        self.assertIn(latest_weekly_path, sitemap)
+        self.assertIn(latest_weekly_path, rss)
+        self.assertNotIn("2026-W31", rss)
+        self.assertNotIn("2026-W32", rss)
 
     def test_daily_manifest_unaffected_by_weekly(self):
         # issues_manifest.json(daily 전용 계약)에는 위클리가 섞이면 안 된다.

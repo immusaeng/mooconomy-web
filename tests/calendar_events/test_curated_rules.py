@@ -3,6 +3,7 @@ import os
 import sys
 import unittest
 from datetime import date
+from unittest import mock
 
 _CAL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "scripts", "calendar_events"))
 sys.path.insert(0, _CAL)
@@ -64,9 +65,18 @@ class TestRules(unittest.TestCase):
         self.assertEqual([e for e in rule_events(date(2026, 5, 1), date(2026, 5, 1), HOL) if e["category"] == "trade"], [])
 
 
+class _FixedDate(date):
+    @classmethod
+    def today(cls):
+        return cls(2026, 10, 15)
+
+
 class TestBuild(unittest.TestCase):
     def test_build_merges_and_dedupes(self):
-        ds, _ = build_calendar.build(CalendarConfig(env={}), use_fixtures=True)
+        # curated_events.json은 2026년 공식 일정 기준이므로 실행 날짜에 무관하게
+        # 2026년 기준일(2026-10-15)로 고정해 병합·중복제거 계약을 결정론 검증한다.
+        with mock.patch.object(build_calendar, "date", _FixedDate):
+            ds, _ = build_calendar.build(CalendarConfig(env={}), use_fixtures=True)
         ids = [e["id"] for e in ds["events"]]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(validate_canonical(ds), [])
