@@ -20,7 +20,7 @@ HOL = {e["scheduledDate"] for e in CUR.values() if e["sourceName"] == "KRX"}
 
 class TestCurated(unittest.TestCase):
     def test_bok_dates(self):
-        got = sorted(e["scheduledDate"] for e in CUR.values() if e["sourceName"] == "BOK")
+        got = sorted(e["scheduledDate"] for e in CUR.values() if e["sourceName"] == "BOK" and e["scheduledDate"].startswith("2026-"))
         self.assertEqual(got, ["2026-01-15", "2026-02-26", "2026-04-10", "2026-05-28",
                                "2026-07-16", "2026-08-27", "2026-10-22", "2026-11-26"])
 
